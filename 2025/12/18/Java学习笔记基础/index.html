@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"><title>Java学习笔记基础 | Hexo</title><meta name="keywords" content="全栈开发"><meta name="author" content="symwssy"><meta name="copyright" content="symwssy"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f9fe"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-title" content="Java学习笔记基础"><meta name="application-name" content="Java学习笔记基础"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="#f7f9fe"><meta property="og:type" content="article"><meta property="og:title" content="Java学习笔记基础"><meta property="og:url" content="https://symwssy.github.io/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/index.html"><meta property="og:site_name" content="Hexo"><meta property="og:description" content="1.变量是存储数据的小空间不是里面的数据 2.变量只能存一个值，不允许重复定义，使用之前一定要赋值。一条语句可以定义多个变量，也可以连续赋值。 3.标识符的命名规则：由数字，字母，下划线，美元符组成，不能以数字开头，不能是关键字，区分大小写。 4.类型不一样不能运算，转换成同类型才能运算。 不同类型"><meta property="og:locale" content="en"><meta property="og:image" content="https://symwssy.github.io/img/default_cover.jpg"><meta property="article:author" content="symwssy"><meta property="article:tag"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://symwssy.github.io/img/default_cover.jpg"><meta name="description" content="1.变量是存储数据的小空间不是里面的数据 2.变量只能存一个值，不允许重复定义，使用之前一定要赋值。一条语句可以定义多个变量，也可以连续赋值。 3.标识符的命名规则：由数字，字母，下划线，美元符组成，不能以数字开头，不能是关键字，区分大小写。 4.类型不一样不能运算，转换成同类型才能运算。 不同类型"><link rel="shortcut icon" href="/images/happy.png"><link rel="canonical" href="https://symwssy.github.io/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/"><link rel="preconnect" href="//cdn.cbd.int"/><meta name="google-site-verification" content="xxx"/><meta name="baidu-site-verification" content="code-xxx"/><meta name="msvalidate.01" content="xxx"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  linkPageTop: undefined,
+  peoplecanvas: {"enable":true,"img":"https://upload-bbs.miyoushe.com/upload/2023/09/03/125766904/ee23df8517f3c3e3efc4145658269c06_5714860933110284659.png"},
+  postHeadAiDescription: {"enable":true,"gptName":"AnZhiYu","mode":"local","switchBtn":false,"btnLink":"https://afdian.net/item/886a79d4db6711eda42a52540025c377","randomNum":3,"basicWordCount":1000,"key":"xxxx","Referer":"https://xx.xx/"},
+  diytitle: {"enable":true,"leaveTitle":"w(ﾟДﾟ)w 不要走！再看看嘛！","backTitle":"♪(^∇^*)欢迎肥来！"},
+  LA51: undefined,
+  greetingBox: undefined,
+  twikooEnvId: '',
+  commentBarrageConfig:undefined,
+  root: '/',
+  preloader: {"source":2},
+  friends_vue_info: undefined,
+  navMusic: true,
+  mainTone: undefined,
+  authorStatus: {"skills":["🤖️ 数码科技爱好者","💢 壮汉人狠话不多"]},
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简","rightMenuMsgToTraditionalChinese":"转为繁体","rightMenuMsgToSimplifiedChinese":"转为简体"},
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":330},
+  copy: {
+    success: 'Copy successfully',
+    error: 'Copy error',
+    noSupport: 'The browser does not support'
+  },
+  relativeDate: {
+    homepage: false,
+    simplehomepage: true,
+    post: false
+  },
+  runtime: 'days',
+  date_suffix: {
+    just: 'Just',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: {"copy":true,"copyrightEbable":false,"limitCount":50,"languages":{"author":"Author: symwssy","link":"Link: ","source":"Source: Hexo","info":"Copyright is owned by the author. For commercial reprints, please contact the author for authorization. For non-commercial reprints, please indicate the source.","copySuccess":"Copy success, copy and reprint please mark the address of this article"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"Traditional Chinese Activated Manually","cht_to_chs":"Simplified Chinese Activated Manually","day_to_night":"Dark Mode Activated Manually","night_to_day":"Light Mode Activated Manually","bgLight":"#425AEF","bgDark":"#1f1f1f","position":"top-center"},
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.min.js',
+      css: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  shortcutKey: undefined,
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  configTitle: 'Hexo',
+  title: 'Java学习笔记基础',
+  postAI: '',
+  pageFillDescription: 'Collection集合特点, List系列集合：添加的元素是有序、可重复、有索引, Set系列集合：添加的元素是无序、不重复、无索引, Collection的遍历方式, 一：迭代器遍历, 迭代器是用来遍历集合的专用方式（数组没有迭代器）, 二：增强for循环, for（元素的数据类型 变量名 ：数组或者集合）{}, 三：Lambda表达式, default void forEach(Consumerlt? super Tgt action), 三种方式的区别：, 认识并发修改异常问题：遍历集合的同时又存在增删集合元素的行为时可能出现业务异常这种现象被称之为并发修改异常问题, List集合的特有方法, 遍历方式：For循环迭代器增强forlambda表达式, 哈希值：, HashSet集合：哈希表基于数组+链表+红黑树, 如果希望hashset认为内容一样是同一个对象重写hashcode和equals方法, LinkedHashSet的底层原理, Map集合（双列）, 认识Map集合：, HashMap：无序不重复无索引, LinkedHashMap：由键决定的特点：有序不重复无索引, TreeMap：按照大小默认升序排序、不重复、无索引, 遍历方式：, 键找值：先获取Map集合全部的键再通过遍历键来找值, 键值对：把键值对看成一个整体遍历, Lambda：default void forEach（Biconsumerlt? super K ? super Vgt action), Stream流, Stream流大量的结合了lambda的语法风格来编程功能高效代码简洁可读性好。, 获取stream流的方式：, 获取集合的stream流, 获取数组的stream流, 可变参数, 可以不传数据可以传一个或者同时传多个数据给它也可以传一个数组。eg. int…nums, 存储数据的方案, 递归, 递归如果没有控制好终止会出现递归死循环导致栈内存溢出错误, 什么是框架？, 框架是一个预先写好的代码库或一组工具旨在简化和加速开发过程, 多线程, 线程是一个程序内部的一条执行流程多线程是指从软硬件上实现的多条执行流程的技术（多条线程由CPU负责调度执行）, 并发和并行同时进行：, 创建线程：, 线程池, 创建线程池, 网络通信三要素, IP地址端口协议, 反射, 反射是加载类并允许以编程的方式解剖类中的各种成分（成员变量方法构造器等）, 作用：, 基本作用：可以得到一个类的全部成分然后操作, 可以破坏封装性, 可以绕过泛型的约束, 最重要的用途是：适合做Java的框架基本上主流的框架都会基于反射设计出一些通用的功能, 注解, 作用：让其他程序根据注解信息来决定怎么执行该程序, 注解本质上是一个接口, 元注解：注解注解的注解, 代理, newlProxyInstance方法在创建代理时需要接几个参数每个参数的含义是什么？, logback, 记录日志, 事务, 一组操作的集合要么全部成功要么全部失败, 存储文件阿里云OSS, SpringAOP, 面向切面编程面向方面编程, 需求：统计所有业务层方法的执行耗时, 核心概念：, ThreadLocal, 应用场景：在同一个线程x2F同一个请求中进行数据共享, SpringBoot, Spring容器的bean变量是存储数据的小空间不是里面的数据变量只能存一个值不允许重复定义使用之前一定要赋值一条语句可以定义多个变量也可以连续赋值标识符的命名规则由数字字母下划线美元符组成不能以数字开头不能是关键字区分大小写类型不一样不能运算转换成同类型才能运算不同类型的数据进行计算默认采用隐式转换数组是一个可以存储多个数据类型的变量的容器动态初始化创建数组的时候指定长度系统自动赋值方法程序中的独立功能也是最小的执行单元栈内存每个线程都有自己独立的栈目前只要考虑一个即可方法被调用进栈执行执行完毕出栈堆内存所有线程共享存储对象数组字符串常量池关键字方法区存储字节码信息区分成员变量和局部变量所在方法调用者的内存地址内存所在方法调用者的地址值静态变量被该类所有对象共享静态变量是随着类的加载而加载的优先于对象出现的静态方法只能访问静态变量和其他的静态方法非静态方法可以访问静态变量或者静态方法也可以访问非静态的成员变量和非静态的成员方法静态方法中没有关键字非静态方法要根据对象调用静态方法随着类的加载而加载常量名大写多个单词之间用下划线隔开枚举是一个特殊的类这个类的对象是有限个面向对象的三大特征封装继承多态子类能继承父类的非私有成员只能本类访问缺省当前类同一个包本类同一个包子类所有类访问是所有类的祖宗类子类和父类中出现了重名的成员用指定访问父类方法重写当子类觉得父类中的某个方法不好用或者无法满足自己的需求时可以重写一个方法名称参数列表一样的方法去覆盖父类的这个方法方法重写的校验注解要求方法名称和形参列表必须和重写方法一致子类重写父类方法时访问权限必须大于或等于父类该方法的权限重写的方法返回值类型必须和被重写方法的返回值类型一致私有方法静态方法不能被重写子类的全部构造器都会先调用父类的构造器再执行自己任意类的构造器中可以通过调用本类的兄弟构造器多态是在继承实现情况下的一种现象表现为对象多态行为多态多态方法编译看左运行看右成员变量编译看左运行看左多态的好处在多态形式下右边对象是解耦合的更便于扩展和维护多态的好处父类类型的变量作为参数可以接受一个子类对象单例设计模式确保某个类只能创建一个对象抽象类中不一定有抽象方法有抽象方法的类一定是抽象类抽象类不能创建对象仅作为一种特殊的父类让子类继承并实现代码块是类的五大成分之一成员变量构造器方法代码块内部类外部类名称内部类名称对象名外部类名称内部类名称有修饰的内部类属于外部类自己持有静态内部类中可以直接访问外部类的静态成员静态内部类中不可以直接访问外部类的实例成员匿名内部类是一种特殊的局部内部类匿名指的是程序员不需要为这个类声明名字默认有个隐藏的名字匿名内部类本质是一个子类同时会立即构建一个子类对象只有一个抽象方法的接口就是函数式接口在接口上加上注解集合是一种容器用来装数据的类似于数组集合的大小可变泛型定义类接口方法时同时声明了一个或者多个类型变量通配符可以在使用泛型时代表一切类型是在定义泛型的时候使用泛型的上下限表示只能是或者的子类表示只能是或者的父类泛型和集合不支持基本数据类型只能支持对象类型引用数据类型泛型只存在编译期间包装类就是把基本类型的数据包装成对象的类型集合特点系列集合添加的元素是有序可重复有索引底层是基于数组存储数据的底层是基于双链表存储数据的系列集合添加的元素是无序不重复无索引无序不重复无索引有序不重复无索引按照大小默认升序排序不重复无索引的遍历方式一迭代器遍历迭代器是用来遍历集合的专用方式数组没有迭代器二增强循环元素的数据类型变量名数组或者集合三表达式三种方式的区别认识并发修改异常问题遍历集合的同时又存在增删集合元素的行为时可能出现业务异常这种现象被称之为并发修改异常问题增强循环和遍历均不能解决并发修改异常问题因此它们只适合做数据的遍历不适合同时做增删操作集合的特有方法集合因为支持索引所以多了很多与索引相关的方法当然的功能也都继承了遍历方式循环迭代器增强表达式哈希值一个类型的随机值中每个对象都有一个哈希值返回对象的哈希码值集合哈希表基于数组链表红黑树如果希望认为内容一样是同一个对象重写和方法的底层原理基于哈希表数组链表红黑树实现的但是它的每个元素都额外的多了一个双链表的机制记录它前后元素的位置集合双列认识集合键值对集合所有键是不允许重复的但值可以重复键和值是一一对应的每一个键只能找到自己对应的值需要存储一一对应的数据时可以考虑用无序不重复无索引由键决定的特点有序不重复无索引按照大小默认升序排序不重复无索引遍历方式键找值先获取集合全部的键再通过遍历键来找值键值对把键值对看成一个整体遍历流流大量的结合了的语法风格来编程功能高效代码简洁可读性好获取流的方式获取集合的流获取数组的流可变参数可以不传数据可以传一个或者同时传多个数据给它也可以传一个数组存储数据的方案文件可以长久保存文件在电脑磁盘中保存即便断电或者程序终止文件中的数据也不会丢失递归递归如果没有控制好终止会出现递归死循环导致栈内存溢出错误什么是框架框架是一个预先写好的代码库或一组工具旨在简化和加速开发过程多线程线程是一个程序内部的一条执行流程多线程是指从软硬件上实现的多条执行流程的技术多条线程由负责调度执行并发和并行同时进行并发分时轮询的执行线程并行同一时刻同时在执行创建线程方式一继承类编程比较简单但扩展性较差不能继承其他的类不能返回变成执行的结果方式二实现接口扩展性强实现该接口的同时还可以继承其他的类但编程相对复杂不能返回线程执行的结果方式三实现接口扩展性强实现该接口的同时还可以继承其他的类可以得到线程执行的结果变成相对复杂线程池线程池是一个可以复用线程的技术创建线程池通过的实现类自创建一个线程池对象使用线程池的工具类调用方法返回不同特点的线程池对象网络通信三要素地址端口协议反射反射是加载类并允许以编程的方式解剖类中的各种成分成员变量方法构造器等作用基本作用可以得到一个类的全部成分然后操作可以破坏封装性可以绕过泛型的约束最重要的用途是适合做的框架基本上主流的框架都会基于反射设计出一些通用的功能注解作用让其他程序根据注解信息来决定怎么执行该程序注解本质上是一个接口元注解注解注解的注解代理方法在创建代理时需要接几个参数每个参数的含义是什么参数一用于执行用哪个类加载器去加载生成的代理类参数二用于指定代理类需要实现的接口明星类实现了哪些接口代理类就实现哪些接口参数三用于指定代理类需要如何去代理代理要做的事情记录日志定义日志记录对象事务一组操作的集合要么全部成功要么全部失败存储文件阿里云面向切面编程面向方面编程需求统计所有业务层方法的执行耗时核心概念连接点可以被控制的方法暗含方法执行时的相关信息通知指那些重复的逻辑也就是共性功能最终体现为一个方法切入点匹配连接点的条件通知仅会在切入点方法执行时被应用切面描述通知与切入点的对应关系通知切入点目标对象通知所应用的对象线程的局部变量为每个线程提供单独一份存储空间具有线程隔离的效果不同的线程之间不会相互干扰应用场景在同一个线程同一个请求中进行数据共享外部配置优先级命令行参数系统属性外部内部内部配置优先级推荐统一使用容器的默认是单例的单例的默认是项目启动时实例化的通过可以延迟初始化的线程安全取决于的状态及的作用域单例如果是无状态的内部不保存任何状态信息则是线程安全的单例如果是有状态的内部会保存状态信息多个线程会同时操作该时可能会出现数据不一致的问题这样的则是线程不安全的多例每一次请求都是一个全新的对象所以线程安全',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-09-08 17:42:19',
+  postMainColor: '',
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#18171d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f9fe')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+          const isLightMode = window.matchMedia('(prefers-color-scheme: light)').matches
+          const isNotSpecified = window.matchMedia('(prefers-color-scheme: no-preference)').matches
+          const hasNoSupport = !isDarkMode && !isLightMode && !isNotSpecified
+
+          if (t === undefined) {
+            if (isLightMode) activateLightMode()
+            else if (isDarkMode) activateDarkMode()
+            else if (isNotSpecified || hasNoSupport) {
+              const now = new Date()
+              const hour = now.getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            window.matchMedia('(prefers-color-scheme: dark)').addListener(e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else if (t === 'light') activateLightMode()
+          else activateDarkMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body data-type="anzhiyu"><div id="web_bg"></div><div id="an_music_bg"></div><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.10/progress_bar/progress_bar.css"/><script async="async" src="https://cdn.cbd.int/pace-js@1.2.4/pace.min.js" data-pace-options="{ &quot;restartOnRequestAfter&quot;:false,&quot;eventLag&quot;:false}"></script><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><div id="nav-group"><span id="blog_name"><div class="back-home-button"><i class="anzhiyufont anzhiyu-icon-grip-vertical"></i><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" href="https://symwssy.github.io/" title="博客"><img class="back-menu-item-icon" src="/images/happy.png" alt="博客"/><span class="back-menu-item-text">博客</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://image.anheyu.com/" title="安知鱼图床"><img class="back-menu-item-icon" src="https://image.anheyu.com/favicon.ico" alt="安知鱼图床"/><span class="back-menu-item-text">安知鱼图床</span></a></div></div></div></div><a id="site-name" href="/" accesskey="h"><div class="title">Hexo</div><i class="anzhiyufont anzhiyu-icon-house-chimney"></i></a></span><div class="mask-name-container"><div id="name-container"><a id="page-name" href="javascript:anzhiyu.scrollToDest(0, 500)">PAGE_NAME</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 友链</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/links/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人帐</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/fcircle/"><i class="anzhiyufont anzhiyu-icon-artstation faa-tada" style="font-size: 0.9em;"></i><span> 朋友圈</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/comments/"><i class="anzhiyufont anzhiyu-icon-envelope faa-tada" style="font-size: 0.9em;"></i><span> 留言板</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 我的</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/album/"><i class="anzhiyufont anzhiyu-icon-images faa-tada" style="font-size: 0.9em;"></i><span> 相册集</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button" id="randomPost_button"><a class="site-page" onclick="toRandomPost()" title="随机前往一个文章" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-dice"></i></a></div><input id="center-console" type="checkbox"/><label class="widget" for="center-console" title="中控台" onclick="anzhiyu.switchConsole();"><i class="left"></i><i class="widget center"></i><i class="widget right"></i></label><div id="console"><div class="console-card-group-reward"><ul class="reward-all console-card"><li class="reward-item"><a href="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-weichat.png" target="_blank"><img class="post-qr-code-img" alt="微信" src="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-weichat.png"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-alipay.png" target="_blank"><img class="post-qr-code-img" alt="支付宝" src="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-alipay.png"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div><div class="console-card-group"><div class="console-card-group-left"><div class="console-card" id="card-newest-comments"><div class="card-content"><div class="author-content-item-tips">互动</div><span class="author-content-item-title"> Newest Comments</span></div><div class="aside-list"><span>loading...</span></div></div></div><div class="console-card-group-right"><div class="console-card tags"><div class="card-content"><div class="author-content-item-tips">兴趣点</div><span class="author-content-item-title">寻找你感兴趣的领域</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/AI/" style="font-size: 1.05rem;">AI<sup>6</sup></a><a href="/tags/Agent%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">Agent开发<sup>5</sup></a><a href="/tags/GUI/" style="font-size: 1.05rem;">GUI<sup>1</sup></a><a href="/tags/Java/" style="font-size: 1.05rem;">Java<sup>1</sup></a><a href="/tags/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8/" style="font-size: 1.05rem;">信息安全<sup>3</sup></a><a href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">全栈开发<sup>3</sup></a><a href="/tags/%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/" style="font-size: 1.05rem;">图像识别<sup>1</sup></a><a href="/tags/%E8%AF%BE%E7%A8%8B%E9%A1%B9%E7%9B%AE/" style="font-size: 1.05rem;">课程项目<sup>5</sup></a><a href="/tags/%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/" style="font-size: 1.05rem;">音乐播放器<sup>1</sup></a><a href="/tags/%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A/" style="font-size: 1.05rem;">项目报告<sup>5</sup></a></div></div><hr/></div></div><div class="console-card history"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-box-archiv"></i><span>文章</span></div><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>Archives</span></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">November 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/05/"><span class="card-archive-list-date">May 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/12/"><span class="card-archive-list-date">December 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">3</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2024/06/"><span class="card-archive-list-date">June 2024</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2024/03/"><span class="card-archive-list-date">March 2024</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">3</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2023/12/"><span class="card-archive-list-date">December 2023</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2023/05/"><span class="card-archive-list-date">May 2023</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li></ul></div><hr/></div></div></div><div class="button-group"><div class="console-btn-item"><a class="darkmode_switchbutton" title="显示模式切换" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-moon"></i></a></div><div class="console-btn-item" id="consoleHideAside" onclick="anzhiyu.hideAsideBtn()" title="边栏显示控制"><a class="asideSwitch"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></a></div><div class="console-btn-item" id="consoleMusic" onclick="anzhiyu.musicToggle()" title="音乐开关"><a class="music-switch"><i class="anzhiyufont anzhiyu-icon-music"></i></a></div></div><div class="console-mask" onclick="anzhiyu.hideConsole()" href="javascript:void(0);"></div></div><div class="nav-button" id="nav-totop"><a class="totopbtn" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i><span id="percent" onclick="anzhiyu.scrollToDest(0,500)">0</span></a></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);" title="切换"><i class="anzhiyufont anzhiyu-icon-bars"></i></a></div></div></div></nav><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original">原创</a><span class="post-meta-categories"><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%AD%A6%E4%B9%A0/" itemprop="url">学习</a></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>全栈开发</span></a></span></div></div><h1 class="post-title" itemprop="name headline">Java学习笔记基础</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="post-meta-icon anzhiyufont anzhiyu-icon-calendar-days"></i><span class="post-meta-label">Created</span><time itemprop="dateCreated datePublished" datetime="2025-12-18T10:59:34.000Z" title="Created 2025-12-18 18:59:34">2025-12-18</time></span></div><div class="meta-secondline"><span class="post-meta-separator">       </span><span class="post-meta-position" title="作者IP属地为青岛"><i class="anzhiyufont anzhiyu-icon-location-dot"></i>青岛</span></div></div></div><section class="main-hero-waves-area waves-area"><svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z"></path></defs><g class="parallax"><use href="#gentle-wave" x="48" y="0"></use><use href="#gentle-wave" x="48" y="3"></use><use href="#gentle-wave" x="48" y="5"></use><use href="#gentle-wave" x="48" y="7"></use></g></svg></section><div id="post-top-cover"><img class="nolazyload" id="post-top-bg" src="/img/default_cover.jpg"></div></header><main id="blog-container"><div class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container" itemscope itemtype="https://symwssy.github.io/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/"><header><a class="post-meta-categories" href="/categories/%E5%AD%A6%E4%B9%A0/" itemprop="url">学习</a><a href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" tabindex="-1" itemprop="url">全栈开发</a><h1 id="CrawlerTitle" itemprop="name headline">Java学习笔记基础</h1><span itemprop="author" itemscope itemtype="http://schema.org/Person">symwssy</span><time itemprop="dateCreated datePublished" datetime="2025-12-18T10:59:34.000Z" title="undefined 2025-12-18 18:59:34">2025-12-18</time></header><p>1.变量是存储数据的小空间不是里面的数据</p>
+<p>2.变量只能存一个值，不允许重复定义，使用之前一定要赋值。一条语句可以定义多个变量，也可以连续赋值。</p>
+<p>3.标识符的命名规则：由数字，字母，下划线，美元符组成，不能以数字开头，不能是关键字，区分大小写。</p>
+<p>4.类型不一样不能运算，转换成同类型才能运算。</p>
+<p>不同类型的数据进行计算，默认采用隐式转换。</p>
+<ul>
+<li><p>数组是一个可以存储多个数据类型的变量的容器</p>
+</li>
+<li><p>动态初始化：创建数组的时候指定长度，系统自动赋值</p>
+</li>
+<li><p>方法：程序中的独立功能，也是最小的执行单元</p>
+</li>
+<li><p>栈内存：每个线程都有自己独立的栈，目前只要考虑一个即可，方法被调用进栈执行，执行完毕出栈</p>
+</li>
+<li><p>堆内存：所有线程共享，存储对象，数组，字符串常量池，new关键字</p>
+</li>
+<li><p>方法区：存储字节码信息</p>
+</li>
+<li><p>this：区分成员变量和局部变量，所在方法调用者的内存地址</p>
+</li>
+<li><p>内存：所在方法调用者的地址值</p>
+</li>
+<li><p>static：静态变量，被该类所有对象共享</p>
+</li>
+<li><p>静态变量是随着类的加载而加载的，优先于对象出现的</p>
+</li>
+<li><p>静态方法只能访问静态变量和其他的静态方法</p>
+</li>
+<li><p>非静态方法可以访问静态变量或者静态方法，也可以访问非静态的成员变量和非静态的成员方法</p>
+</li>
+<li><p>静态方法中没有this关键字</p>
+</li>
+<li><p>非静态方法要根据对象调用，静态方法随着类的加载而加载</p>
+</li>
+<li><p>常量名大写，多个单词之间用下划线隔开</p>
+</li>
+<li><p>枚举是一个特殊的Javabean类，这个类的对象是有限个</p>
+</li>
+<li><p>面向对象的三大特征：封装继承多态</p>
+</li>
+<li><p>子类能继承父类的非私有成员</p>
+</li>
+<li><p>private：只能本类访问</p>
+</li>
+<li><p>缺省：当前类，同一个包</p>
+</li>
+<li><p>protected：本类，同一个包，子类</p>
+</li>
+<li><p>public：所有类访问</p>
+</li>
+<li><p>Object是所有类的祖宗类</p>
+</li>
+<li><p>子类和父类中出现了重名的成员，用super指定访问父类。</p>
+</li>
+<li><p>方法重写：当子类觉得父类中的某个方法不好用或者无法满足自己的需求时，可以重写一个方法名称、参数列表一样的方法，去覆盖父类的这个方法</p>
+</li>
+<li><p>方法重写的校验注解@Override：要求方法名称和形参列表必须和重写方法一致</p>
+</li>
+<li><p>子类重写父类方法时，访问权限必须大于或等于父类该方法的权限</p>
+</li>
+<li><p>重写的方法返回值类型必须和被重写方法的返回值类型一致</p>
+</li>
+<li><p>私有方法，静态方法不能被重写</p>
+</li>
+<li><p>子类的全部构造器都会先调用父类的构造器，再执行自己</p>
+</li>
+<li><p>任意类的构造器中，可以通过this（）调用本类的兄弟构造器</p>
+</li>
+<li><p>多态是在继承&#x2F;实现情况下的一种现象，表现为：对象多态，行为多态</p>
+</li>
+<li><p>多态：方法：编译看左，运行看右 成员变量：编译看左，运行看左</p>
+</li>
+<li><p>多态的好处1：在多态形式下，右边对象是解耦合的，更便于扩展和维护</p>
+</li>
+<li><p>多态的好处2：父类类型的变量作为参数，可以接受一个子类对象</p>
+</li>
+<li><p>单例设计模式：确保某个类只能创建一个对象</p>
+</li>
+<li><p>抽象类中不一定有抽象方法，有抽象方法的类一定是抽象类</p>
+</li>
+<li><p>抽象类不能创建对象，仅作为一种特殊的父类，让子类继承并实现</p>
+</li>
+<li><p>代码块是类的五大成分之一（成员变量，构造器，方法，代码块，内部类）</p>
+</li>
+<li><p>外部类名称.内部类名称 对象名 &#x3D; new 外部类名称（）.new 内部类名称（）</p>
+</li>
+<li><p>有static修饰的内部类，属于外部类自己持有</p>
+</li>
+<li><p>静态内部类中可以直接访问外部类的静态成员。</p>
+</li>
+<li><p>静态内部类中不可以直接访问外部类的实例成员。</p>
+</li>
+<li><p>匿名内部类是一种特殊的局部内部类，匿名指的是程序员不需要为这个类声明名字，默认有个隐藏的名字。</p>
+</li>
+<li><p>匿名内部类本质是一个子类，同时会立即构建一个子类对象</p>
+</li>
+<li><p>只有一个抽象方法的接口就是函数式接口，在接口上加上@FuncationalInterface注解</p>
+</li>
+<li><p>集合是一种容器，用来装数据的，类似于数组，集合的大小可变</p>
+</li>
+<li><p>泛型：定义类、接口、方法时，同时声明了一个或者多个类型变量</p>
+</li>
+<li><p>通配符？可以在使用泛型时代表一切类型，ETKV是在定义泛型的时候使用</p>
+</li>
+<li><p>泛型的上下限： ？extends E ：表示？只能是E或者E的子类 ？super E ：表示？只能是E或者E的父类</p>
+</li>
+<li><p>泛型和集合不支持基本数据类型，只能支持对象类型（引用数据类型）</p>
+</li>
+<li><p>泛型只存在编译期间</p>
+</li>
+<li><p>包装类就是把基本类型的数据包装成对象的类型</p>
+<h4 id="Collection集合特点"><a href="#Collection集合特点" class="headerlink" title="Collection集合特点"></a>Collection集合特点</h4><h5 id="List系列集合：添加的元素是有序、可重复、有索引"><a href="#List系列集合：添加的元素是有序、可重复、有索引" class="headerlink" title="List系列集合：添加的元素是有序、可重复、有索引"></a>List系列集合：添加的元素是有序、可重复、有索引</h5><ul>
+<li>ArrayList（底层是基于数组存储数据的）,LinekdList（底层是基于双链表存储数据的）</li>
+</ul>
+<h5 id="Set系列集合：添加的元素是无序、不重复、无索引"><a href="#Set系列集合：添加的元素是无序、不重复、无索引" class="headerlink" title="Set系列集合：添加的元素是无序、不重复、无索引"></a>Set系列集合：添加的元素是无序、不重复、无索引</h5><ul>
+<li>HashSet：无序，不重复，无索引</li>
+<li>LinkedHashSet：有序、不重复、无索引</li>
+<li>TreeSet：按照大小默认升序排序、不重复、无索引</li>
+</ul>
+<h4 id="Collection的遍历方式"><a href="#Collection的遍历方式" class="headerlink" title="Collection的遍历方式"></a>Collection的遍历方式</h4><h5 id="一：迭代器遍历"><a href="#一：迭代器遍历" class="headerlink" title="一：迭代器遍历"></a>一：迭代器遍历</h5><h6 id="迭代器是用来遍历集合的专用方式（数组没有迭代器）"><a href="#迭代器是用来遍历集合的专用方式（数组没有迭代器）" class="headerlink" title="迭代器是用来遍历集合的专用方式（数组没有迭代器）"></a>迭代器是用来遍历集合的专用方式（数组没有迭代器）</h6><h5 id="二：增强for循环"><a href="#二：增强for循环" class="headerlink" title="二：增强for循环"></a>二：增强for循环</h5><h6 id="for（元素的数据类型-变量名-：数组或者集合）"><a href="#for（元素的数据类型-变量名-：数组或者集合）" class="headerlink" title="for（元素的数据类型 变量名 ：数组或者集合）{}"></a>for（元素的数据类型 变量名 ：数组或者集合）{}</h6><h5 id="三：Lambda表达式"><a href="#三：Lambda表达式" class="headerlink" title="三：Lambda表达式"></a>三：Lambda表达式</h5><h6 id="default-void-forEach-Consumer-action"><a href="#default-void-forEach-Consumer-action" class="headerlink" title="default void forEach(Consumer&lt;? super T&gt; action)"></a>default void forEach(Consumer&lt;? super T&gt; action)</h6><h5 id="三种方式的区别："><a href="#三种方式的区别：" class="headerlink" title="三种方式的区别："></a>三种方式的区别：</h5><h6 id="认识并发修改异常问题：遍历集合的同时又存在增删集合元素的行为时可能出现业务异常，这种现象被称之为并发修改异常问题"><a href="#认识并发修改异常问题：遍历集合的同时又存在增删集合元素的行为时可能出现业务异常，这种现象被称之为并发修改异常问题" class="headerlink" title="认识并发修改异常问题：遍历集合的同时又存在增删集合元素的行为时可能出现业务异常，这种现象被称之为并发修改异常问题"></a>认识并发修改异常问题：遍历集合的同时又存在增删集合元素的行为时可能出现业务异常，这种现象被称之为并发修改异常问题</h6><ul>
+<li>增强for循环和Lambda遍历均不能解决并发修改异常问题，因此它们只适合做数据的遍历，不适合同时做增删操作。</li>
+</ul>
+<h4 id="List集合的特有方法"><a href="#List集合的特有方法" class="headerlink" title="List集合的特有方法"></a>List集合的特有方法</h4><ul>
+<li>List集合因为支持索引，所以多了很多与索引相关的方法，当然，Collection的功能List也都继承了。</li>
+</ul>
+<h5 id="遍历方式：For循环，迭代器，增强for，lambda表达式"><a href="#遍历方式：For循环，迭代器，增强for，lambda表达式" class="headerlink" title="遍历方式：For循环，迭代器，增强for，lambda表达式"></a>遍历方式：For循环，迭代器，增强for，lambda表达式</h5><h4 id="哈希值："><a href="#哈希值：" class="headerlink" title="哈希值："></a>哈希值：</h4><ul>
+<li>一个int类型的随机值，Java中每个对象都有一个哈希值</li>
+<li>public int hashCode():返回对象的哈希码值</li>
+</ul>
+<h5 id="HashSet集合：哈希表基于数组-链表-红黑树"><a href="#HashSet集合：哈希表基于数组-链表-红黑树" class="headerlink" title="HashSet集合：哈希表基于数组+链表+红黑树"></a>HashSet集合：哈希表基于数组+链表+红黑树</h5><h5 id="如果希望hashset认为内容一样是同一个对象，重写hashcode和equals方法"><a href="#如果希望hashset认为内容一样是同一个对象，重写hashcode和equals方法" class="headerlink" title="如果希望hashset认为内容一样是同一个对象，重写hashcode和equals方法"></a>如果希望hashset认为内容一样是同一个对象，重写hashcode和equals方法</h5><h4 id="LinkedHashSet的底层原理"><a href="#LinkedHashSet的底层原理" class="headerlink" title="LinkedHashSet的底层原理"></a>LinkedHashSet的底层原理</h4><ul>
+<li>基于哈希表(数组，链表，红黑树)实现的，但是它的每个元素都额外的多了一个双链表的机制记录它前后元素的位置</li>
+</ul>
+<h4 id="Map集合（双列）"><a href="#Map集合（双列）" class="headerlink" title="Map集合（双列）"></a>Map集合（双列）</h4><h5 id="认识Map集合："><a href="#认识Map集合：" class="headerlink" title="认识Map集合："></a>认识Map集合：</h5><ul>
+<li>键值对集合</li>
+<li>所有键是不允许重复的，但值可以重复，键和值是一一对应的，每一个键只能找到自己对应的值</li>
+<li>需要存储一一对应的数据时，可以考虑用map</li>
+</ul>
+<h5 id="HashMap：无序，不重复，无索引"><a href="#HashMap：无序，不重复，无索引" class="headerlink" title="HashMap：无序，不重复，无索引"></a>HashMap：无序，不重复，无索引</h5><h5 id="LinkedHashMap：由键决定的特点：有序，不重复，无索引"><a href="#LinkedHashMap：由键决定的特点：有序，不重复，无索引" class="headerlink" title="LinkedHashMap：由键决定的特点：有序，不重复，无索引"></a>LinkedHashMap：由键决定的特点：有序，不重复，无索引</h5><h5 id="TreeMap：按照大小默认升序排序、不重复、无索引"><a href="#TreeMap：按照大小默认升序排序、不重复、无索引" class="headerlink" title="TreeMap：按照大小默认升序排序、不重复、无索引"></a>TreeMap：按照大小默认升序排序、不重复、无索引</h5><h5 id="遍历方式："><a href="#遍历方式：" class="headerlink" title="遍历方式："></a>遍历方式：</h5><h6 id="键找值：先获取Map集合全部的键，再通过遍历键来找值"><a href="#键找值：先获取Map集合全部的键，再通过遍历键来找值" class="headerlink" title="键找值：先获取Map集合全部的键，再通过遍历键来找值"></a>键找值：先获取Map集合全部的键，再通过遍历键来找值</h6><h6 id="键值对：把键值对看成一个整体遍历"><a href="#键值对：把键值对看成一个整体遍历" class="headerlink" title="键值对：把键值对看成一个整体遍历"></a>键值对：把键值对看成一个整体遍历</h6><h6 id="Lambda：default-void-forEach（Biconsumer-action"><a href="#Lambda：default-void-forEach（Biconsumer-action" class="headerlink" title="Lambda：default void forEach（Biconsumer&lt;? super K, ? super V&gt; action)"></a>Lambda：default void forEach（Biconsumer&lt;? super K, ? super V&gt; action)</h6><h4 id="Stream流"><a href="#Stream流" class="headerlink" title="Stream流"></a>Stream流</h4><h5 id="Stream流大量的结合了lambda的语法风格来编程，功能高效，代码简洁，可读性好。"><a href="#Stream流大量的结合了lambda的语法风格来编程，功能高效，代码简洁，可读性好。" class="headerlink" title="Stream流大量的结合了lambda的语法风格来编程，功能高效，代码简洁，可读性好。"></a>Stream流大量的结合了lambda的语法风格来编程，功能高效，代码简洁，可读性好。</h5><h5 id="获取stream流的方式："><a href="#获取stream流的方式：" class="headerlink" title="获取stream流的方式："></a>获取stream流的方式：</h5><h6 id="获取集合的stream流"><a href="#获取集合的stream流" class="headerlink" title="获取集合的stream流"></a>获取集合的stream流</h6><ul>
+<li>default Stream<E> stream</li>
+</ul>
+<h6 id="获取数组的stream流"><a href="#获取数组的stream流" class="headerlink" title="获取数组的stream流"></a>获取数组的stream流</h6><ul>
+<li>public static <T> Stream<T> stream(T[] array)</li>
+<li>public static<T> Stream<T> of(T…values)</li>
+</ul>
+<h4 id="可变参数"><a href="#可变参数" class="headerlink" title="可变参数"></a>可变参数</h4><h5 id="可以不传数据，可以传一个或者同时传多个数据给它，也可以传一个数组。eg-int…nums"><a href="#可以不传数据，可以传一个或者同时传多个数据给它，也可以传一个数组。eg-int…nums" class="headerlink" title="可以不传数据，可以传一个或者同时传多个数据给它，也可以传一个数组。eg. int…nums"></a>可以不传数据，可以传一个或者同时传多个数据给它，也可以传一个数组。eg. int…nums</h5><h4 id="存储数据的方案"><a href="#存储数据的方案" class="headerlink" title="存储数据的方案"></a>存储数据的方案</h4><ul>
+<li>文件可以长久保存</li>
+<li>文件在电脑磁盘中保存，即便断电或者程序终止，文件中的数据也不会丢失</li>
+</ul>
+<h4 id="递归"><a href="#递归" class="headerlink" title="递归"></a>递归</h4><h5 id="递归如果没有控制好终止，会出现递归死循环，导致栈内存溢出错误"><a href="#递归如果没有控制好终止，会出现递归死循环，导致栈内存溢出错误" class="headerlink" title="递归如果没有控制好终止，会出现递归死循环，导致栈内存溢出错误"></a>递归如果没有控制好终止，会出现递归死循环，导致栈内存溢出错误</h5><h4 id="什么是框架？"><a href="#什么是框架？" class="headerlink" title="什么是框架？"></a>什么是框架？</h4><h5 id="框架是一个预先写好的代码库或一组工具，旨在简化和加速开发过程"><a href="#框架是一个预先写好的代码库或一组工具，旨在简化和加速开发过程" class="headerlink" title="框架是一个预先写好的代码库或一组工具，旨在简化和加速开发过程"></a>框架是一个预先写好的代码库或一组工具，旨在简化和加速开发过程</h5><h4 id="多线程"><a href="#多线程" class="headerlink" title="多线程"></a>多线程</h4><h5 id="线程是一个程序内部的一条执行流程，多线程是指从软硬件上实现的多条执行流程的技术（多条线程由CPU负责调度执行）"><a href="#线程是一个程序内部的一条执行流程，多线程是指从软硬件上实现的多条执行流程的技术（多条线程由CPU负责调度执行）" class="headerlink" title="线程是一个程序内部的一条执行流程，多线程是指从软硬件上实现的多条执行流程的技术（多条线程由CPU负责调度执行）"></a>线程是一个程序内部的一条执行流程，多线程是指从软硬件上实现的多条执行流程的技术（多条线程由CPU负责调度执行）</h5><h5 id="并发和并行同时进行："><a href="#并发和并行同时进行：" class="headerlink" title="并发和并行同时进行："></a>并发和并行同时进行：</h5><ul>
+<li>并发：CPU分时轮询的执行线程</li>
+<li>并行：同一时刻同时在执行</li>
+</ul>
+<h5 id="创建线程："><a href="#创建线程：" class="headerlink" title="创建线程："></a>创建线程：</h5><ul>
+<li>方式一：继承Thread类:编程比较简单但扩展性较差，不能继承其他的类，不能返回变成执行的结果</li>
+<li>方式二：实现Runnable接口：扩展性强，实现该接口的同时还可以继承其他的类，但编程相对复杂，不能返回线程执行的结果</li>
+<li>方式三：实现Callable接口，扩展性强，实现该接口的同时还可以继承其他的类，可以得到线程执行的结果，变成相对复杂</li>
+</ul>
+<h4 id="线程池"><a href="#线程池" class="headerlink" title="线程池"></a>线程池</h4><ul>
+<li>线程池是一个可以复用线程的技术</li>
+</ul>
+<h5 id="创建线程池"><a href="#创建线程池" class="headerlink" title="创建线程池"></a>创建线程池</h5><ul>
+<li>通过ExecutorService的实现类ThreadPoolExecutor自创建一个线程池对象</li>
+<li>使用Executors（线程池的工具类）调用方法返回不同特点的线程池对象</li>
+</ul>
+<h4 id="网络通信三要素"><a href="#网络通信三要素" class="headerlink" title="网络通信三要素"></a>网络通信三要素</h4><h5 id="IP地址，端口，协议"><a href="#IP地址，端口，协议" class="headerlink" title="IP地址，端口，协议"></a>IP地址，端口，协议</h5><h4 id="反射"><a href="#反射" class="headerlink" title="反射"></a>反射</h4><h5 id="反射是加载类，并允许以编程的方式解剖类中的各种成分（成员变量，方法，构造器等）"><a href="#反射是加载类，并允许以编程的方式解剖类中的各种成分（成员变量，方法，构造器等）" class="headerlink" title="反射是加载类，并允许以编程的方式解剖类中的各种成分（成员变量，方法，构造器等）"></a>反射是加载类，并允许以编程的方式解剖类中的各种成分（成员变量，方法，构造器等）</h5><h5 id="作用："><a href="#作用：" class="headerlink" title="作用："></a>作用：</h5><h6 id="基本作用：可以得到一个类的全部成分然后操作"><a href="#基本作用：可以得到一个类的全部成分然后操作" class="headerlink" title="基本作用：可以得到一个类的全部成分然后操作"></a>基本作用：可以得到一个类的全部成分然后操作</h6><h6 id="可以破坏封装性"><a href="#可以破坏封装性" class="headerlink" title="可以破坏封装性"></a>可以破坏封装性</h6><h6 id="可以绕过泛型的约束"><a href="#可以绕过泛型的约束" class="headerlink" title="可以绕过泛型的约束"></a>可以绕过泛型的约束</h6><h6 id="最重要的用途是：适合做Java的框架，基本上，主流的框架都会基于反射设计出一些通用的功能"><a href="#最重要的用途是：适合做Java的框架，基本上，主流的框架都会基于反射设计出一些通用的功能" class="headerlink" title="最重要的用途是：适合做Java的框架，基本上，主流的框架都会基于反射设计出一些通用的功能"></a>最重要的用途是：适合做Java的框架，基本上，主流的框架都会基于反射设计出一些通用的功能</h6></li>
+</ul>
+<h4 id="注解"><a href="#注解" class="headerlink" title="注解"></a>注解</h4><h5 id="作用：让其他程序根据注解信息来决定怎么执行该程序"><a href="#作用：让其他程序根据注解信息来决定怎么执行该程序" class="headerlink" title="作用：让其他程序根据注解信息来决定怎么执行该程序"></a>作用：让其他程序根据注解信息来决定怎么执行该程序</h5><h5 id="注解本质上是一个接口"><a href="#注解本质上是一个接口" class="headerlink" title="注解本质上是一个接口"></a>注解本质上是一个接口</h5><h5 id="元注解：注解注解的注解"><a href="#元注解：注解注解的注解" class="headerlink" title="元注解：注解注解的注解"></a>元注解：注解注解的注解</h5><h4 id="代理"><a href="#代理" class="headerlink" title="代理"></a>代理</h4><h5 id="newlProxyInstance方法在创建代理时，需要接几个参数，每个参数的含义是什么？"><a href="#newlProxyInstance方法在创建代理时，需要接几个参数，每个参数的含义是什么？" class="headerlink" title="newlProxyInstance方法在创建代理时，需要接几个参数，每个参数的含义是什么？"></a>newlProxyInstance方法在创建代理时，需要接几个参数，每个参数的含义是什么？</h5><ul>
+<li>参数一：用于执行用哪个类加载器去加载生成的代理类</li>
+<li>参数二：用于指定代理类需要实现的接口：明星类实现了哪些接口，代理类就实现哪些接口</li>
+<li>参数三：用于指定代理类需要如何去代理（代理要做的事情）</li>
+</ul>
+<h4 id="logback"><a href="#logback" class="headerlink" title="logback"></a>logback</h4><h5 id="记录日志"><a href="#记录日志" class="headerlink" title="记录日志"></a>记录日志</h5><p>定义日志记录对象logger</p>
+<h4 id="事务"><a href="#事务" class="headerlink" title="事务"></a>事务</h4><h5 id="一组操作的集合，要么全部成功，要么全部失败"><a href="#一组操作的集合，要么全部成功，要么全部失败" class="headerlink" title="一组操作的集合，要么全部成功，要么全部失败"></a>一组操作的集合，要么全部成功，要么全部失败</h5><h3 id="存储文件阿里云OSS"><a href="#存储文件阿里云OSS" class="headerlink" title="存储文件阿里云OSS"></a>存储文件阿里云OSS</h3><h3 id="SpringAOP"><a href="#SpringAOP" class="headerlink" title="SpringAOP"></a>SpringAOP</h3><h4 id="面向切面编程，面向方面编程"><a href="#面向切面编程，面向方面编程" class="headerlink" title="面向切面编程，面向方面编程"></a>面向切面编程，面向方面编程</h4><h5 id="需求：统计所有业务层方法的执行耗时"><a href="#需求：统计所有业务层方法的执行耗时" class="headerlink" title="需求：统计所有业务层方法的执行耗时"></a>需求：统计所有业务层方法的执行耗时</h5><h5 id="核心概念："><a href="#核心概念：" class="headerlink" title="核心概念："></a>核心概念：</h5><ul>
+<li>连接点：JoinPoint，可以被AOP控制的方法（暗含方法执行时的相关信息）“</li>
+<li>通知：Advice，指那些 重复的逻辑，也就是共性功能（最终体现为一个方法）</li>
+<li>切入点：PointCut，匹配连接点的条件，通知仅会在切入点方法执行时被应用</li>
+<li>切面：Aspect，描述通知与切入点的对应关系（通知+切入点）</li>
+<li>目标对象：Target，通知所应用的对象</li>
+</ul>
+<h3 id="ThreadLocal"><a href="#ThreadLocal" class="headerlink" title="ThreadLocal"></a>ThreadLocal</h3><p>线程的局部变量，为每个线程提供单独一份存储空间，具有线程隔离的效果，不同的线程之间不会相互干扰</p>
+<h5 id="应用场景：在同一个线程-同一个请求中，进行数据共享"><a href="#应用场景：在同一个线程-同一个请求中，进行数据共享" class="headerlink" title="应用场景：在同一个线程&#x2F;同一个请求中，进行数据共享"></a>应用场景：在同一个线程&#x2F;同一个请求中，进行数据共享</h5><h3 id="SpringBoot"><a href="#SpringBoot" class="headerlink" title="SpringBoot"></a>SpringBoot</h3><p>外部配置优先级：命令行参数&gt;java系统属性</p>
+<p>外部&gt;内部 </p>
+<p>内部配置优先级：properties&gt;yml&gt;yaml</p>
+<p>推荐统一使用yml</p>
+<h4 id="Spring容器的bean"><a href="#Spring容器的bean" class="headerlink" title="Spring容器的bean"></a>Spring容器的bean</h4><ul>
+<li><p>默认是单例的</p>
+</li>
+<li><p>单例的bean，默认是项目启动时实例化的（通过@Lazy可以延迟初始化）</p>
+</li>
+<li><p>bean的线程安全取决于bean的状态及bean的作用域</p>
+</li>
+<li><p>单例bean：如果是无状态的bean，内部不保存任何状态信息，则是线程安全的</p>
+</li>
+<li><p>单例bean：如果是有状态的bean，内部会保存状态信息，多个线程会同时操作该bean时，可能会出现数据 不一致的问题，这样的bean则是线程不安全的</p>
+</li>
+<li><p>多例bean：每一次 请求都是一个全新的对象，所以线程安全</p>
+</li>
+</ul>
+</article><div class="post-copyright"><div class="copyright-cc-box"><i class="anzhiyufont anzhiyu-icon-copyright"></i></div><div class="post-copyright__author_box"><a class="post-copyright__author_img" href="/" title="头像"><img class="post-copyright__author_img_back" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/images/happy.png" title="头像" alt="头像"><img class="post-copyright__author_img_front" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/images/happy.png" title="头像" alt="头像"></a><div class="post-copyright__author_name">symwssy</div><div class="post-copyright__author_desc"></div></div><div class="post-copyright__post__info"><a class="post-copyright__original" title="该文章为原创文章，注意版权协议" href="https://symwssy.github.io/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/">原创</a><a class="post-copyright-title"><span onclick="rm.copyPageUrl('https://symwssy.github.io/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/')">Java学习笔记基础</span></a></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div class="rewardLeftButton"><div class="post-reward" onclick="anzhiyu.addRewardMask()"><div class="reward-button button--animated" title="赞赏作者"><i class="anzhiyufont anzhiyu-icon-hand-heart-fill"></i>打赏作者</div><div class="reward-main"><div class="reward-all"><span class="reward-title">感谢你赐予我前进的力量</span><ul class="reward-group"><li class="reward-item"><a href="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-weichat.png" target="_blank"><img class="post-qr-code-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-weichat.png" alt="微信"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-alipay.png" target="_blank"><img class="post-qr-code-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-alipay.png" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul><a class="reward-main-btn" href="/about/#about-reward" target="_blank"><div class="reward-text">赞赏者名单</div><div class="reward-dec">因为你们的支持让我意识到写文章的价值🙏</div></a></div></div></div><div id="quit-box" onclick="anzhiyu.removeRewardMask()" style="display: none"></div></div><div class="shareRight"><div class="share-link mobile"><div class="share-qrcode"><div class="share-button" title="使用手机访问这篇文章"><i class="anzhiyufont anzhiyu-icon-qrcode"></i></div><div class="share-main"><div class="share-main-all"><div id="qrcode" title="https://symwssy.github.io/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/"></div><div class="reward-dec">使用手机访问这篇文章</div></div></div></div></div><div class="share-link weibo"><a class="share-button" target="_blank" href="https://service.weibo.com/share/share.php?title=Java学习笔记基础&amp;url=https://symwssy.github.io/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/&amp;pic=/img/default_cover.jpg" rel="external nofollow noreferrer noopener"><i class="anzhiyufont anzhiyu-icon-weibo"></i></a></div><script>function copyCurrentPageUrl() {
+  var currentPageUrl = window.location.href;
+  var input = document.createElement("input");
+  input.setAttribute("value", currentPageUrl);
+  document.body.appendChild(input);
+  input.select();
+  input.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  document.body.removeChild(input);
+}</script><div class="share-link copyurl"><div class="share-button" id="post-share-url" title="复制链接" onclick="copyCurrentPageUrl()"><i class="anzhiyufont anzhiyu-icon-link"></i></div></div></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__box"><div class="post-meta__box__tag-list"><a class="post-meta__box__tags" href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>全栈开发<span class="tagsPageCount">3</span></a></div></div></div><div class="post_share"><div class="social-share" data-image="/img/R.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.cbd.int/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"/><script src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer="defer"></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2024/06/30/21%E7%B1%BB%E9%B8%9F%E7%B1%BB%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/"><img class="prev-cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/../images/K.jpg" onerror="onerror=null;src='/images/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous Post</div><div class="prev_info">21类鸟类图像识别</div></div></a></div><div class="next-post pull-right"><a href="/2025/12/28/%E5%89%8D%E7%AB%AF%E7%AE%97%E6%B3%95%E5%88%B7%E9%A2%98%E7%AC%94%E8%AE%B0/"><img class="next-cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="onerror=null;src='/images/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next Post</div><div class="next_info">前端算法刷题笔记</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="anzhiyufont anzhiyu-icon-thumbs-up fa-fw" style="font-size: 1.5rem; margin-right: 4px"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2025/12/28/%E5%89%8D%E7%AB%AF%E7%AE%97%E6%B3%95%E5%88%B7%E9%A2%98%E7%AC%94%E8%AE%B0/" title="前端算法刷题笔记"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2025-12-28</div><div class="title">前端算法刷题笔记</div></div></a></div><div><a href="/2025/12/28/Java%E5%90%8E%E7%AB%AF%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/" title="Java后端算法笔记"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2025-12-28</div><div class="title">Java后端算法笔记</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="author-info__sayhi" id="author-info__sayhi" onclick="anzhiyu.changeSayHelloText()"></div><div class="author-info-avatar"><img class="avatar-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/images/happy.png" onerror="this.onerror=null;this.src='/images/friend_404.gif'" alt="avatar"/><div class="author-status"><img class="g-status" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="https://bu.dusays.com/2023/08/24/64e6ce9c507bb.png" alt="status"/></div></div><div class="author-info__description"><div style="line-height:1.38;margin:0.6rem 0;text-align:justify;color:rgba(255, 255, 255, 0.8);">任何时间<b style="color:#fff">   </b>任何地点<b style="color:#fff">超级咸鱼</b><b style="color:#fff">一定上岸</b>。</div></div></div></div><div class="card-widget anzhiyu-right-widget" id="card-wechat" onclick="null"><div id="flip-wrapper"><div id="flip-content"><div class="face" style="background: url(/images/happy.png) center center / 100% no-repeat"></div><div class="back face" style="background: url(https://bu.dusays.com/2023/05/13/645fa415e8694.png) center center / 100% no-repeat"></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-bars"></i><span>Catalog</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#Collection%E9%9B%86%E5%90%88%E7%89%B9%E7%82%B9"><span class="toc-number">1.</span> <span class="toc-text">Collection集合特点</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#List%E7%B3%BB%E5%88%97%E9%9B%86%E5%90%88%EF%BC%9A%E6%B7%BB%E5%8A%A0%E7%9A%84%E5%85%83%E7%B4%A0%E6%98%AF%E6%9C%89%E5%BA%8F%E3%80%81%E5%8F%AF%E9%87%8D%E5%A4%8D%E3%80%81%E6%9C%89%E7%B4%A2%E5%BC%95"><span class="toc-number">1.1.</span> <span class="toc-text">List系列集合：添加的元素是有序、可重复、有索引</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#Set%E7%B3%BB%E5%88%97%E9%9B%86%E5%90%88%EF%BC%9A%E6%B7%BB%E5%8A%A0%E7%9A%84%E5%85%83%E7%B4%A0%E6%98%AF%E6%97%A0%E5%BA%8F%E3%80%81%E4%B8%8D%E9%87%8D%E5%A4%8D%E3%80%81%E6%97%A0%E7%B4%A2%E5%BC%95"><span class="toc-number">1.2.</span> <span class="toc-text">Set系列集合：添加的元素是无序、不重复、无索引</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Collection%E7%9A%84%E9%81%8D%E5%8E%86%E6%96%B9%E5%BC%8F"><span class="toc-number">2.</span> <span class="toc-text">Collection的遍历方式</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%B8%80%EF%BC%9A%E8%BF%AD%E4%BB%A3%E5%99%A8%E9%81%8D%E5%8E%86"><span class="toc-number">2.1.</span> <span class="toc-text">一：迭代器遍历</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#%E8%BF%AD%E4%BB%A3%E5%99%A8%E6%98%AF%E7%94%A8%E6%9D%A5%E9%81%8D%E5%8E%86%E9%9B%86%E5%90%88%E7%9A%84%E4%B8%93%E7%94%A8%E6%96%B9%E5%BC%8F%EF%BC%88%E6%95%B0%E7%BB%84%E6%B2%A1%E6%9C%89%E8%BF%AD%E4%BB%A3%E5%99%A8%EF%BC%89"><span class="toc-number">2.1.1.</span> <span class="toc-text">迭代器是用来遍历集合的专用方式（数组没有迭代器）</span></a></li></ol></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BA%8C%EF%BC%9A%E5%A2%9E%E5%BC%BAfor%E5%BE%AA%E7%8E%AF"><span class="toc-number">2.2.</span> <span class="toc-text">二：增强for循环</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#for%EF%BC%88%E5%85%83%E7%B4%A0%E7%9A%84%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B-%E5%8F%98%E9%87%8F%E5%90%8D-%EF%BC%9A%E6%95%B0%E7%BB%84%E6%88%96%E8%80%85%E9%9B%86%E5%90%88%EF%BC%89"><span class="toc-number">2.2.1.</span> <span class="toc-text">for（元素的数据类型 变量名 ：数组或者集合）{}</span></a></li></ol></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%B8%89%EF%BC%9ALambda%E8%A1%A8%E8%BE%BE%E5%BC%8F"><span class="toc-number">2.3.</span> <span class="toc-text">三：Lambda表达式</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#default-void-forEach-Consumer-action"><span class="toc-number">2.3.1.</span> <span class="toc-text">default void forEach(Consumer&lt;? super T&gt; action)</span></a></li></ol></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%B8%89%E7%A7%8D%E6%96%B9%E5%BC%8F%E7%9A%84%E5%8C%BA%E5%88%AB%EF%BC%9A"><span class="toc-number">2.4.</span> <span class="toc-text">三种方式的区别：</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#%E8%AE%A4%E8%AF%86%E5%B9%B6%E5%8F%91%E4%BF%AE%E6%94%B9%E5%BC%82%E5%B8%B8%E9%97%AE%E9%A2%98%EF%BC%9A%E9%81%8D%E5%8E%86%E9%9B%86%E5%90%88%E7%9A%84%E5%90%8C%E6%97%B6%E5%8F%88%E5%AD%98%E5%9C%A8%E5%A2%9E%E5%88%A0%E9%9B%86%E5%90%88%E5%85%83%E7%B4%A0%E7%9A%84%E8%A1%8C%E4%B8%BA%E6%97%B6%E5%8F%AF%E8%83%BD%E5%87%BA%E7%8E%B0%E4%B8%9A%E5%8A%A1%E5%BC%82%E5%B8%B8%EF%BC%8C%E8%BF%99%E7%A7%8D%E7%8E%B0%E8%B1%A1%E8%A2%AB%E7%A7%B0%E4%B9%8B%E4%B8%BA%E5%B9%B6%E5%8F%91%E4%BF%AE%E6%94%B9%E5%BC%82%E5%B8%B8%E9%97%AE%E9%A2%98"><span class="toc-number">2.4.1.</span> <span class="toc-text">认识并发修改异常问题：遍历集合的同时又存在增删集合元素的行为时可能出现业务异常，这种现象被称之为并发修改异常问题</span></a></li></ol></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#List%E9%9B%86%E5%90%88%E7%9A%84%E7%89%B9%E6%9C%89%E6%96%B9%E6%B3%95"><span class="toc-number">3.</span> <span class="toc-text">List集合的特有方法</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E9%81%8D%E5%8E%86%E6%96%B9%E5%BC%8F%EF%BC%9AFor%E5%BE%AA%E7%8E%AF%EF%BC%8C%E8%BF%AD%E4%BB%A3%E5%99%A8%EF%BC%8C%E5%A2%9E%E5%BC%BAfor%EF%BC%8Clambda%E8%A1%A8%E8%BE%BE%E5%BC%8F"><span class="toc-number">3.1.</span> <span class="toc-text">遍历方式：For循环，迭代器，增强for，lambda表达式</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%93%88%E5%B8%8C%E5%80%BC%EF%BC%9A"><span class="toc-number">4.</span> <span class="toc-text">哈希值：</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#HashSet%E9%9B%86%E5%90%88%EF%BC%9A%E5%93%88%E5%B8%8C%E8%A1%A8%E5%9F%BA%E4%BA%8E%E6%95%B0%E7%BB%84-%E9%93%BE%E8%A1%A8-%E7%BA%A2%E9%BB%91%E6%A0%91"><span class="toc-number">4.1.</span> <span class="toc-text">HashSet集合：哈希表基于数组+链表+红黑树</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%A6%82%E6%9E%9C%E5%B8%8C%E6%9C%9Bhashset%E8%AE%A4%E4%B8%BA%E5%86%85%E5%AE%B9%E4%B8%80%E6%A0%B7%E6%98%AF%E5%90%8C%E4%B8%80%E4%B8%AA%E5%AF%B9%E8%B1%A1%EF%BC%8C%E9%87%8D%E5%86%99hashcode%E5%92%8Cequals%E6%96%B9%E6%B3%95"><span class="toc-number">4.2.</span> <span class="toc-text">如果希望hashset认为内容一样是同一个对象，重写hashcode和equals方法</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#LinkedHashSet%E7%9A%84%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86"><span class="toc-number">5.</span> <span class="toc-text">LinkedHashSet的底层原理</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Map%E9%9B%86%E5%90%88%EF%BC%88%E5%8F%8C%E5%88%97%EF%BC%89"><span class="toc-number">6.</span> <span class="toc-text">Map集合（双列）</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E8%AE%A4%E8%AF%86Map%E9%9B%86%E5%90%88%EF%BC%9A"><span class="toc-number">6.1.</span> <span class="toc-text">认识Map集合：</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#HashMap%EF%BC%9A%E6%97%A0%E5%BA%8F%EF%BC%8C%E4%B8%8D%E9%87%8D%E5%A4%8D%EF%BC%8C%E6%97%A0%E7%B4%A2%E5%BC%95"><span class="toc-number">6.2.</span> <span class="toc-text">HashMap：无序，不重复，无索引</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#LinkedHashMap%EF%BC%9A%E7%94%B1%E9%94%AE%E5%86%B3%E5%AE%9A%E7%9A%84%E7%89%B9%E7%82%B9%EF%BC%9A%E6%9C%89%E5%BA%8F%EF%BC%8C%E4%B8%8D%E9%87%8D%E5%A4%8D%EF%BC%8C%E6%97%A0%E7%B4%A2%E5%BC%95"><span class="toc-number">6.3.</span> <span class="toc-text">LinkedHashMap：由键决定的特点：有序，不重复，无索引</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#TreeMap%EF%BC%9A%E6%8C%89%E7%85%A7%E5%A4%A7%E5%B0%8F%E9%BB%98%E8%AE%A4%E5%8D%87%E5%BA%8F%E6%8E%92%E5%BA%8F%E3%80%81%E4%B8%8D%E9%87%8D%E5%A4%8D%E3%80%81%E6%97%A0%E7%B4%A2%E5%BC%95"><span class="toc-number">6.4.</span> <span class="toc-text">TreeMap：按照大小默认升序排序、不重复、无索引</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E9%81%8D%E5%8E%86%E6%96%B9%E5%BC%8F%EF%BC%9A"><span class="toc-number">6.5.</span> <span class="toc-text">遍历方式：</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#%E9%94%AE%E6%89%BE%E5%80%BC%EF%BC%9A%E5%85%88%E8%8E%B7%E5%8F%96Map%E9%9B%86%E5%90%88%E5%85%A8%E9%83%A8%E7%9A%84%E9%94%AE%EF%BC%8C%E5%86%8D%E9%80%9A%E8%BF%87%E9%81%8D%E5%8E%86%E9%94%AE%E6%9D%A5%E6%89%BE%E5%80%BC"><span class="toc-number">6.5.1.</span> <span class="toc-text">键找值：先获取Map集合全部的键，再通过遍历键来找值</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#%E9%94%AE%E5%80%BC%E5%AF%B9%EF%BC%9A%E6%8A%8A%E9%94%AE%E5%80%BC%E5%AF%B9%E7%9C%8B%E6%88%90%E4%B8%80%E4%B8%AA%E6%95%B4%E4%BD%93%E9%81%8D%E5%8E%86"><span class="toc-number">6.5.2.</span> <span class="toc-text">键值对：把键值对看成一个整体遍历</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#Lambda%EF%BC%9Adefault-void-forEach%EF%BC%88Biconsumer-action"><span class="toc-number">6.5.3.</span> <span class="toc-text">Lambda：default void forEach（Biconsumer&lt;? super K, ? super V&gt; action)</span></a></li></ol></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Stream%E6%B5%81"><span class="toc-number">7.</span> <span class="toc-text">Stream流</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#Stream%E6%B5%81%E5%A4%A7%E9%87%8F%E7%9A%84%E7%BB%93%E5%90%88%E4%BA%86lambda%E7%9A%84%E8%AF%AD%E6%B3%95%E9%A3%8E%E6%A0%BC%E6%9D%A5%E7%BC%96%E7%A8%8B%EF%BC%8C%E5%8A%9F%E8%83%BD%E9%AB%98%E6%95%88%EF%BC%8C%E4%BB%A3%E7%A0%81%E7%AE%80%E6%B4%81%EF%BC%8C%E5%8F%AF%E8%AF%BB%E6%80%A7%E5%A5%BD%E3%80%82"><span class="toc-number">7.1.</span> <span class="toc-text">Stream流大量的结合了lambda的语法风格来编程，功能高效，代码简洁，可读性好。</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96stream%E6%B5%81%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%9A"><span class="toc-number">7.2.</span> <span class="toc-text">获取stream流的方式：</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E9%9B%86%E5%90%88%E7%9A%84stream%E6%B5%81"><span class="toc-number">7.2.1.</span> <span class="toc-text">获取集合的stream流</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E6%95%B0%E7%BB%84%E7%9A%84stream%E6%B5%81"><span class="toc-number">7.2.2.</span> <span class="toc-text">获取数组的stream流</span></a></li></ol></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%AF%E5%8F%98%E5%8F%82%E6%95%B0"><span class="toc-number">8.</span> <span class="toc-text">可变参数</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%8F%AF%E4%BB%A5%E4%B8%8D%E4%BC%A0%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%8F%AF%E4%BB%A5%E4%BC%A0%E4%B8%80%E4%B8%AA%E6%88%96%E8%80%85%E5%90%8C%E6%97%B6%E4%BC%A0%E5%A4%9A%E4%B8%AA%E6%95%B0%E6%8D%AE%E7%BB%99%E5%AE%83%EF%BC%8C%E4%B9%9F%E5%8F%AF%E4%BB%A5%E4%BC%A0%E4%B8%80%E4%B8%AA%E6%95%B0%E7%BB%84%E3%80%82eg-int%E2%80%A6nums"><span class="toc-number">8.1.</span> <span class="toc-text">可以不传数据，可以传一个或者同时传多个数据给它，也可以传一个数组。eg. int…nums</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AD%98%E5%82%A8%E6%95%B0%E6%8D%AE%E7%9A%84%E6%96%B9%E6%A1%88"><span class="toc-number">9.</span> <span class="toc-text">存储数据的方案</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%80%92%E5%BD%92"><span class="toc-number">10.</span> <span class="toc-text">递归</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E9%80%92%E5%BD%92%E5%A6%82%E6%9E%9C%E6%B2%A1%E6%9C%89%E6%8E%A7%E5%88%B6%E5%A5%BD%E7%BB%88%E6%AD%A2%EF%BC%8C%E4%BC%9A%E5%87%BA%E7%8E%B0%E9%80%92%E5%BD%92%E6%AD%BB%E5%BE%AA%E7%8E%AF%EF%BC%8C%E5%AF%BC%E8%87%B4%E6%A0%88%E5%86%85%E5%AD%98%E6%BA%A2%E5%87%BA%E9%94%99%E8%AF%AF"><span class="toc-number">10.1.</span> <span class="toc-text">递归如果没有控制好终止，会出现递归死循环，导致栈内存溢出错误</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E6%A1%86%E6%9E%B6%EF%BC%9F"><span class="toc-number">11.</span> <span class="toc-text">什么是框架？</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%A1%86%E6%9E%B6%E6%98%AF%E4%B8%80%E4%B8%AA%E9%A2%84%E5%85%88%E5%86%99%E5%A5%BD%E7%9A%84%E4%BB%A3%E7%A0%81%E5%BA%93%E6%88%96%E4%B8%80%E7%BB%84%E5%B7%A5%E5%85%B7%EF%BC%8C%E6%97%A8%E5%9C%A8%E7%AE%80%E5%8C%96%E5%92%8C%E5%8A%A0%E9%80%9F%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B"><span class="toc-number">11.1.</span> <span class="toc-text">框架是一个预先写好的代码库或一组工具，旨在简化和加速开发过程</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%9A%E7%BA%BF%E7%A8%8B"><span class="toc-number">12.</span> <span class="toc-text">多线程</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E7%BA%BF%E7%A8%8B%E6%98%AF%E4%B8%80%E4%B8%AA%E7%A8%8B%E5%BA%8F%E5%86%85%E9%83%A8%E7%9A%84%E4%B8%80%E6%9D%A1%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B%EF%BC%8C%E5%A4%9A%E7%BA%BF%E7%A8%8B%E6%98%AF%E6%8C%87%E4%BB%8E%E8%BD%AF%E7%A1%AC%E4%BB%B6%E4%B8%8A%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%A4%9A%E6%9D%A1%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B%E7%9A%84%E6%8A%80%E6%9C%AF%EF%BC%88%E5%A4%9A%E6%9D%A1%E7%BA%BF%E7%A8%8B%E7%94%B1CPU%E8%B4%9F%E8%B4%A3%E8%B0%83%E5%BA%A6%E6%89%A7%E8%A1%8C%EF%BC%89"><span class="toc-number">12.1.</span> <span class="toc-text">线程是一个程序内部的一条执行流程，多线程是指从软硬件上实现的多条执行流程的技术（多条线程由CPU负责调度执行）</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%B9%B6%E5%8F%91%E5%92%8C%E5%B9%B6%E8%A1%8C%E5%90%8C%E6%97%B6%E8%BF%9B%E8%A1%8C%EF%BC%9A"><span class="toc-number">12.2.</span> <span class="toc-text">并发和并行同时进行：</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E7%BA%BF%E7%A8%8B%EF%BC%9A"><span class="toc-number">12.3.</span> <span class="toc-text">创建线程：</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BA%BF%E7%A8%8B%E6%B1%A0"><span class="toc-number">13.</span> <span class="toc-text">线程池</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E7%BA%BF%E7%A8%8B%E6%B1%A0"><span class="toc-number">13.1.</span> <span class="toc-text">创建线程池</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1%E4%B8%89%E8%A6%81%E7%B4%A0"><span class="toc-number">14.</span> <span class="toc-text">网络通信三要素</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#IP%E5%9C%B0%E5%9D%80%EF%BC%8C%E7%AB%AF%E5%8F%A3%EF%BC%8C%E5%8D%8F%E8%AE%AE"><span class="toc-number">14.1.</span> <span class="toc-text">IP地址，端口，协议</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%8D%E5%B0%84"><span class="toc-number">15.</span> <span class="toc-text">反射</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%8F%8D%E5%B0%84%E6%98%AF%E5%8A%A0%E8%BD%BD%E7%B1%BB%EF%BC%8C%E5%B9%B6%E5%85%81%E8%AE%B8%E4%BB%A5%E7%BC%96%E7%A8%8B%E7%9A%84%E6%96%B9%E5%BC%8F%E8%A7%A3%E5%89%96%E7%B1%BB%E4%B8%AD%E7%9A%84%E5%90%84%E7%A7%8D%E6%88%90%E5%88%86%EF%BC%88%E6%88%90%E5%91%98%E5%8F%98%E9%87%8F%EF%BC%8C%E6%96%B9%E6%B3%95%EF%BC%8C%E6%9E%84%E9%80%A0%E5%99%A8%E7%AD%89%EF%BC%89"><span class="toc-number">15.1.</span> <span class="toc-text">反射是加载类，并允许以编程的方式解剖类中的各种成分（成员变量，方法，构造器等）</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BD%9C%E7%94%A8%EF%BC%9A"><span class="toc-number">15.2.</span> <span class="toc-text">作用：</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#%E5%9F%BA%E6%9C%AC%E4%BD%9C%E7%94%A8%EF%BC%9A%E5%8F%AF%E4%BB%A5%E5%BE%97%E5%88%B0%E4%B8%80%E4%B8%AA%E7%B1%BB%E7%9A%84%E5%85%A8%E9%83%A8%E6%88%90%E5%88%86%E7%84%B6%E5%90%8E%E6%93%8D%E4%BD%9C"><span class="toc-number">15.2.1.</span> <span class="toc-text">基本作用：可以得到一个类的全部成分然后操作</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#%E5%8F%AF%E4%BB%A5%E7%A0%B4%E5%9D%8F%E5%B0%81%E8%A3%85%E6%80%A7"><span class="toc-number">15.2.2.</span> <span class="toc-text">可以破坏封装性</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#%E5%8F%AF%E4%BB%A5%E7%BB%95%E8%BF%87%E6%B3%9B%E5%9E%8B%E7%9A%84%E7%BA%A6%E6%9D%9F"><span class="toc-number">15.2.3.</span> <span class="toc-text">可以绕过泛型的约束</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#%E6%9C%80%E9%87%8D%E8%A6%81%E7%9A%84%E7%94%A8%E9%80%94%E6%98%AF%EF%BC%9A%E9%80%82%E5%90%88%E5%81%9AJava%E7%9A%84%E6%A1%86%E6%9E%B6%EF%BC%8C%E5%9F%BA%E6%9C%AC%E4%B8%8A%EF%BC%8C%E4%B8%BB%E6%B5%81%E7%9A%84%E6%A1%86%E6%9E%B6%E9%83%BD%E4%BC%9A%E5%9F%BA%E4%BA%8E%E5%8F%8D%E5%B0%84%E8%AE%BE%E8%AE%A1%E5%87%BA%E4%B8%80%E4%BA%9B%E9%80%9A%E7%94%A8%E7%9A%84%E5%8A%9F%E8%83%BD"><span class="toc-number">15.2.4.</span> <span class="toc-text">最重要的用途是：适合做Java的框架，基本上，主流的框架都会基于反射设计出一些通用的功能</span></a></li></ol></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B3%A8%E8%A7%A3"><span class="toc-number">16.</span> <span class="toc-text">注解</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BD%9C%E7%94%A8%EF%BC%9A%E8%AE%A9%E5%85%B6%E4%BB%96%E7%A8%8B%E5%BA%8F%E6%A0%B9%E6%8D%AE%E6%B3%A8%E8%A7%A3%E4%BF%A1%E6%81%AF%E6%9D%A5%E5%86%B3%E5%AE%9A%E6%80%8E%E4%B9%88%E6%89%A7%E8%A1%8C%E8%AF%A5%E7%A8%8B%E5%BA%8F"><span class="toc-number">16.1.</span> <span class="toc-text">作用：让其他程序根据注解信息来决定怎么执行该程序</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%B3%A8%E8%A7%A3%E6%9C%AC%E8%B4%A8%E4%B8%8A%E6%98%AF%E4%B8%80%E4%B8%AA%E6%8E%A5%E5%8F%A3"><span class="toc-number">16.2.</span> <span class="toc-text">注解本质上是一个接口</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%83%E6%B3%A8%E8%A7%A3%EF%BC%9A%E6%B3%A8%E8%A7%A3%E6%B3%A8%E8%A7%A3%E7%9A%84%E6%B3%A8%E8%A7%A3"><span class="toc-number">16.3.</span> <span class="toc-text">元注解：注解注解的注解</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%A3%E7%90%86"><span class="toc-number">17.</span> <span class="toc-text">代理</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#newlProxyInstance%E6%96%B9%E6%B3%95%E5%9C%A8%E5%88%9B%E5%BB%BA%E4%BB%A3%E7%90%86%E6%97%B6%EF%BC%8C%E9%9C%80%E8%A6%81%E6%8E%A5%E5%87%A0%E4%B8%AA%E5%8F%82%E6%95%B0%EF%BC%8C%E6%AF%8F%E4%B8%AA%E5%8F%82%E6%95%B0%E7%9A%84%E5%90%AB%E4%B9%89%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-number">17.1.</span> <span class="toc-text">newlProxyInstance方法在创建代理时，需要接几个参数，每个参数的含义是什么？</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#logback"><span class="toc-number">18.</span> <span class="toc-text">logback</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E8%AE%B0%E5%BD%95%E6%97%A5%E5%BF%97"><span class="toc-number">18.1.</span> <span class="toc-text">记录日志</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8B%E5%8A%A1"><span class="toc-number">19.</span> <span class="toc-text">事务</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%B8%80%E7%BB%84%E6%93%8D%E4%BD%9C%E7%9A%84%E9%9B%86%E5%90%88%EF%BC%8C%E8%A6%81%E4%B9%88%E5%85%A8%E9%83%A8%E6%88%90%E5%8A%9F%EF%BC%8C%E8%A6%81%E4%B9%88%E5%85%A8%E9%83%A8%E5%A4%B1%E8%B4%A5"><span class="toc-number">19.1.</span> <span class="toc-text">一组操作的集合，要么全部成功，要么全部失败</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AD%98%E5%82%A8%E6%96%87%E4%BB%B6%E9%98%BF%E9%87%8C%E4%BA%91OSS"><span class="toc-number"></span> <span class="toc-text">存储文件阿里云OSS</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#SpringAOP"><span class="toc-number"></span> <span class="toc-text">SpringAOP</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%9D%A2%E5%90%91%E5%88%87%E9%9D%A2%E7%BC%96%E7%A8%8B%EF%BC%8C%E9%9D%A2%E5%90%91%E6%96%B9%E9%9D%A2%E7%BC%96%E7%A8%8B"><span class="toc-number">1.</span> <span class="toc-text">面向切面编程，面向方面编程</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E9%9C%80%E6%B1%82%EF%BC%9A%E7%BB%9F%E8%AE%A1%E6%89%80%E6%9C%89%E4%B8%9A%E5%8A%A1%E5%B1%82%E6%96%B9%E6%B3%95%E7%9A%84%E6%89%A7%E8%A1%8C%E8%80%97%E6%97%B6"><span class="toc-number">1.1.</span> <span class="toc-text">需求：统计所有业务层方法的执行耗时</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%EF%BC%9A"><span class="toc-number">1.2.</span> <span class="toc-text">核心概念：</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ThreadLocal"><span class="toc-number"></span> <span class="toc-text">ThreadLocal</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A%E5%9C%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E7%BA%BF%E7%A8%8B-%E5%90%8C%E4%B8%80%E4%B8%AA%E8%AF%B7%E6%B1%82%E4%B8%AD%EF%BC%8C%E8%BF%9B%E8%A1%8C%E6%95%B0%E6%8D%AE%E5%85%B1%E4%BA%AB"><span class="toc-number">0.1.</span> <span class="toc-text">应用场景：在同一个线程&#x2F;同一个请求中，进行数据共享</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#SpringBoot"><span class="toc-number"></span> <span class="toc-text">SpringBoot</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#Spring%E5%AE%B9%E5%99%A8%E7%9A%84bean"><span class="toc-number">1.</span> <span class="toc-text">Spring容器的bean</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-04-Skill%E7%AF%87/" title="Agent开发系列（四）：Skill篇"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Agent开发系列（四）：Skill篇"/></a><div class="content"><a class="title" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-04-Skill%E7%AF%87/" title="Agent开发系列（四）：Skill篇">Agent开发系列（四）：Skill篇</a><time datetime="2026-11-02T08:37:30.000Z" title="Created 2026-11-02 16:37:30">2026-11-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-03-%E8%AF%84%E6%B5%8B%E7%AF%87/" title="Agent开发系列（三）：评测篇"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Agent开发系列（三）：评测篇"/></a><div class="content"><a class="title" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-03-%E8%AF%84%E6%B5%8B%E7%AF%87/" title="Agent开发系列（三）：评测篇">Agent开发系列（三）：评测篇</a><time datetime="2026-11-02T08:37:20.000Z" title="Created 2026-11-02 16:37:20">2026-11-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-02-%E8%AE%B0%E5%BF%86%E7%AF%87/" title="Agent开发系列（二）：记忆篇"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Agent开发系列（二）：记忆篇"/></a><div class="content"><a class="title" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-02-%E8%AE%B0%E5%BF%86%E7%AF%87/" title="Agent开发系列（二）：记忆篇">Agent开发系列（二）：记忆篇</a><time datetime="2026-11-02T08:37:10.000Z" title="Created 2026-11-02 16:37:10">2026-11-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-01-%E6%A1%86%E6%9E%B6%E7%AF%87/" title="Agent开发系列（一）：框架篇"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Agent开发系列（一）：框架篇"/></a><div class="content"><a class="title" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-01-%E6%A1%86%E6%9E%B6%E7%AF%87/" title="Agent开发系列（一）：框架篇">Agent开发系列（一）：框架篇</a><time datetime="2026-11-02T08:37:00.000Z" title="Created 2026-11-02 16:37:00">2026-11-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/05/15/AgentScope%E6%A1%86%E6%9E%B6/" title="AgentScope框架"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="AgentScope框架"/></a><div class="content"><a class="title" href="/2026/05/15/AgentScope%E6%A1%86%E6%9E%B6/" title="AgentScope框架">AgentScope框架</a><time datetime="2026-05-15T11:20:09.000Z" title="Created 2026-05-15 19:20:09">2026-05-15</time></div></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div id="footer-bar-tips"><div class="copyright">&copy;2020 - 2026 By <a class="footer-bar-link" href="/" title="symwssy" target="_blank">symwssy</a></div></div><div id="footer-type-tips"></div><div class="js-pjax"><script>function subtitleType () {
+  getScript('https://sdk.jinrishici.com/v2/browser/jinrishici.js').then(() => {
+    jinrishici.load(result =>{
+      if (true) {
+        const sub = []
+        const content = result.data.content
+        sub.unshift(content)
+        window.typed = new Typed('#footer-type-tips', {
+          strings: sub,
+          startDelay: 300,
+          typeSpeed: 150,
+          loop: true,
+          backSpeed: 50,
+        })
+      } else {
+        document.getElementById('footer-type-tips').innerHTML = result.data.content
+      }
+    })
+  })
+}
+
+if (true) {
+  if (typeof Typed === 'function') {
+    subtitleType()
+  } else {
+    getScript('https://cdn.cbd.int/typed.js@2.1.0/dist/typed.umd.js').then(subtitleType)
+  }
+} else {
+  subtitleType()
+}
+</script></div></div><div class="footer-bar-right"><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/anzhiyu-c/hexo-theme-anzhiyu" title="啦啦啦">啦啦啦</a></div></div></div></footer></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="sidebar-site-data site-data is-center"><a href="/archives/" title="archive"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/tags/" title="tag"><div class="headline">Tags</div><div class="length-num">10</div></a><a href="/categories/" title="category"><div class="headline">Categories</div><div class="length-num">1</div></a></div><span class="sidebar-menu-item-title">Function</span><div class="sidebar-menu-item"><a class="darkmode_switchbutton menu-child" href="javascript:void(0);" title="Display Mode"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span>Display Mode</span></a></div><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" href="https://symwssy.github.io/" title="博客"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/images/happy.png" alt="博客"/><span class="back-menu-item-text">博客</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://image.anheyu.com/" title="安知鱼图床"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="https://image.anheyu.com/favicon.ico" alt="安知鱼图床"/><span class="back-menu-item-text">安知鱼图床</span></a></div></div></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 友链</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/links/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人帐</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/fcircle/"><i class="anzhiyufont anzhiyu-icon-artstation faa-tada" style="font-size: 0.9em;"></i><span> 朋友圈</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/comments/"><i class="anzhiyufont anzhiyu-icon-envelope faa-tada" style="font-size: 0.9em;"></i><span> 留言板</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 我的</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/album/"><i class="anzhiyufont anzhiyu-icon-images faa-tada" style="font-size: 0.9em;"></i><span> 相册集</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/AI/" style="font-size: 0.88rem;">AI<sup>6</sup></a><a href="/tags/Agent%E5%BC%80%E5%8F%91/" style="font-size: 0.88rem;">Agent开发<sup>5</sup></a><a href="/tags/GUI/" style="font-size: 0.88rem;">GUI<sup>1</sup></a><a href="/tags/Java/" style="font-size: 0.88rem;">Java<sup>1</sup></a><a href="/tags/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8/" style="font-size: 0.88rem;">信息安全<sup>3</sup></a><a href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" style="font-size: 0.88rem;">全栈开发<sup>3</sup></a><a href="/tags/%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/" style="font-size: 0.88rem;">图像识别<sup>1</sup></a><a href="/tags/%E8%AF%BE%E7%A8%8B%E9%A1%B9%E7%9B%AE/" style="font-size: 0.88rem;">课程项目<sup>5</sup></a><a href="/tags/%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/" style="font-size: 0.88rem;">音乐播放器<sup>1</sup></a><a href="/tags/%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A/" style="font-size: 0.88rem;">项目报告<sup>5</sup></a></div></div><hr/></div></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="anzhiyufont anzhiyu-icon-book-open"></i></button><button id="translateLink" type="button" title="Switch Between Traditional Chinese And Simplified Chinese">繁</button><button id="darkmode" type="button" title="Switch Between Light And Dark Mode"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="Toggle between single-column and double-column"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="anzhiyufont anzhiyu-icon-gear"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="anzhiyufont anzhiyu-icon-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></button></div></div><div id="nav-music"><a id="nav-music-hoverTips" onclick="anzhiyu.musicToggle()" accesskey="m">播放音乐</a><div id="console-music-bg"></div><meting-js id="8152976493" server="netease" type="playlist" mutex="true" preload="none" theme="var(--anzhiyu-main)" data-lrctype="0" order="random" volume="0.7"></meting-js></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="anzhiyufont anzhiyu-icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="anzhiyufont anzhiyu-icon-arrow-rotate-right" style="font-size: 1rem;"></i></div><div class="rightMenu-item" id="menu-top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="anzhiyufont anzhiyu-icon-paste"></i><span>粘贴文本</span></div><a class="rightMenu-item" id="menu-commenttext"><i class="anzhiyufont anzhiyu-icon-comment-medical"></i><span>引用到评论</span></a><div class="rightMenu-item" id="menu-newwindow"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="anzhiyufont anzhiyu-icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="anzhiyufont anzhiyu-icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="anzhiyufont anzhiyu-icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="anzhiyufont anzhiyu-icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="anzhiyufont anzhiyu-icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-playlist" onclick="window.open(&quot;https://y.qq.com/n/ryqq/playlist/8802438608&quot;, &quot;_blank&quot;);" style="display: none;"><i class="anzhiyufont anzhiyu-icon-radio"></i><span>查看所有歌曲</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制歌名</span></div></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="anzhiyufont anzhiyu-icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="anzhiyufont anzhiyu-icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item" id="menu-copy" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制地址</span></a><a class="rightMenu-item" id="menu-commentBarrage" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-message"></i><span class="menu-commentBarrage-text">关闭热评</span></a><a class="rightMenu-item" id="menu-darkmode" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span class="menu-darkmode-text">深色模式</span></a><a class="rightMenu-item" id="menu-translate" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-language"></i><span>轉為繁體</span></a></div></div><div id="rightmenu-mask"></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.cbd.int/instant.page@5.2.0/instantpage.js" type="module"></script><script src="https://cdn.cbd.int/vanilla-lazyload@17.8.5/dist/lazyload.iife.min.js"></script><script src="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.js"></script><canvas id="universe"></canvas><script async src="https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/dark/dark.js"></script><script>// 消除控制台打印
+var HoldLog = console.log;
+console.log = function () {};
+let now1 = new Date();
+queueMicrotask(() => {
+  const Log = function () {
+    HoldLog.apply(console, arguments);
+  }; //在恢复前输出日志
+  const grt = new Date("04/01/2021 00:00:00"); //此处修改你的建站时间或者网站上线时间
+  now1.setTime(now1.getTime() + 250);
+  const days = (now1 - grt) / 1000 / 60 / 60 / 24;
+  const dnum = Math.floor(days);
+  const ascll = [
+    `欢迎使用安知鱼!`,
+    `生活明朗, 万物可爱`,
+    `
+        
+       █████╗ ███╗   ██╗███████╗██╗  ██╗██╗██╗   ██╗██╗   ██╗
+      ██╔══██╗████╗  ██║╚══███╔╝██║  ██║██║╚██╗ ██╔╝██║   ██║
+      ███████║██╔██╗ ██║  ███╔╝ ███████║██║ ╚████╔╝ ██║   ██║
+      ██╔══██║██║╚██╗██║ ███╔╝  ██╔══██║██║  ╚██╔╝  ██║   ██║
+      ██║  ██║██║ ╚████║███████╗██║  ██║██║   ██║   ╚██████╔╝
+      ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝
+        
+        `,
+    "已上线",
+    dnum,
+    "天",
+    "©2020 By 安知鱼 V1.6.12",
+  ];
+  const ascll2 = [`NCC2-036`, `调用前置摄像头拍照成功，识别为【小笨蛋】.`, `Photo captured: `, `🤪`];
+
+  setTimeout(
+    Log.bind(
+      console,
+      `\n%c${ascll[0]} %c ${ascll[1]} %c ${ascll[2]} %c${ascll[3]}%c ${ascll[4]}%c ${ascll[5]}\n\n%c ${ascll[6]}\n`,
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      ""
+    )
+  );
+  setTimeout(
+    Log.bind(
+      console,
+      `%c ${ascll2[0]} %c ${ascll2[1]} %c \n${ascll2[2]} %c\n${ascll2[3]}\n`,
+      "color:white; background-color:#4fd953",
+      "",
+      "",
+      'background:url("https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/tinggge.gif") no-repeat;font-size:450%'
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c WELCOME %c 你好，小笨蛋.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(
+      console,
+      "%c ⚡ Powered by 安知鱼 %c 你正在访问 symwssy 的博客.",
+      "color:white; background-color:#f0ad4e",
+      ""
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c W23-12 %c 你已打开控制台.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(console, "%c S013-782 %c 你现在正处于监控中.", "color:white; background-color:#d9534f", "")
+  );
+});</script><script async src="/anzhiyu/random.js"></script><div class="js-pjax"><input type="hidden" name="page-type" id="page-type" value="post"></div><script>var visitorMail = "";
+</script><script async data-pjax src="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/waterfall/waterfall.js"></script><script src="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/qrcodejs/1.0.0/qrcode.min.js"></script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.9/icon/ali_iconfont_css.css"><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script id="click-heart" src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/click-heart.min.js" async="async" mobile="true"></script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.cbd.int/anzhiyu-blog-static@1.0.1/js/APlayer.min.js"></script><script src="https://cdn.cbd.int/hexo-anzhiyu-music@1.0.1/assets/js/Meting2.min.js"></script><script src="https://cdn.cbd.int/pjax@0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+var pjax = new Pjax({
+  elements: 'a:not([target="_blank"])',
+  selectors: pjaxSelectors,
+  cacheBust: false,
+  analytics: false,
+  scrollRestoration: false
+})
+
+document.addEventListener('pjax:send', function () {
+  // removeEventListener scroll 
+  anzhiyu.removeGlobalFnEvent('pjax')
+  anzhiyu.removeGlobalFnEvent('themeChange')
+
+  document.getElementById('rightside').classList.remove('rightside-show')
+  
+  if (window.aplayers) {
+    for (let i = 0; i < window.aplayers.length; i++) {
+      if (!window.aplayers[i].options.fixed) {
+        window.aplayers[i].destroy()
+      }
+    }
+  }
+
+  typeof typed === 'object' && typed.destroy()
+
+  //reset readmode
+  const $bodyClassList = document.body.classList
+  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+})
+
+document.addEventListener('pjax:complete', function () {
+  window.refreshFn()
+
+  document.querySelectorAll('script[data-pjax]').forEach(item => {
+    const newScript = document.createElement('script')
+    const content = item.text || item.textContent || item.innerHTML || ""
+    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+    newScript.appendChild(document.createTextNode(content))
+    item.parentNode.replaceChild(newScript, item)
+  })
+
+  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+  typeof panguInit === 'function' && panguInit()
+
+  // google analytics
+  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+
+  // baidu analytics
+  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+
+  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+
+  // prismjs
+  typeof Prism === 'object' && Prism.highlightAll()
+})
+
+document.addEventListener('pjax:error', e => {
+  if (e.request.status === 404) {
+    pjax.loadUrl('/404.html')
+  }
+})</script><script charset="UTF-8" src="https://cdn.cbd.int/anzhiyu-theme-static@1.1.5/accesskey/accesskey.js"></script></div><div id="popup-window"><div class="popup-window-title">通知</div><div class="popup-window-divider"></div><div class="popup-window-content"><div class="popup-tip">你好呀</div><div class="popup-link"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i></div></div></div></body></html>
