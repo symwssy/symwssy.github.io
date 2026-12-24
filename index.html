@@ -13,10 +13,15 @@
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
+  <!-- MotionSites Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- ReactBits ClickSpark Full-Viewport Canvas -->
+  <canvas class="click-spark-canvas" id="clickSparkCanvas" aria-hidden="true"></canvas>
+
   <!-- Fixed Mainframe-style Minimal Navbar (Transparent over Capybara Hero, Frosted on Scroll) -->
   <header class="site-nav mf-nav" id="siteNav">
     <div class="mf-nav-inner">
-      <a href="#top" class="mf-logo">
+      <a href="#top" class="mf-logo" data-magnet="0.18">
         <span class="mf-logo-text" id="brandName">司宇萌®</span>
         <span class="mf-asterisk" aria-hidden="true">✳︎</span>
       </a>
@@ -30,9 +35,23 @@
 
       <div class="mf-right">
         <a href="#about" class="mf-cta">联系我</a>
-        <button class="mf-mini-btn" id="cmdOpenBtn" type="button" title="打开命令面板 (⌘K / Ctrl+K)" aria-label="命令面板">⌘K</button>
-        <button class="mf-mini-btn" id="themeToggle" type="button" title="切换日间 / 夜间模式 (T)" aria-label="切换主题">
-          <span id="themeIcon">◐</span>
+        <button class="mf-mini-btn" id="cmdOpenBtn" data-magnet="0.22" type="button" title="打开命令面板 (⌘K / Ctrl+K)" aria-label="命令面板">⌘K</button>
+        <button class="mf-mini-btn mf-theme-btn" id="themeToggle" data-magnet="0.22" type="button" title="切换日间 / 夜间模式 (T)" aria-label="切换主题">
+          <span class="sr-only" id="themeIcon">◐</span>
+          <svg class="mf-theme-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle class="sun-core" cx="12" cy="12" r="5" />
+            <g class="sun-rays">
+              <line x1="12" y1="1.8" x2="12" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="22.2" />
+              <line x1="4.7" y1="4.7" x2="6.3" y2="6.3" />
+              <line x1="17.7" y1="17.7" x2="19.3" y2="19.3" />
+              <line x1="1.8" y1="12" x2="4" y2="12" />
+              <line x1="20" y1="12" x2="22.2" y2="12" />
+              <line x1="4.7" y1="19.3" x2="6.3" y2="17.7" />
+              <line x1="17.7" y1="6.3" x2="19.3" y2="4.7" />
+            </g>
+            <path class="moon-arc" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
         </button>
         <button class="mf-hamburger" id="mobileMenuBtn" type="button" aria-label="展开导航菜单" aria-expanded="false">
           <span class="bar top"></span>
@@ -130,13 +149,29 @@
             </g>
           </svg>
         </div>
+        <div class="mf-dot-matrix" id="heroDotMatrix"></div>
         <div class="mf-bg-spotlight" id="capySpotlight"></div>
         <div class="mf-bg-vignette"></div>
       </div>
 
+      <!-- Capybara Playful Floating Reaction Layer -->
+      <div class="capy-pet-layer" id="capyPetLayer" aria-hidden="true"></div>
+
       <div class="mf-hero-inner">
         <div class="mf-hero-content">
-          <p class="mf-blurred-intro" aria-hidden="true">
+          <!-- MotionSites-inspired Editorial Live Status & Capy Mood Pill -->
+          <div class="mf-status-row" id="heroStatusRow">
+            <span class="mf-live-pill">
+              <span class="mf-live-dot" aria-hidden="true"></span>
+              <span>AI Product · Vibe Coding · CityU CS</span>
+            </span>
+            <button type="button" class="mf-mood-chip" id="capyMoodBtn" title="点一点逗水豚互动">
+              <span class="mf-mood-emoji" id="capyMoodEmoji">👀</span>
+              <span id="capyMoodText">眼神追踪中 · 点我互动</span>
+            </button>
+          </div>
+
+          <p class="mf-blurred-intro" id="heroBlurredIntro" aria-hidden="true">
             Hey there, meet Capy,<br />
             Si Yumeng’s AI Product &amp; Vibe Coding Space
           </p>
@@ -146,24 +181,64 @@
           </p>
 
           <div class="mf-pills" id="heroPills">
-            <a href="#vibecoding" class="mf-pill-solid">看核心作品</a>
-            <a href="https://symwssy.github.io/12345-demo" target="_blank" rel="noopener" class="mf-pill-solid">12345 在线演示</a>
-            <a href="#internship" class="mf-pill-solid">实习复盘</a>
-            <a href="#extensions" class="mf-pill-solid">内容与延展</a>
-            <button type="button" class="mf-pill-outline" id="heroCopyEmailBtn">
-              <span>Reach me: <span class="mf-email-u" id="heroEmailText">18188626327@163.com</span></span>
-              <svg class="mf-copy-svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.2" />
-                <path d="M8 4V2.2C8 1.54 7.46 1 6.8 1H2.2C1.54 1 1 1.54 1 2.2V6.8C1 7.46 1.54 8 2.2 8H4" stroke="currentColor" stroke-width="1.2" />
-              </svg>
+            <!-- Aceternity Moving Border Primary CTA + ReactBits Magnet -->
+            <a href="#vibecoding" class="mf-pill-beam" data-magnet="0.22">
+              <span class="mf-pill-beam-inner">
+                <span>看核心作品</span>
+                <span class="mf-pill-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+            <a href="https://symwssy.github.io/12345-demo" target="_blank" rel="noopener" class="mf-pill-solid mf-pill-sweep" data-magnet="0.2">
+              <span>12345 在线演示 ↗</span>
+            </a>
+            <a href="#internship" class="mf-pill-solid mf-pill-sweep" data-magnet="0.2">
+              <span>实习复盘</span>
+            </a>
+            <a href="#extensions" class="mf-pill-solid mf-pill-sweep" data-magnet="0.2">
+              <span>内容与延展</span>
+            </a>
+            <!-- Uiverse Morphing Copy-to-Checkmark Pill -->
+            <button type="button" class="mf-pill-outline mf-copy-pill" id="heroCopyEmailBtn" data-magnet="0.18">
+              <span class="mf-copy-label">Reach me: <span class="mf-email-u" id="heroEmailText">18188626327@163.com</span></span>
+              <span class="mf-copy-icon-wrap" aria-hidden="true">
+                <svg class="mf-copy-svg icon-copy" width="13" height="13" viewBox="0 0 12 12" fill="none">
+                  <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.2" />
+                  <path d="M8 4V2.2C8 1.54 7.46 1 6.8 1H2.2C1.54 1 1 1.54 1 2.2V6.8C1 7.46 1.54 8 2.2 8H4" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+                <svg class="mf-copy-svg icon-check" width="13" height="13" viewBox="0 0 12 12" fill="none">
+                  <path d="M2 6.4L4.7 9L10.2 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
             </button>
           </div>
         </div>
       </div>
 
-      <a href="#vibecoding" class="mf-scroll-cue" aria-label="向下浏览作品集">
+      <!-- MotionSites Editorial Bottom Telemetry Strip -->
+      <div class="mf-hero-meta" id="heroMetaStrip">
+        <div class="mf-meta-item">
+          <span class="mf-meta-num mono">04</span>
+          <span class="mf-meta-lbl">Vibe Coding 作品</span>
+        </div>
+        <span class="mf-meta-sep" aria-hidden="true"></span>
+        <div class="mf-meta-item">
+          <span class="mf-meta-num mono">02</span>
+          <span class="mf-meta-lbl">AI Agent 实习沉淀</span>
+        </div>
+        <span class="mf-meta-sep" aria-hidden="true"></span>
+        <div class="mf-meta-item">
+          <span class="mf-meta-num mono">10W+</span>
+          <span class="mf-meta-lbl">商业化内容收益</span>
+        </div>
+        <span class="mf-meta-sep" aria-hidden="true"></span>
+        <div class="mf-meta-item">
+          <span class="mf-meta-clock mono" id="liveClock">HK / BJ · LIVE</span>
+        </div>
+      </div>
+
+      <a href="#vibecoding" class="mf-scroll-cue" data-magnet="0.25" aria-label="向下浏览作品集">
         <span class="mono">SCROLL</span>
-        <span aria-hidden="true">↓</span>
+        <span class="mf-scroll-track" aria-hidden="true"><span class="mf-scroll-runner"></span></span>
       </a>
     </section>
 
@@ -174,7 +249,7 @@
           <div>
             <span class="section-eyebrow" style="color:var(--accent);">
               <span class="eyebrow-dot" style="background:var(--accent);"></span>
-              01 / Vibe Coding
+              <span data-decrypt="01 / Vibe Coding">01 / Vibe Coding</span>
             </span>
             <h2 class="section-title">Vibe Coding</h2>
             <p class="section-subtitle">
@@ -182,6 +257,7 @@
             </p>
           </div>
           <div class="segmented-filter" id="vcFilters" role="tablist" aria-label="项目分类筛选">
+            <span class="filter-glider" id="vcFilterGlider" aria-hidden="true"></span>
             <button class="filter-pill active" data-vc-filter="all" type="button">全部 (4)</button>
             <button class="filter-pill" data-vc-filter="agent" type="button">AI Agent</button>
             <button class="filter-pill" data-vc-filter="game" type="button">独立游戏</button>
@@ -202,7 +278,7 @@
           <div>
             <span class="section-eyebrow" style="color:var(--amber);">
               <span class="eyebrow-dot" style="background:var(--amber);"></span>
-              02 / Internship Summary
+              <span data-decrypt="02 / Internship Summary">02 / Internship Summary</span>
             </span>
             <h2 class="section-title">实习小结</h2>
             <p class="section-subtitle">
@@ -246,7 +322,7 @@
           <div>
             <span class="section-eyebrow" style="color:var(--rose);">
               <span class="eyebrow-dot" style="background:var(--rose);"></span>
-              03 / Extensions
+              <span data-decrypt="03 / Extensions">03 / Extensions</span>
             </span>
             <h2 class="section-title">延展</h2>
             <p class="section-subtitle">
@@ -284,7 +360,7 @@
           <div>
             <span class="section-eyebrow" style="color:var(--accent-3);">
               <span class="eyebrow-dot" style="background:var(--accent-3);"></span>
-              About · 司宇萌
+              <span data-decrypt="About · 司宇萌">About · 司宇萌</span>
             </span>
             <h2 class="section-title">在 AI 产品边界、Vibe Coding 与内容表达之间自由切换。</h2>
             <p class="about-bio" id="aboutBio"></p>
@@ -314,6 +390,32 @@
     </section>
   </main>
 
+  <!-- Aceternity / ReactBits Floating Glass Dock (Reveals smoothly after scrolling past Hero) -->
+  <nav class="floating-dock" id="floatingDock" aria-label="快捷悬浮导航">
+    <a class="dock-item" href="#top" data-dock-target="top" data-label="水豚首页" aria-label="回到顶部">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5" /><path d="M5 12l7-7 7 7" /></svg>
+    </a>
+    <a class="dock-item" href="#vibecoding" data-dock-target="vibecoding" data-label="01 · Vibe Coding" aria-label="Vibe Coding">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+    </a>
+    <a class="dock-item" href="#internship" data-dock-target="internship" data-label="02 · 实习小结" aria-label="实习小结">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /></svg>
+    </a>
+    <a class="dock-item" href="#extensions" data-dock-target="extensions" data-label="03 · 延展创作" aria-label="延展">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5 3.8 1.8 6-4.8-3.6-4.8 3.6 1.8-6-5-3.8 6.1-1.9L12 3z" /></svg>
+    </a>
+    <a class="dock-item" href="#about" data-dock-target="about" data-label="关于与联系" aria-label="关于">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.6-3.8 4.6-5.5 8-5.5s6.4 1.7 8 5.5" /></svg>
+    </a>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button class="dock-item" type="button" id="dockCmdBtn" data-label="命令面板 ⌘K" aria-label="打开命令面板">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+    </button>
+    <button class="dock-item" type="button" id="dockThemeBtn" data-label="切换主题 (T)" aria-label="切换日夜主题">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+    </button>
+  </nav>
+
   <!-- Note Reading Modal -->
   <div class="overlay-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="sheet-dialog">
@@ -341,7 +443,9 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./assets/vendor/anime.umd.min.js"></script>
   <script src="./assets/data.js"></script>
+  <script src="./assets/motion.js"></script>
   <script>
     (function () {
       const DATA = window.PORTFOLIO_DATA;
@@ -626,15 +730,37 @@
             pointerClientY = e.clientY;
             targetNormX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
             targetNormY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+            const pctX = (e.clientX / Math.max(window.innerWidth, 1)) * 100;
+            const pctY = (e.clientY / Math.max(window.innerHeight, 1)) * 100;
             if (spotEl) {
-              const pctX = (e.clientX / Math.max(window.innerWidth, 1)) * 100;
-              const pctY = (e.clientY / Math.max(window.innerHeight, 1)) * 100;
               spotEl.style.setProperty("--sx", `${pctX.toFixed(1)}%`);
               spotEl.style.setProperty("--sy", `${pctY.toFixed(1)}%`);
             }
+            const dotMatrixEl = document.getElementById("heroDotMatrix");
+            if (dotMatrixEl) {
+              dotMatrixEl.style.setProperty("--mx", `${e.clientX.toFixed(0)}px`);
+              dotMatrixEl.style.setProperty("--my", `${e.clientY.toFixed(0)}px`);
+            }
           }, { passive: true });
 
-          heroEl.addEventListener("click", () => triggerBlink());
+          const capyMoodBtn = document.getElementById("capyMoodBtn");
+          function petCapybara(ev) {
+            triggerBlink();
+            setTimeout(triggerBlink, 210);
+            if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.petCapybara) {
+              window.PORTFOLIO_MOTION.petCapybara(ev);
+            }
+          }
+          heroEl.addEventListener("click", e => {
+            if (e.target.closest("a, button")) return;
+            petCapybara(e);
+          });
+          if (capyMoodBtn) {
+            capyMoodBtn.addEventListener("click", e => {
+              e.stopPropagation();
+              petCapybara(e);
+            });
+          }
 
           function computeEyeDelta(svgX, svgY, eyeX, eyeY, maxRx, maxRy) {
             const dx = svgX - eyeX;
@@ -721,7 +847,8 @@
           const coreClass = p.featured ? " is-core" : "";
           const corePill = p.featured ? `<span class="core-pill">★ 核心项目</span>` : "";
           return `
-            <article class="spotlight-card project-tile${coreClass} reveal" id="${p.id}" data-vc-category="${p.category}" data-tone="${p.tone}" data-featured="${p.featured ? "true" : "false"}">
+            <article class="spotlight-card project-tile${coreClass} reveal" data-tilt="7" id="${p.id}" data-vc-category="${p.category}" data-tone="${p.tone}" data-featured="${p.featured ? "true" : "false"}">
+              <div class="tilt-glare" aria-hidden="true"></div>
               <a class="tile-cover" href="${detailUrl}" data-tone="${p.tone}" aria-label="查看 ${escapeHtml(p.title)} 详情">
                 <div class="tile-cover-top">
                   <div class="cover-badges">
@@ -803,7 +930,7 @@
 
         document.getElementById("internshipMetrics").innerHTML = internshipTakeaways.map(m => `
           <div class="takeaway-cell">
-            <div class="takeaway-val">${escapeHtml(m.value)}</div>
+            <div class="takeaway-val" data-count-text="${escapeHtml(m.value)}">${escapeHtml(m.value)}</div>
             <div class="takeaway-lbl">${escapeHtml(m.label)}</div>
           </div>
         `).join("");
@@ -826,13 +953,14 @@
       function renderExtensions() {
         const { extensionHighlights, extensionNotes, extensionNow } = DATA;
         document.getElementById("extHighlightsGrid").innerHTML = extensionHighlights.map(card => `
-          <div class="spotlight-card ext-card ${card.variant}">
+          <div class="spotlight-card ext-card ${card.variant}" data-tilt="6">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <div>
               <div class="ext-top">
                 <span class="ext-badge ${card.badgeClass}">${escapeHtml(card.badge)}</span>
                 <span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(card.kpiSub)}</span>
               </div>
-              <div class="ext-kpi ${card.kpiClass}">${escapeHtml(card.kpi)}</div>
+              <div class="ext-kpi ${card.kpiClass}" data-count-text="${escapeHtml(card.kpi)}">${escapeHtml(card.kpi)}</div>
               <h3 class="ext-title">${escapeHtml(card.title)}</h3>
               <p class="ext-desc">${escapeHtml(card.desc)}</p>
             </div>
@@ -902,13 +1030,25 @@
         document.getElementById("footerCopy").textContent = `© 2026 ${profile.name} · 个人作品集`;
       }
 
+      let copyResetTimer = null;
       async function copyEmail() {
         const email = DATA.profile.email;
+        const heroCopyBtn = document.getElementById("heroCopyEmailBtn");
+        const emailSpan = document.getElementById("heroEmailText");
         try {
           await navigator.clipboard.writeText(email);
           showToast(`已复制邮箱：${email}`);
         } catch {
           showToast(`联系邮箱：${email}`);
+        }
+        if (heroCopyBtn) {
+          heroCopyBtn.classList.add("copied");
+          if (emailSpan) emailSpan.textContent = "Copied ✓";
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => {
+            heroCopyBtn.classList.remove("copied");
+            if (emailSpan) emailSpan.textContent = email;
+          }, 1800);
         }
       }
 
@@ -1061,10 +1201,16 @@
           document.querySelectorAll("#vcFilters .filter-pill").forEach(p => p.classList.remove("active"));
           pill.classList.add("active");
           const filter = pill.dataset.vcFilter;
+          const matchedCards = [];
           document.querySelectorAll("#vcContainer .project-tile").forEach(card => {
             const match = filter === "all" || card.dataset.vcCategory === filter;
             card.classList.toggle("hidden", !match);
+            if (match) matchedCards.push(card);
           });
+          if (window.PORTFOLIO_MOTION) {
+            window.PORTFOLIO_MOTION.updateFilterGlider(pill);
+            window.PORTFOLIO_MOTION.animateFilterCards(matchedCards);
+          }
         });
       });
 
@@ -1081,6 +1227,10 @@
       }
 
       document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+      const dockCmdBtn = document.getElementById("dockCmdBtn");
+      const dockThemeBtn = document.getElementById("dockThemeBtn");
+      if (dockCmdBtn) dockCmdBtn.addEventListener("click", openCmdPalette);
+      if (dockThemeBtn) dockThemeBtn.addEventListener("click", toggleTheme);
       function syncTheme() {
         try {
           const value = localStorage.getItem("portfolio-theme");
@@ -1192,6 +1342,9 @@
 
         wireSpotlightHover();
         initObservers();
+        if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.init) {
+          window.PORTFOLIO_MOTION.init();
+        }
       })();
     })();
   </script>
