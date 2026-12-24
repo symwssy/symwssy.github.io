@@ -28,11 +28,11 @@ const RING_RADIUS = 0.095;
 const RING_TUBE = 0.0135;
 const EYELET_RADIUS = 0.036;
 const CLAMP_BODY = 0.15;
-const FACE_WIDTH = 1500;
+const FACE_WIDTH = 2048;
 
 const FINISHES = {
   glossy: { roughness: 0.38, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, foil: 0, anisotropy: 0 },
-  satinPvc: { roughness: 0.50, metalness: 0, clearcoat: 0.22, clearcoatRoughness: 0.24, foil: 0, anisotropy: 0 },
+  satinPvc: { roughness: 0.72, metalness: 0, clearcoat: 0.08, clearcoatRoughness: 0.32, foil: 0, anisotropy: 0 },
   matte: { roughness: 0.85, metalness: 0, clearcoat: 0, clearcoatRoughness: 0.6, foil: 0, anisotropy: 0 },
   metallic: { roughness: 0.36, metalness: 0.75, clearcoat: 0.5, clearcoatRoughness: 0.18, foil: 0, anisotropy: 0.7 }
 };
@@ -402,10 +402,17 @@ const buildWeaveTexture = () => {
 const FRONT_HIT_ZONES = [];
 
 function paintBadgeFrontCanvas(canvas, avatarImg, state) {
-  const W = canvas.width;
-  const H = canvas.height;
+  const realW = canvas.width;
+  const realH = canvas.height;
+  const W = 1500;
+  const H = Math.round((W * realH) / realW);
+  const scaleX = realW / W;
+  const scaleY = realH / H;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  ctx.save();
+  ctx.scale(scaleX, scaleY);
 
   FRONT_HIT_ZONES.length = 0;
   const addZone = (id, x, y, w, h) => {
@@ -461,7 +468,7 @@ function paintBadgeFrontCanvas(canvas, avatarImg, state) {
   ctx.stroke();
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#525560';
+  ctx.fillStyle = '#262A36';
   ctx.font = '600 24px "JetBrains Mono", monospace';
   ctx.fillText('CREATOR PASS  ·  NO.2026-SYM', px + 36, yHead + 1);
 
@@ -475,12 +482,12 @@ function paintBadgeFrontCanvas(canvas, avatarImg, state) {
   ctx.fill();
   ctx.save();
   ctx.setLineDash([7, 6]);
-  ctx.strokeStyle = 'rgba(17, 18, 22, 0.22)';
+  ctx.strokeStyle = 'rgba(17, 18, 22, 0.3)';
   ctx.lineWidth = 2.5;
   ctx.stroke();
   ctx.restore();
-  ctx.fillStyle = '#525560';
-  ctx.font = '500 24px "Noto Sans SC", "Inter", sans-serif';
+  ctx.fillStyle = '#262A36';
+  ctx.font = '600 24px "Noto Sans SC", "Inter", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(state.moodLabel || '🍊  稳稳接住橘子', moodX + moodW / 2, yHead + 2);
   addZone('mood', moodX, moodY, moodW, moodH);
@@ -570,55 +577,55 @@ function paintBadgeFrontCanvas(canvas, avatarImg, state) {
   ctx.font = '700 86px "Noto Sans SC", "Helvetica Neue", sans-serif';
   ctx.fillText('司宇萌', idX, photoY + 132);
 
-  ctx.fillStyle = '#646875';
-  ctx.font = 'italic 400 40px "Newsreader", Georgia, serif';
+  ctx.fillStyle = '#3E4352';
+  ctx.font = 'italic 500 40px "Newsreader", Georgia, serif';
   ctx.fillText('Si Yumeng', idX + 278, photoY + 142);
 
   // FlipWords Line
   const flipY = photoY + 224;
-  ctx.fillStyle = '#363945';
-  ctx.font = '500 32px "Noto Sans SC", "Inter", sans-serif';
+  ctx.fillStyle = '#181B24';
+  ctx.font = '600 32px "Noto Sans SC", "Inter", sans-serif';
   ctx.fillText('用 Vibe Coding', idX, flipY);
 
   const pillX = idX + 244;
   const pillW = 264;
   const pillH = 54;
   const pillGrad = ctx.createLinearGradient(pillX, flipY - 27, pillX + pillW, flipY + 27);
-  pillGrad.addColorStop(0, 'rgba(67, 83, 255, 0.11)');
-  pillGrad.addColorStop(1, 'rgba(240, 93, 66, 0.11)');
+  pillGrad.addColorStop(0, 'rgba(67, 83, 255, 0.13)');
+  pillGrad.addColorStop(1, 'rgba(240, 93, 66, 0.13)');
   ctx.fillStyle = pillGrad;
   roundRectPath(ctx, pillX, flipY - 27, pillW, pillH, 18);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(67, 83, 255, 0.24)';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(67, 83, 255, 0.34)';
+  ctx.lineWidth = 2.2;
   ctx.stroke();
 
   const fwGrad = ctx.createLinearGradient(pillX, flipY, pillX + pillW, flipY);
-  fwGrad.addColorStop(0, '#4353FF');
-  fwGrad.addColorStop(1, '#F05D42');
+  fwGrad.addColorStop(0, '#3646E8');
+  fwGrad.addColorStop(1, '#DC472B');
   ctx.fillStyle = fwGrad;
-  ctx.font = '600 31px "Noto Sans SC", "Inter", sans-serif';
+  ctx.font = '700 31px "Noto Sans SC", "Inter", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('把想法变成作品', pillX + pillW / 2, flipY + 2);
 
   // Mini Tag Row
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#646875';
-  ctx.font = '500 26px "JetBrains Mono", "Noto Sans SC", monospace';
+  ctx.fillStyle = '#363A47';
+  ctx.font = '600 26px "JetBrains Mono", "Noto Sans SC", monospace';
   ctx.fillText('04 作品  ·  02 实习  ·  10W+ 创作', idX, photoY + 296);
 
   // 4. Band 3: Two Clean Lines of Education (清晰两行学历!)
   const eduY = 602;
   const eduH = 198;
-  ctx.fillStyle = 'rgba(17, 18, 22, 0.032)';
+  ctx.fillStyle = '#F5F4F0';
   roundRectPath(ctx, px, eduY, innerW, eduH, 30);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(17, 18, 22, 0.085)';
+  ctx.strokeStyle = 'rgba(17, 18, 22, 0.14)';
   ctx.lineWidth = 2.5;
   ctx.stroke();
 
-  ctx.fillStyle = '#868A96';
-  ctx.font = '500 22px "JetBrains Mono", "Noto Sans SC", monospace';
+  ctx.fillStyle = '#4E5361';
+  ctx.font = '600 22px "JetBrains Mono", "Noto Sans SC", monospace';
   ctx.fillText('EDUCATION  ·  学历背景', px + 34, eduY + 42);
 
   const drawEduRow = (rowY, badgeText, badgeBg, badgeFg, school, major, period) => {
@@ -626,45 +633,45 @@ function paintBadgeFrontCanvas(canvas, avatarImg, state) {
     roundRectPath(ctx, px + 34, rowY - 21, 78, 42, 12);
     ctx.fill();
     ctx.fillStyle = badgeFg;
-    ctx.font = '600 24px "Noto Sans SC", sans-serif';
+    ctx.font = '700 24px "Noto Sans SC", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(badgeText, px + 34 + 39, rowY + 2);
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#111216';
-    ctx.font = '600 32px "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#0D0F14';
+    ctx.font = '700 32px "Noto Sans SC", sans-serif';
     ctx.fillText(school, px + 132, rowY + 2);
     const sw = ctx.measureText(school).width;
 
-    ctx.fillStyle = '#454955';
-    ctx.font = '400 30px "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#222632';
+    ctx.font = '500 30px "Noto Sans SC", sans-serif';
     ctx.fillText(` · ${major}`, px + 132 + sw, rowY + 2);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#868A96';
-    ctx.font = '500 25px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#4B505E';
+    ctx.font = '600 25px "JetBrains Mono", monospace';
     ctx.fillText(period, W - px - 34, rowY + 2);
     ctx.textAlign = 'left';
   };
 
-  drawEduRow(eduY + 98, '硕士', 'rgba(67, 83, 255, 0.13)', '#4353FF', '香港城市大学', '计算机科学与技术', '2025.09 — 2027.10');
-  drawEduRow(eduY + 156, '本科', 'rgba(13, 148, 136, 0.13)', '#0D9488', '中国海洋大学', '软件工程', '2021.09 — 2025.06');
+  drawEduRow(eduY + 98, '硕士', 'rgba(67, 83, 255, 0.15)', '#3141E8', '香港城市大学', '计算机科学与技术', '2025.09 — 2027.10');
+  drawEduRow(eduY + 156, '本科', 'rgba(13, 148, 136, 0.15)', '#0A7A70', '中国海洋大学', '软件工程', '2021.09 — 2025.06');
 
   // 5. Band 4: Capybara Interactive Dialogue Box
   const dlgY = 824;
   const dlgH = 82;
-  ctx.fillStyle = 'rgba(17, 18, 22, 0.032)';
+  ctx.fillStyle = '#F5F4F0';
   roundRectPath(ctx, px, dlgY, innerW, dlgH, 22);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(17, 18, 22, 0.07)';
+  ctx.strokeStyle = 'rgba(17, 18, 22, 0.12)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = '#4353FF';
-  ctx.font = '600 26px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#3646E8';
+  ctx.font = '700 26px "JetBrains Mono", monospace';
   ctx.fillText('CAPY >', px + 28, dlgY + 42);
-  ctx.fillStyle = '#363945';
-  ctx.font = '400 26px "Noto Sans SC", sans-serif';
+  ctx.fillStyle = '#1C1F29';
+  ctx.font = '500 26px "Noto Sans SC", sans-serif';
   ctx.fillText('拖拽甩动工牌，点击翻看背面，或直接挑一个作品上手试玩！', px + 148, dlgY + 42);
 
   // 6. Band 5: Interactive Action Buttons (Mapped to UV Hit Zones!)
@@ -764,8 +771,8 @@ function paintBadgeFrontCanvas(canvas, avatarImg, state) {
   });
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#868A96';
-  ctx.font = '500 24px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#4B505E';
+  ctx.font = '600 24px "JetBrains Mono", monospace';
   ctx.fillText('SYM · 2026 · CITYU · OUC', bx + 26, footY + 60);
 
   // Replay Drop Pill
@@ -773,24 +780,30 @@ function paintBadgeFrontCanvas(canvas, avatarImg, state) {
   const repH = 56;
   const repX = W - px - repW;
   const repY = footY + 32;
-  ctx.fillStyle = 'rgba(255, 247, 237, 0.96)';
+  ctx.fillStyle = '#FFF4E8';
   roundRectPath(ctx, repX, repY, repW, repH, 28);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(234, 88, 12, 0.35)';
+  ctx.strokeStyle = 'rgba(234, 88, 12, 0.45)';
   ctx.lineWidth = 2.5;
   ctx.stroke();
-  ctx.fillStyle = '#EA580C';
-  ctx.font = '600 25px "Noto Sans SC", sans-serif';
+  ctx.fillStyle = '#C2410C';
+  ctx.font = '700 25px "Noto Sans SC", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('🍊 ↻ 重播落橘', repX + repW / 2, repY + repH / 2 + 2);
   addZone('replay', repX, repY, repW, repH);
+  ctx.restore();
 }
 
 function paintBadgeBackCanvas(canvas) {
-  const W = canvas.width;
-  const H = canvas.height;
+  const realW = canvas.width;
+  const realH = canvas.height;
+  const W = 1500;
+  const H = Math.round((W * realH) / realW);
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  ctx.save();
+  ctx.scale(realW / W, realH / H);
 
   // Clean Matte-Cream Authentic Physical Studio ID Card Back (Zero holographic clutter)
   const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -883,9 +896,10 @@ function paintBadgeBackCanvas(canvas) {
   ctx.fillText('ID NO. SYM-2026-04-CAPY', px, H - 86);
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#525560';
-  ctx.font = '500 24px "Noto Sans SC", sans-serif';
+  ctx.fillStyle = '#363A47';
+  ctx.font = '600 24px "Noto Sans SC", sans-serif';
   ctx.fillText('点击任意处翻回正面 ↻', W - px, H - 86);
+  ctx.restore();
 }
 
 const paintStrap = (canvas, color) => {
@@ -1180,23 +1194,23 @@ function mountPortfolioLanyard() {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = 0.96;
 
   const canvas = renderer.domElement;
   canvas.className = 'lanyard-canvas';
   container.appendChild(canvas);
 
-  const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
   const scene = new THREE.Scene();
   const environment = buildEnvironment(renderer);
   scene.environment = environment.texture;
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 0.92);
   keyLight.position.set(-2.5, 4, 6);
-  const fillLight = new THREE.DirectionalLight(0xffffff, 0.55);
+  const fillLight = new THREE.DirectionalLight(0xffffff, 0.28);
   fillLight.position.set(3, -1, 5);
-  const ambient = new THREE.AmbientLight(0xffffff, 0.48);
+  const ambient = new THREE.AmbientLight(0xffffff, 0.42);
   scene.add(keyLight, fillLight, ambient);
 
   const layout = cardLayout('badge', 0.28);
@@ -1210,6 +1224,12 @@ function mountPortfolioLanyard() {
 
   const frontTexture = makeCanvasTexture(frontCanvas, anisotropy);
   const backTexture = makeCanvasTexture(backCanvas, anisotropy);
+  frontTexture.minFilter = THREE.LinearFilter;
+  frontTexture.magFilter = THREE.LinearFilter;
+  frontTexture.generateMipmaps = false;
+  backTexture.minFilter = THREE.LinearFilter;
+  backTexture.magFilter = THREE.LinearFilter;
+  backTexture.generateMipmaps = false;
   const strapTexture = makeCanvasTexture(strapCanvas, anisotropy);
   strapTexture.wrapS = THREE.ClampToEdgeWrapping;
   strapTexture.wrapT = THREE.RepeatWrapping;
@@ -1231,21 +1251,19 @@ function mountPortfolioLanyard() {
   const fLook = FINISHES.satinPvc;
   const frontMaterial = new THREE.MeshPhysicalMaterial({
     map: frontTexture,
-    normalMap: grain,
-    normalScale: new THREE.Vector2(0.025, 0.025),
     roughness: fLook.roughness,
     metalness: fLook.metalness,
     clearcoat: fLook.clearcoat,
-    clearcoatRoughness: fLook.clearcoatRoughness
+    clearcoatRoughness: fLook.clearcoatRoughness,
+    envMapIntensity: 0.16
   });
   const backMaterial = new THREE.MeshPhysicalMaterial({
     map: backTexture,
-    normalMap: grain,
-    normalScale: new THREE.Vector2(0.025, 0.025),
     roughness: fLook.roughness,
     metalness: fLook.metalness,
     clearcoat: fLook.clearcoat,
-    clearcoatRoughness: fLook.clearcoatRoughness
+    clearcoatRoughness: fLook.clearcoatRoughness,
+    envMapIntensity: 0.16
   });
 
   const edgeMaterial = new THREE.MeshPhysicalMaterial({
