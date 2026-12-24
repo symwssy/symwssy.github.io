@@ -223,7 +223,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .spotlight-card > * { position: relative; z-index: 1; }
 
 /* ==========================================================================
-   Mainframe-Inspired Fixed Header & Mobile Overlay
+   Mainframe-Inspired Fixed Header & Mobile Overlay (Pure White Gallery Hero)
    ========================================================================== */
 .mf-nav {
   position: fixed;
@@ -232,9 +232,13 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   right: 0;
   z-index: 60;
   background: transparent;
-  color: #FFFFFF;
+  color: #111216;
   border-bottom: 1px solid transparent;
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.mf-nav.menu-open {
+  color: #FFFFFF;
 }
 
 .mf-nav.scrolled {
@@ -326,9 +330,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   min-width: 30px;
   padding: 0 9px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  border: 1px solid rgba(17, 18, 22, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+  color: #111216;
   font-family: var(--font-mono);
   font-size: 11px;
   display: inline-flex;
@@ -338,7 +342,15 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .mf-mini-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: #111216;
+  border-color: #111216;
+  color: #FFFFFF;
+}
+
+.mf-nav.menu-open .mf-mini-btn {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
 }
 
 .mf-nav.scrolled .mf-mini-btn {
@@ -349,6 +361,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .mf-nav.scrolled .mf-mini-btn:hover {
   border-color: var(--border-strong);
+  background: var(--bg-subtle);
   color: var(--ink);
 }
 
@@ -535,7 +548,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 /* ==========================================================================
-   Full-Screen Capybara Interactive Hero (Mainframe Aesthetic)
+   Full-Screen Fluffy Capybara Interactive Hero (Pure White Studio Backdrop)
    ========================================================================== */
 .mf-hero {
   position: relative;
@@ -547,8 +560,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   justify-content: center;
   padding: 0 40px;
   overflow: hidden;
-  background: #172527;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: #111216;
+  border-bottom: 1px solid rgba(17, 18, 22, 0.07);
 }
 
 .mf-bg-layer {
@@ -557,13 +571,14 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  background: #FFFFFF;
 }
 
 .mf-bg-motion {
   position: absolute;
   inset: -4%;
   will-change: transform;
-  transform: scale(1.07);
+  transform: scale(1.06);
 }
 
 .mf-bg-img {
@@ -577,14 +592,13 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .mf-bg-spotlight {
   position: absolute;
   inset: 0;
-  background: radial-gradient(620px circle at var(--sx, 72%) var(--sy, 46%), rgba(167, 243, 208, 0.10), transparent 58%);
-  mix-blend-mode: screen;
+  background: radial-gradient(560px circle at var(--sx, 72%) var(--sy, 48%), rgba(251, 146, 60, 0.055), transparent 60%);
 }
 
 .mf-bg-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(16, 28, 30, 0.62) 0%, rgba(16, 28, 30, 0.22) 48%, rgba(16, 28, 30, 0.04) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.48) 38%, rgba(255, 255, 255, 0) 64%);
 }
 
 .mf-hero-content {
@@ -600,7 +614,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   font-size: clamp(18px, 4vw, 26px);
   line-height: 1.3;
   font-weight: 400;
-  color: #FFFFFF;
+  color: #111216;
+  opacity: 0.72;
   filter: blur(4px);
 }
 
@@ -609,7 +624,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   font-size: clamp(18px, 4vw, 26px);
   line-height: 1.35;
   font-weight: 400;
-  color: #FFFFFF;
+  color: #111216;
   min-height: 70px;
 }
 
@@ -617,7 +632,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: inline-block;
   width: 2px;
   height: 1.1em;
-  background: #FFFFFF;
+  background: #111216;
   vertical-align: middle;
   margin-left: 2px;
   animation: mfBlink 1s step-end infinite;
@@ -652,33 +667,33 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   justify-content: center;
   border-radius: 9999px;
   font-size: 15px;
-  padding: 0.32em 20px;
+  padding: 0.34em 20px;
   margin: 0 0.2em 0.4em;
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .mf-pill-solid {
-  background: #FFFFFF;
-  color: #000000;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #111216;
+  color: #FFFFFF;
+  border: 1px solid #111216;
 }
 
 .mf-pill-solid:hover {
-  background: #000000;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: #111216;
 }
 
 .mf-pill-outline {
-  background: transparent;
-  color: #FFFFFF;
-  border: 1px solid #FFFFFF;
+  background: rgba(255, 255, 255, 0.85);
+  color: #111216;
+  border: 1px solid #111216;
   gap: 12px;
 }
 
 .mf-pill-outline:hover {
-  background: #FFFFFF;
-  color: #000000;
+  background: #111216;
+  color: #FFFFFF;
 }
 
 .mf-email-u {
@@ -700,12 +715,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   gap: 7px;
   font-size: 11px;
   letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(17, 18, 22, 0.5);
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .mf-scroll-cue:hover {
-  color: #FFFFFF;
+  color: #111216;
   transform: translateY(2px);
 }
 
@@ -1436,7 +1451,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     padding: 0 20px 48px;
   }
   .mf-bg-vignette {
-    background: linear-gradient(180deg, rgba(16, 28, 30, 0.15) 0%, rgba(16, 28, 30, 0.45) 45%, rgba(12, 20, 22, 0.88) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 255, 255, 0.96) 100%);
   }
   .mf-blurred-intro,
   .mf-typewriter { margin-bottom: 20px; }

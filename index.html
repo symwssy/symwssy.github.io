@@ -930,9 +930,11 @@
 
       const mobileDrawer = document.getElementById("mobileDrawer");
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const siteNavEl = document.getElementById("siteNav");
       function setMobileMenu(open) {
         mobileDrawer.classList.toggle("open", open);
         mobileMenuBtn.classList.toggle("open", open);
+        if (siteNavEl) siteNavEl.classList.toggle("menu-open", open);
         mobileMenuBtn.setAttribute("aria-expanded", String(open));
         mobileDrawer.setAttribute("aria-hidden", String(!open));
         document.body.style.overflow = open ? "hidden" : "";
