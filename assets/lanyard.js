@@ -1165,7 +1165,6 @@ function mountPortfolioLanyard() {
   const canvas = renderer.domElement;
   canvas.className = 'lanyard-canvas';
   container.appendChild(canvas);
-  document.documentElement.classList.add('has-3d-lanyard');
 
   const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const scene = new THREE.Scene();
@@ -1306,36 +1305,16 @@ function mountPortfolioLanyard() {
   };
   let avatarImage = null;
 
-  const repaintFaces = () => {
-    paintBadgeFrontCanvas(frontCanvas, avatarImage, badgeState);
-    paintBadgeBackCanvas(backCanvas);
-    frontTexture.needsUpdate = true;
-    backTexture.needsUpdate = true;
-    start();
-  };
-
-  // Load cute illustrated avatar SVG and wait for web fonts
-  const avImg = new Image();
-  avImg.onload = () => {
-    avatarImage = avImg;
-    repaintFaces();
-  };
-  avImg.src = './assets/images/avatar-cute.svg?v=20260424v8';
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(repaintFaces);
-  }
-  repaintFaces();
-
   const getResponsiveFraming = () => {
     const mobile = view.width <= 767;
     if (mobile) {
-      return { size: 0.44, anchor: 'center', strapLength: 0.88 };
+      return { size: 0.42, anchor: 'center', strapLength: 0.85 };
     }
     const narrow = view.width <= 1180;
     return {
-      size: narrow ? 0.50 : 0.56,
+      size: narrow ? 0.48 : 0.53,
       anchor: 'left',
-      strapLength: narrow ? 0.52 : 0.48
+      strapLength: narrow ? 0.38 : 0.34
     };
   };
 
@@ -1511,6 +1490,29 @@ function mountPortfolioLanyard() {
     last = performance.now();
     raf = requestAnimationFrame(tick);
   };
+
+  const repaintFaces = () => {
+    paintBadgeFrontCanvas(frontCanvas, avatarImage, badgeState);
+    paintBadgeBackCanvas(backCanvas);
+    frontTexture.needsUpdate = true;
+    backTexture.needsUpdate = true;
+    if (active) {
+      render();
+      start();
+    }
+  };
+
+  // Load cute illustrated avatar SVG and wait for web fonts (strictly after `start` & `render` are initialized!)
+  const avImg = new Image();
+  avImg.onload = () => {
+    avatarImage = avImg;
+    repaintFaces();
+  };
+  avImg.src = './assets/images/avatar-cute.svg?v=20260424v9';
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(repaintFaces);
+  }
+  repaintFaces();
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -1711,6 +1713,7 @@ function mountPortfolioLanyard() {
   };
 
   window.PORTFOLIO_LANYARD = api;
+  document.documentElement.classList.add('has-3d-lanyard');
 
   // Race-free handshake if motion.js already requested a state before ESM finished loading
   if (window.__LANYARD_WANTED_MODE === 'settled') {
@@ -1722,4 +1725,8 @@ function mountPortfolioLanyard() {
   return api;
 }
 
-mountPortfolioLanyard();
+try {
+  mountPortfolioLanyard();
+} catch (err) {
+  console.error('[PORTFOLIO_LANYARD] mount failed, keeping HTML badge fallback:', err);
+}
