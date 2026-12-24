@@ -10,7 +10,7 @@
   <link href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" rel="stylesheet" />
   <link href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=20260424v6" />
+  <link rel="stylesheet" href="./assets/styles.css?v=20260424v7" />
 </head>
 <body class="ss-mode">
   <!-- ReactBits ClickSpark Full-Viewport Canvas -->
@@ -78,7 +78,7 @@
         <!-- Stage Wrapper: Starts centered on screen -> glides smoothly to right side after orange drops -->
         <div class="capy-drop-stage" id="capyDropStage">
           <div class="mf-bg-motion" id="capyMotion">
-            <svg class="mf-bg-svg" id="capySvg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" role="presentation">
+            <svg class="mf-bg-svg" id="capySvg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid meet" role="presentation">
               <defs>
                 <!-- Soft feathered eyelid shadow & clip paths precisely fitted to capybara-hero.jpg -->
                 <clipPath id="leftEyeClip">
@@ -189,36 +189,6 @@
 
       <!-- Capybara Playful Floating Reaction Layer -->
       <div class="capy-pet-layer" id="capyPetLayer" aria-hidden="true"></div>
-
-      <!-- MotionSites / Aceternity Floating 3D Interactive Glass Cards Framing Capybara -->
-      <div class="hero-float-stage" id="heroFloatStage">
-        <a href="./project.html?id=project-12345" class="hero-float-card float-c1" data-parallax="18">
-          <div class="float-card-top">
-            <span class="float-dot civic"></span>
-            <span class="mono">01 · CORE AGENT</span>
-            <span class="float-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          </div>
-          <div class="float-card-title">12345 政务工单 Agent</div>
-          <div class="float-card-metric mono">准确率 <strong>93.1%</strong> · 引用 96.1%</div>
-        </a>
-
-        <a href="./project.html?id=project-deadstop" class="hero-float-card float-c2" data-parallax="24">
-          <div class="float-card-top">
-            <span class="float-dot mart"></span>
-            <span class="mono">02 · INDIE GAME</span>
-          </div>
-          <div class="float-card-title">《末日便利店 v2》</div>
-          <div class="float-card-metric mono">双视角博弈 · 0 外部素材</div>
-        </a>
-
-        <a href="#internship" class="hero-float-card float-c3" data-parallax="14">
-          <div class="float-card-top">
-            <span class="float-dot amber"></span>
-            <span class="mono">AI PM INTERN × 2</span>
-          </div>
-          <div class="float-card-metric mono">意图 <strong>86%</strong> · 问数召回 <strong>93%</strong></div>
-        </a>
-      </div>
 
       <!-- Left Stage: Tactile Studio Lanyard ID Badge (工牌) — Swings & Draws In After Capybara Glides Right -->
       <div class="mf-hero-inner">
@@ -549,10 +519,10 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/vendor/anime.umd.min.js?v=20260424v6"></script>
-  <script src="./assets/page-transition.js?v=20260424v6"></script>
-  <script src="./assets/data.js?v=20260424v6"></script>
-  <script src="./assets/motion.js?v=20260424v6"></script>
+  <script src="./assets/vendor/anime.umd.min.js?v=20260424v7"></script>
+  <script src="./assets/page-transition.js?v=20260424v7"></script>
+  <script src="./assets/data.js?v=20260424v7"></script>
+  <script src="./assets/motion.js?v=20260424v7"></script>
   <script>
     (function () {
       const DATA = window.PORTFOLIO_DATA;
@@ -806,7 +776,7 @@
 
         if (svgEl) {
           const syncSvgAlign = () => {
-            svgEl.setAttribute("preserveAspectRatio", window.innerWidth <= 767 ? "xMaxYMid slice" : "xMidYMid slice");
+            svgEl.setAttribute("preserveAspectRatio", window.innerWidth <= 767 ? "xMaxYMid slice" : "xMidYMid meet");
           };
           syncSvgAlign();
           window.addEventListener("resize", syncSvgAlign, { passive: true });
@@ -901,11 +871,11 @@
             // Smooth head parallax & gentle 3D turn toward cursor
             curNormX += (targetNormX - curNormX) * 0.08;
             curNormY += (targetNormY - curNormY) * 0.08;
-            const shiftX = -curNormX * 14;
-            const shiftY = -curNormY * 7;
+            const shiftX = -curNormX * 12;
+            const shiftY = -curNormY * 6;
             const rotY = curNormX * 2.2;
             const rotX = -curNormY * 1.4;
-            motionEl.style.transform = `perspective(1400px) translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(1.055)`;
+            motionEl.style.transform = `perspective(1400px) translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
 
             // Eye tracking: look UP at falling orange during Beat 1, then live cursor tracking!
             let svgX, svgY;
@@ -914,9 +884,11 @@
               svgY = window.PORTFOLIO_EYE_OVERRIDE.y;
             } else {
               const rect = svgEl.getBoundingClientRect();
-              const scaleS = Math.max(rect.width / 1344, rect.height / 756) || 1;
-              const alignRight = window.innerWidth <= 767;
-              const offsetX = alignRight ? (rect.width - 1344 * scaleS) : (rect.width - 1344 * scaleS) * 0.5;
+              const isMobileView = window.innerWidth <= 767;
+              const scaleS = isMobileView
+                ? (Math.max(rect.width / 1344, rect.height / 756) || 1)
+                : (Math.min(rect.width / 1344, rect.height / 756) || 1);
+              const offsetX = isMobileView ? (rect.width - 1344 * scaleS) : (rect.width - 1344 * scaleS) * 0.5;
               const offsetY = (rect.height - 756 * scaleS) * 0.5;
               svgX = (pointerClientX - rect.left - offsetX) / scaleS;
               svgY = (pointerClientY - rect.top - offsetY) / scaleS;

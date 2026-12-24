@@ -1007,8 +1007,8 @@
     }
 
     const isMobile = window.innerWidth <= 767;
-    const centerShift = isMobile ? "0%" : (window.innerWidth <= 1080 ? "-14%" : "-21.5%");
-    const startScale = isMobile ? 1.02 : 1.09;
+    const centerShift = isMobile ? "0%" : (window.innerWidth <= 1080 ? "-14%" : "-19.5%");
+    const startScale = isMobile ? 1.0 : 1.06;
 
     // 1. Reset Stage to Frame 0: Centered Capybara WITHOUT Orange, Pure White Stage
     if (hero) hero.classList.add("is-dropping");

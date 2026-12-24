@@ -1428,31 +1428,32 @@ body.ss-mode {
   mix-blend-mode: multiply;
 }
 
-/* Drop-Build Stage Wrapper: Centered at start -> glides smoothly to right side */
+/* Drop-Build Stage Wrapper: Proportioned Studio Box so Capybara + Leaf + Paws never crop */
 .capy-drop-stage {
   position: absolute;
-  inset: 0;
+  top: 11%;
+  bottom: 7%;
+  left: 0;
+  right: 0;
   will-change: transform;
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-.mf-hero.is-dropping .mf-bg-vignette,
-.mf-hero.is-dropping .hero-float-stage {
+.mf-hero.is-dropping .mf-bg-vignette {
   opacity: 0;
 }
 
 .mf-bg-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.42) 40%, rgba(255, 255, 255, 0) 64%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.36) 44%, rgba(255, 255, 255, 0) 60%);
   transition: opacity 0.8s var(--ease);
 }
 
 .mf-bg-motion {
   position: absolute;
-  inset: -4%;
+  inset: 0;
   will-change: transform;
-  transform: scale(1.055);
 }
 
 .mf-bg-img,
@@ -1484,13 +1485,14 @@ body.ss-mode {
 }
 
 /* ==========================================================================
-   Left-Side Tactile Studio Lanyard ID Badge (工牌) + Pendulum Swing & Foil
+   Left-Side Tactile Studio Lanyard ID Badge (工牌) — Generous Flagship Scale
    ========================================================================== */
 .badge-lanyard-rig {
   position: relative;
-  max-width: 532px;
-  padding-top: 28px;
-  transform-origin: 50% -110px;
+  width: min(650px, 47vw);
+  max-width: 660px;
+  padding-top: 26px;
+  transform-origin: 50% -240px;
   will-change: transform, opacity;
   opacity: 0;
 }
@@ -1501,37 +1503,38 @@ body.ss-mode {
 
 .badge-strap {
   position: absolute;
-  top: -150px;
+  top: -620px;
   left: 50%;
   transform: translateX(-50%);
-  width: 26px;
-  height: 162px;
-  background: linear-gradient(90deg, #16181F 0%, #262934 50%, #14161C 100%);
+  width: 30px;
+  height: 634px;
+  background: linear-gradient(90deg, #16181F 0%, #272B36 50%, #14161C 100%);
   border-left: 1px solid rgba(255, 255, 255, 0.08);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 12px 24px -10px rgba(17, 18, 22, 0.45);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  padding-bottom: 24px;
   overflow: hidden;
   z-index: 3;
 }
 
 .badge-strap-txt {
   writing-mode: vertical-rl;
-  font-size: 7.5px;
-  letter-spacing: 0.22em;
-  color: rgba(255, 255, 255, 0.34);
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.38);
   white-space: nowrap;
 }
 
 .badge-clasp {
   position: absolute;
-  top: 8px;
+  top: 6px;
   left: 50%;
   transform: translateX(-50%);
-  width: 34px;
-  height: 28px;
+  width: 38px;
+  height: 30px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1540,17 +1543,17 @@ body.ss-mode {
 }
 
 .clasp-ring {
-  width: 28px;
-  height: 10px;
-  border-radius: 5px;
+  width: 32px;
+  height: 11px;
+  border-radius: 6px;
   background: linear-gradient(180deg, #E5E7EB 0%, #9CA3AF 55%, #D1D5DB 100%);
   border: 1px solid rgba(17, 18, 22, 0.28);
   box-shadow: 0 2px 5px rgba(17, 18, 22, 0.2);
 }
 
 .clasp-jaw {
-  width: 16px;
-  height: 20px;
+  width: 18px;
+  height: 22px;
   margin-top: -2px;
   border-radius: 4px 4px 6px 6px;
   background: linear-gradient(135deg, #F3F4F6 0%, #9CA3AF 50%, #E5E7EB 100%);
@@ -1560,15 +1563,15 @@ body.ss-mode {
 
 .id-badge-card {
   position: relative;
-  max-width: 532px;
-  padding: 26px 26px 18px;
-  border-radius: 24px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 249, 246, 0.9) 100%);
+  width: 100%;
+  padding: 30px 32px 24px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(250, 249, 246, 0.92) 100%);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   box-shadow:
-    0 28px 64px -26px rgba(17, 18, 22, 0.24),
-    0 2px 6px rgba(17, 18, 22, 0.05),
+    0 32px 72px -26px rgba(17, 18, 22, 0.24),
+    0 2px 8px rgba(17, 18, 22, 0.05),
     0 1px 0 rgba(255, 255, 255, 0.95) inset;
   transform-style: preserve-3d;
   overflow: hidden;
@@ -1638,24 +1641,24 @@ body.ss-mode {
   color: #525560;
 }
 
-/* Photo + Identity Row */
+/* Photo + Identity Row — Scaled Up for Flagship Balance */
 .badge-id-row {
   display: grid;
-  grid-template-columns: 104px 1fr;
-  gap: 18px;
+  grid-template-columns: 132px 1fr;
+  gap: 22px;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .badge-photo-frame {
   position: relative;
-  width: 104px;
-  height: 120px;
-  border-radius: 16px;
-  padding: 4px;
+  width: 132px;
+  height: 154px;
+  border-radius: 18px;
+  padding: 5px;
   background: #FFFFFF;
   border: 1.5px solid rgba(17, 18, 22, 0.12);
-  box-shadow: 0 10px 24px -14px rgba(17, 18, 22, 0.3);
+  box-shadow: 0 12px 28px -14px rgba(17, 18, 22, 0.3);
   overflow: visible;
 }
 
@@ -1663,36 +1666,36 @@ body.ss-mode {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 13px;
   display: block;
 }
 
 .badge-photo-sticker {
   position: absolute;
-  right: -7px;
-  bottom: -7px;
-  width: 24px;
-  height: 24px;
+  right: -8px;
+  bottom: -8px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 1.5px solid rgba(234, 88, 12, 0.35);
-  box-shadow: 0 4px 10px rgba(234, 88, 12, 0.22);
+  border: 1.5px solid rgba(234, 88, 12, 0.38);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.24);
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1;
 }
 
 .badge-id-info {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
   min-width: 0;
 }
 
 .badge-role-kicker {
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: 11.5px;
+  letter-spacing: 0.11em;
   color: #4353FF;
   font-weight: 600;
 }
@@ -1702,18 +1705,18 @@ body.ss-mode {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 11px;
   font-family: var(--font-heading);
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: clamp(34px, 3.2vw, 44px);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .badge-en {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 400;
   color: #646875;
 }
@@ -1722,23 +1725,23 @@ body.ss-mode {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
+  gap: 7px;
+  font-size: 15px;
   font-weight: 500;
   color: #363945;
 }
 
 .badge-flip-box {
-  padding: 1px 9px 2px;
-  border-radius: 8px;
-  font-size: 13px;
+  padding: 2px 11px 3px;
+  border-radius: 9px;
+  font-size: 14.5px;
 }
 
 .badge-tag-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: 8px;
+  font-size: 12px;
   color: #646875;
 }
 
@@ -1749,42 +1752,42 @@ body.ss-mode {
 
 /* Two Dedicated Lines of Education on the ID Badge */
 .badge-edu-block {
-  padding: 11px 13px;
-  border-radius: 14px;
-  background: rgba(17, 18, 22, 0.03);
-  border: 1px solid rgba(17, 18, 22, 0.08);
-  margin-bottom: 11px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(17, 18, 22, 0.032);
+  border: 1px solid rgba(17, 18, 22, 0.085);
+  margin-bottom: 14px;
 }
 
 .badge-edu-label {
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.12em;
   color: #868A96;
-  margin-bottom: 7px;
+  margin-bottom: 9px;
 }
 
 .badge-edu-lines {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 9px;
 }
 
 .badge-edu-line {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
+  gap: 10px;
+  font-size: 14.5px;
   color: #363945;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .edu-badge-tag {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 1.5px 6px;
-  border-radius: 5px;
-  line-height: 1.3;
+  padding: 2px 8px;
+  border-radius: 6px;
+  line-height: 1.35;
   white-space: nowrap;
 }
 
@@ -1804,32 +1807,33 @@ body.ss-mode {
 }
 
 .edu-time {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: #868A96;
   white-space: nowrap;
 }
 
 .badge-dialogue {
-  margin: 0 0 12px;
-  font-size: 12px;
-  padding: 6px 10px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  padding: 8px 13px;
 }
 
 .badge-actions {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+  gap: 10px;
 }
 
 .badge-actions .mf-pill-beam-inner {
-  height: 35px;
-  padding: 0 16px;
-  font-size: 13px;
+  height: 40px;
+  padding: 0 20px;
+  font-size: 14px;
 }
 
 .badge-actions .uiverse-3d-btn,
 .badge-actions .mf-pill-outline {
-  height: 36px;
-  padding: 0 13px;
-  font-size: 12.5px;
+  height: 41px;
+  padding: 0 16px;
+  font-size: 13.5px;
 }
 
 /* Barcode & Serial Footer */
@@ -2000,7 +2004,7 @@ body.ss-mode {
 
 .mf-hero-inner {
   width: 100%;
-  max-width: 1208px;
+  max-width: 1320px;
   margin: 0 auto;
   position: relative;
   z-index: 10;
@@ -3577,7 +3581,8 @@ body.ss-mode {
   .mf-bg-vignette {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.64) 44%, rgba(255, 255, 255, 0.97) 100%);
   }
-  .badge-lanyard-rig { padding-top: 16px; max-width: 100%; }
+  .capy-drop-stage { top: 0; bottom: 0; }
+  .badge-lanyard-rig { width: 100%; padding-top: 16px; max-width: 100%; }
   .badge-strap, .badge-clasp, .badge-slot { display: none; }
   .id-badge-card { padding: 14px 16px 14px; border-radius: 18px; }
   .badge-id-row { grid-template-columns: 76px 1fr; gap: 12px; margin-bottom: 10px; }
