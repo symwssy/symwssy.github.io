@@ -1,11 +1,12 @@
 /* ==========================================================================
-   PORTFOLIO_MOTION — Unified Interactive Motion Engine (司宇萌 Portfolio)
+   PORTFOLIO_MOTION — Flagship Interactive Motion Engine (司宇萌 Portfolio)
    Synthesizes:
-     1. Anime.js v4   (Physics springs, staggered timeline reveals, KPI count-up)
-     2. ReactBits.dev (ClickSpark canvas, Magnet pull, DecryptedText scramble)
-     3. Aceternity UI (3D Card Tilt + Glare, Floating Glass Dock magnification)
-     4. Uiverse.io    (Elastic liquid-ink filter glider, tactile micro-states)
-     5. MotionSites   (Scroll progress hairline, hero telemetry choreography)
+     1. Anime.js v4   (Physics springs, FlipWords, Floating Cards, KPI counters)
+     2. ReactBits.dev (Fluid Aurora + Ribbon Cursor Trail, ClickSpark, Magnet,
+                       DecryptedText, Scroll-Velocity Marquee)
+     3. Aceternity UI (Tracing Beam, 3D Card Tilt + Glare, Floating Glass Dock)
+     4. Uiverse.io    (Elastic Filter Glider, 3D Tactile Press, Copy Morph)
+     5. MotionSites   (Scroll progress hairline, layered Hero parallax diorama)
    ========================================================================== */
 (function () {
   const reduceMotion =
@@ -15,16 +16,16 @@
 
   const A = window.anime || null;
   const springSnappy = A && A.createSpring ? A.createSpring({ mass: 1, stiffness: 260, damping: 22 }) : "outQuad";
-  const springBouncy = A && A.createSpring ? A.createSpring({ mass: 0.9, stiffness: 310, damping: 16 }) : "outBack";
+  const springBouncy = A && A.createSpring ? A.createSpring({ mass: 0.88, stiffness: 320, damping: 15 }) : "outBack";
 
   /* ------------------------------------------------------------------------
-     1. MotionSites: Scroll Progress Hairline + Hero Subtle Parallax Fade
+     1. MotionSites + Aceternity: Scroll Progress Hairline & Tracing Beam
      ------------------------------------------------------------------------ */
-  function initScrollProgress() {
+  function initScrollProgressAndBeam() {
     const bar = document.getElementById("scrollProgress");
-    const metaStrip = document.getElementById("heroMetaStrip");
-    const heroStage = document.getElementById("heroStage");
-    if (!bar) return;
+    const beamWrap = document.getElementById("portfolioBeamWrap");
+    const beamGlow = document.getElementById("tracingGlow");
+    const beamDot = document.getElementById("tracingDot");
 
     let rafId = 0;
     function update() {
@@ -34,13 +35,16 @@
         1
       );
       const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
-      bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+      if (bar) bar.style.transform = `scaleX(${progress.toFixed(4)})`;
 
-      if (metaStrip && heroStage && !reduceMotion) {
-        const heroH = Math.max(heroStage.offsetHeight, 500);
-        const fade = Math.max(0, 1 - window.scrollY / (heroH * 0.45));
-        metaStrip.style.opacity = fade.toFixed(3);
-        metaStrip.style.transform = `translate3d(0, ${(window.scrollY * 0.14).toFixed(1)}px, 0)`;
+      if (beamWrap && beamGlow && beamDot) {
+        const rect = beamWrap.getBoundingClientRect();
+        const viewAnchor = window.innerHeight * 0.42;
+        const raw = (viewAnchor - rect.top) / Math.max(rect.height, 1);
+        const clamped = Math.min(1, Math.max(0, raw));
+        const pct = (clamped * 100).toFixed(2) + "%";
+        beamGlow.style.height = pct;
+        beamDot.style.top = pct;
       }
     }
 
@@ -54,7 +58,234 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. ReactBits.dev: ClickSpark Full-Viewport Radial Burst Canvas
+     2. ReactBits.dev: Interactive Aurora Orbs + Fluid Ribbon Cursor Trail
+     ------------------------------------------------------------------------ */
+  function initHeroFluidCanvas() {
+    if (reduceMotion) return;
+    const canvas = document.getElementById("heroFluidCanvas");
+    const hero = document.getElementById("heroStage");
+    if (!canvas || !hero) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = 1280;
+    let h = 760;
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+
+    function resize() {
+      const rect = hero.getBoundingClientRect();
+      w = Math.max(rect.width, 320);
+      h = Math.max(rect.height, 420);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    let pointerX = w * 0.34;
+    let pointerY = h * 0.48;
+    const trail = [];
+    const maxTrail = 24;
+
+    hero.addEventListener("pointermove", e => {
+      const rect = hero.getBoundingClientRect();
+      pointerX = e.clientX - rect.left;
+      pointerY = e.clientY - rect.top;
+      trail.push({ x: pointerX, y: pointerY, life: 1 });
+      if (trail.length > maxTrail) trail.shift();
+    }, { passive: true });
+
+    const orbs = [
+      { bx: 0.16, by: 0.24, r: 290, color: "rgba(67, 83, 255, 0.115)", speed: 0.00075, phase: 0.2 },
+      { bx: 0.42, by: 0.72, r: 260, color: "rgba(251, 146, 60, 0.105)", speed: 0.00062, phase: 2.1 },
+      { bx: 0.28, by: 0.48, r: 240, color: "rgba(20, 184, 166, 0.085)", speed: 0.00084, phase: 4.3 }
+    ];
+
+    let visible = true;
+    if ("IntersectionObserver" in window) {
+      const visObs = new IntersectionObserver(entries => {
+        visible = entries[0] ? entries[0].isIntersecting : true;
+      }, { threshold: 0.02 });
+      visObs.observe(hero);
+    }
+
+    function draw(now) {
+      if (visible) {
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft drifting iridescent studio aurora blobs attracted gently to cursor
+        orbs.forEach((orb, idx) => {
+          const driftX = Math.sin(now * orb.speed + orb.phase) * 58;
+          const driftY = Math.cos(now * orb.speed * 0.85 + orb.phase) * 38;
+          const pull = idx === 0 ? 0.16 : 0.08;
+          const cx = orb.bx * w + driftX + (pointerX - orb.bx * w) * pull;
+          const cy = orb.by * h + driftY + (pointerY - orb.by * h) * pull;
+          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, orb.r);
+          grad.addColorStop(0, orb.color);
+          grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, orb.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Silky luminous ribbon cursor wake
+        if (trail.length > 2) {
+          for (let i = 1; i < trail.length; i++) {
+            const p0 = trail[i - 1];
+            const p1 = trail[i];
+            const ratio = i / trail.length;
+            ctx.strokeStyle =
+              i % 2 === 0
+                ? `rgba(67, 83, 255, ${(ratio * p1.life * 0.34).toFixed(3)})`
+                : `rgba(240, 93, 66, ${(ratio * p1.life * 0.30).toFixed(3)})`;
+            ctx.lineWidth = Math.max(1.2, ratio * 7.5 * p1.life);
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+        }
+
+        for (let i = trail.length - 1; i >= 0; i--) {
+          trail[i].life -= 0.036;
+          if (trail[i].life <= 0) trail.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Aceternity UI: FlipWords Kinetic Headline Cycler (Anime.js v4)
+     ------------------------------------------------------------------------ */
+  let flipTimer = null;
+  function initFlipWords() {
+    const prefixEl = document.getElementById("heroFlipPrefix");
+    const wordEl = document.getElementById("heroFlipWord");
+    if (!prefixEl || !wordEl || reduceMotion) return;
+
+    const pairs = [
+      { prefix: "用 Vibe Coding", word: "把想法变成作品" },
+      { prefix: "为严肃场景打造", word: "可信 AI Agent" },
+      { prefix: "用清晰规则设计", word: "高张力游戏与内容" }
+    ];
+    let idx = 0;
+
+    clearInterval(flipTimer);
+    flipTimer = setInterval(() => {
+      idx = (idx + 1) % pairs.length;
+      const next = pairs[idx];
+
+      if (A && A.animate) {
+        A.animate([prefixEl, wordEl], {
+          opacity: [1, 0],
+          translateY: [0, -14],
+          duration: 240,
+          ease: "inQuad",
+          onComplete: () => {
+            prefixEl.textContent = next.prefix;
+            wordEl.textContent = next.word;
+            A.animate(prefixEl, {
+              opacity: [0, 1],
+              translateY: [14, 0],
+              duration: 420,
+              ease: springSnappy
+            });
+            A.animate(wordEl, {
+              opacity: [0, 1],
+              translateY: [18, 0],
+              scale: [0.92, 1],
+              duration: 480,
+              ease: springBouncy
+            });
+          }
+        });
+      } else {
+        prefixEl.textContent = next.prefix;
+        wordEl.textContent = next.word;
+      }
+    }, 3000);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. MotionSites / Aceternity: Floating 3D Hero Cards (Levitation + Parallax)
+     ------------------------------------------------------------------------ */
+  function initFloatingHeroCards() {
+    if (reduceMotion) return;
+    const cards = Array.from(document.querySelectorAll(".hero-float-card"));
+    if (!cards.length) return;
+
+    let normX = 0;
+    let normY = 0;
+    let curX = 0;
+    let curY = 0;
+
+    if (finePointer) {
+      window.addEventListener("mousemove", e => {
+        normX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+        normY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+      }, { passive: true });
+    }
+
+    function tick(now) {
+      curX += (normX - curX) * 0.08;
+      curY += (normY - curY) * 0.08;
+      cards.forEach((card, i) => {
+        const depth = parseFloat(card.dataset.parallax) || 18;
+        const bobY = Math.sin(now * 0.0017 + i * 2.1) * 7;
+        const px = -curX * depth;
+        const py = -curY * (depth * 0.6) + bobY;
+        const rot = curX * (i === 1 ? -2.2 : 1.8);
+        card.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      });
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. ReactBits / MotionSites: Scroll-Velocity Kinetic Marquee
+     ------------------------------------------------------------------------ */
+  function initVelocityMarquee() {
+    const bar = document.getElementById("heroMarqueeBar");
+    const track = document.getElementById("heroMarqueeTrack");
+    if (!bar || !track || reduceMotion) return;
+
+    let offset = 0;
+    let boost = 0;
+    let lastScrollY = window.scrollY;
+    let hovered = false;
+
+    bar.addEventListener("mouseenter", () => { hovered = true; });
+    bar.addEventListener("mouseleave", () => { hovered = false; });
+
+    window.addEventListener("scroll", () => {
+      const delta = Math.abs(window.scrollY - lastScrollY);
+      lastScrollY = window.scrollY;
+      boost = Math.min(8, boost + delta * 0.085);
+    }, { passive: true });
+
+    function tick() {
+      const firstGroup = track.firstElementChild;
+      const loopWidth = firstGroup ? firstGroup.offsetWidth : 1200;
+      const baseSpeed = hovered ? 0.22 : 0.78;
+      boost *= 0.92;
+      offset += baseSpeed + boost;
+      if (offset >= loopWidth) offset -= loopWidth;
+      track.style.transform = `translate3d(${(-offset).toFixed(2)}px, 0, 0)`;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. ReactBits.dev: ClickSpark Full-Viewport Radial Burst Canvas
      ------------------------------------------------------------------------ */
   function initClickSpark() {
     if (reduceMotion) return;
@@ -81,7 +312,7 @@
       const palette = dark
         ? ["#F5F6FA", "#7C8BFF", "#FB923C", "#2DD4BF"]
         : ["#111216", "#4353FF", "#F05D42", "#0D9488"];
-      const count = 8;
+      const count = 10;
       const now = performance.now();
       const baseAngle = Math.random() * Math.PI * 0.25;
       for (let i = 0; i < count; i++) {
@@ -92,9 +323,9 @@
           angle,
           color: palette[i % palette.length],
           start: now,
-          duration: 380 + Math.random() * 110,
-          radius: 18 + Math.random() * 14,
-          len: 7 + Math.random() * 4
+          duration: 420 + Math.random() * 120,
+          radius: 24 + Math.random() * 16,
+          len: 9 + Math.random() * 5
         });
       }
       if (!running) {
@@ -114,15 +345,15 @@
         }
         const eased = 1 - Math.pow(1 - t, 3);
         const dist = eased * s.radius;
-        const lineLen = s.len * (1 - eased * 0.85);
+        const lineLen = s.len * (1 - eased * 0.84);
         const x1 = s.x + Math.cos(s.angle) * dist;
         const y1 = s.y + Math.sin(s.angle) * dist;
         const x2 = s.x + Math.cos(s.angle) * (dist + lineLen);
         const y2 = s.y + Math.sin(s.angle) * (dist + lineLen);
 
         ctx.strokeStyle = s.color;
-        ctx.globalAlpha = Math.max(0, 1 - t) * 0.82;
-        ctx.lineWidth = 1.65;
+        ctx.globalAlpha = Math.max(0, 1 - t) * 0.88;
+        ctx.lineWidth = 2;
         ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(x1, y1);
@@ -144,7 +375,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. ReactBits.dev: Magnet (Spring Magnetic Pull on Buttons & Emblems)
+     7. ReactBits.dev: Magnet (Spring Magnetic Pull)
      ------------------------------------------------------------------------ */
   function initMagnet() {
     if (reduceMotion || !finePointer) return;
@@ -189,7 +420,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. ReactBits.dev: DecryptedText (Monospace Glyph Scramble Reveal)
+     8. ReactBits.dev: DecryptedText (Monospace Glyph Scramble Reveal)
      ------------------------------------------------------------------------ */
   function initDecryptedText() {
     if (reduceMotion) return;
@@ -240,12 +471,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Aceternity UI: 3D Perspective Card Tilt + Specular Glare
+     9. Aceternity UI: 3D Perspective Card Tilt + Specular Glare
      ------------------------------------------------------------------------ */
   function initTiltCards() {
     if (reduceMotion || !finePointer) return;
     document.querySelectorAll("[data-tilt]").forEach(card => {
-      const maxDeg = parseFloat(card.dataset.tilt) || 6;
+      const maxDeg = parseFloat(card.dataset.tilt) || 7;
       let targetRx = 0;
       let targetRy = 0;
       let curRx = 0;
@@ -290,7 +521,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Aceternity UI / ReactBits: Floating Glass Dock + Gaussian Magnification
+     10. Aceternity / ReactBits: Floating Glass Dock + Gaussian Magnification
      ------------------------------------------------------------------------ */
   function initFloatingDock() {
     const dock = document.getElementById("floatingDock");
@@ -303,7 +534,7 @@
     let dockRaf = 0;
 
     function updateDockVisibility() {
-      const threshold = hero ? Math.max(hero.offsetHeight * 0.68, 360) : 400;
+      const threshold = hero ? Math.max(hero.offsetHeight * 0.65, 360) : 400;
       const modalOpen =
         document.getElementById("modalBackdrop")?.classList.contains("open") ||
         document.getElementById("cmdBackdrop")?.classList.contains("open");
@@ -321,7 +552,6 @@
     }
     updateDockVisibility();
 
-    // Sync active dock indicator with viewport section
     const sections = ["vibecoding", "internship", "extensions", "about"]
       .map(id => document.getElementById(id))
       .filter(Boolean);
@@ -366,7 +596,7 @@
         const centerX = rect.left + rect.width / 2;
         const dist = Math.abs(e.clientX - centerX);
         const boost = Math.exp(-(dist * dist) / (2 * sigma * sigma));
-        targetScales[idx] = 1 + boost * 0.42;
+        targetScales[idx] = 1 + boost * 0.44;
       });
       if (!dockRaf) dockRaf = requestAnimationFrame(animateDock);
     });
@@ -378,7 +608,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Uiverse.io: Elastic Sliding Glider for Segmented Filter Bar
+     11. Uiverse.io: Elastic Sliding Glider for Segmented Filter Bar
      ------------------------------------------------------------------------ */
   function updateFilterGlider(activeBtn) {
     const bar = document.getElementById("vcFilters");
@@ -406,66 +636,284 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Anime.js v4: Hero Choreography, Scroll Spring Staggers & KPI Counters
+     12. Seoul Street Inspired Drop-Build Choreography:
+         Big Orange shrinks & drops -> lands on centered Capybara's head ->
+         Squish + citrus burst + blink -> Capybara glides to right side ->
+         SVG stroke-draws About panel & reveals copy!
      ------------------------------------------------------------------------ */
-  function initHeroChoreography() {
-    if (reduceMotion || !A || !A.createTimeline) return;
-    const tl = A.createTimeline({
-      defaults: { duration: 680, ease: "outExpo" }
+  let activeDropTimeline = null;
+
+  function setFinishedHeroState(opts) {
+    const hero = document.getElementById("heroStage");
+    const dropStage = document.getElementById("capyDropStage");
+    const dropOrange = document.getElementById("capyDropOrange");
+    const finalImg = document.getElementById("capyFinalImg");
+    const orangeShadow = document.getElementById("capyOrangeShadow");
+    const burstGroup = document.getElementById("capyBurstGroup");
+    const aboutPanel = document.getElementById("heroAboutPanel");
+    const vignette = document.getElementById("heroVignette");
+    const floatStage = document.getElementById("heroFloatStage");
+    const ticks = document.querySelectorAll(".about-tick");
+    const drawPaths = document.querySelectorAll(".about-draw-path, .about-draw-line, .about-draw-accent");
+    const staggers = document.querySelectorAll(".about-stagger");
+
+    window.PORTFOLIO_EYE_OVERRIDE = { active: false, x: 939, y: 145 };
+    if (hero) hero.classList.remove("is-dropping");
+    if (dropStage) dropStage.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+    if (dropOrange) {
+      dropOrange.style.opacity = "0";
+      dropOrange.style.transform = "";
+    }
+    if (finalImg) finalImg.setAttribute("opacity", "1");
+    if (orangeShadow) orangeShadow.setAttribute("opacity", "0");
+    if (burstGroup) burstGroup.setAttribute("opacity", "0");
+    if (vignette) vignette.style.opacity = "1";
+    if (floatStage) floatStage.style.opacity = "1";
+    if (aboutPanel) {
+      aboutPanel.classList.remove("drawing");
+      aboutPanel.classList.add("drawn");
+      aboutPanel.style.opacity = "1";
+    }
+    drawPaths.forEach(p => { p.style.strokeDashoffset = "0"; });
+    ticks.forEach(t => { t.style.opacity = "1"; });
+    staggers.forEach(el => { el.style.opacity = "1"; el.style.transform = ""; });
+
+    if (opts && opts.onAboutReveal) opts.onAboutReveal();
+  }
+
+  function playCapyDropBuild(opts) {
+    const options = opts || {};
+    const hero = document.getElementById("heroStage");
+    const dropStage = document.getElementById("capyDropStage");
+    const bodyGroup = document.getElementById("capyBodyGroup");
+    const dropOrange = document.getElementById("capyDropOrange");
+    const finalImg = document.getElementById("capyFinalImg");
+    const orangeShadow = document.getElementById("capyOrangeShadow");
+    const burstGroup = document.getElementById("capyBurstGroup");
+    const burstRing = document.getElementById("capyBurstRing");
+    const burstRing2 = document.getElementById("capyBurstRing2");
+    const aboutPanel = document.getElementById("heroAboutPanel");
+    const vignette = document.getElementById("heroVignette");
+    const floatStage = document.getElementById("heroFloatStage");
+    const floatCards = Array.from(document.querySelectorAll(".hero-float-card"));
+    const drawOuter = document.querySelector(".about-draw-path");
+    const drawLine = document.querySelector(".about-draw-line");
+    const drawAccent = document.querySelector(".about-draw-accent");
+    const ticks = Array.from(document.querySelectorAll(".about-tick"));
+    const staggers = Array.from(document.querySelectorAll(".about-stagger"));
+
+    if (activeDropTimeline && activeDropTimeline.pause) {
+      activeDropTimeline.pause();
+    }
+
+    if (reduceMotion || !A || !A.createTimeline || !dropStage || !dropOrange) {
+      setFinishedHeroState(options);
+      return;
+    }
+
+    const isMobile = window.innerWidth <= 767;
+    const centerShift = isMobile ? "0%" : (window.innerWidth <= 1080 ? "-14%" : "-21.5%");
+    const startScale = isMobile ? 1.02 : 1.09;
+
+    // 1. Reset Stage to Frame 0: Centered Capybara WITHOUT Orange, Pure White Stage
+    if (hero) hero.classList.add("is-dropping");
+    if (vignette) vignette.style.opacity = "0";
+    if (floatStage) floatStage.style.opacity = "0";
+    if (finalImg) finalImg.setAttribute("opacity", "0");
+    if (orangeShadow) orangeShadow.setAttribute("opacity", "0");
+    if (burstGroup) burstGroup.setAttribute("opacity", "0");
+
+    dropStage.style.transform = `translateX(${centerShift}) scale(${startScale})`;
+    if (bodyGroup) bodyGroup.style.transform = "scaleX(1) scaleY(1)";
+    dropOrange.style.opacity = "0";
+    dropOrange.style.transform = "translateY(-360px) scale(3.2) rotate(-26deg)";
+
+    if (aboutPanel) {
+      aboutPanel.classList.remove("drawn", "drawing");
+      aboutPanel.style.opacity = "0";
+    }
+    [drawOuter, drawLine, drawAccent].forEach(p => {
+      if (p) p.style.strokeDashoffset = "1000";
     });
+    ticks.forEach(t => { t.style.opacity = "0"; t.style.transform = "scale(0.5)"; });
+    staggers.forEach(el => { el.style.opacity = "0"; el.style.transform = "translateY(18px)"; });
 
-    const statusEl = document.getElementById("heroStatusRow");
-    const introEl = document.getElementById("heroBlurredIntro");
-    const pills = document.querySelectorAll("#heroPills > *");
-    const metaItems = document.querySelectorAll("#heroMetaStrip .mf-meta-item");
-    const capySvg = document.getElementById("capySvg");
+    // Direct Capybara's eyes upward to watch the falling tangerine!
+    const eyeState = { y: -220 };
+    window.PORTFOLIO_EYE_OVERRIDE = { active: true, x: 939, y: -220 };
 
-    if (capySvg) {
-      tl.add(capySvg, {
-        scale: [1.08, 1],
-        duration: 920,
+    const tl = A.createTimeline({ autoplay: true });
+    activeDropTimeline = tl;
+
+    // BEAT 1 (120ms – 1060ms): Big 3D Tangerine shrinks & drops onto Capybara's head!
+    tl.add(dropOrange, {
+      opacity: [0, 1],
+      duration: 180,
+      ease: "outQuad"
+    }, 120);
+
+    tl.add(dropOrange, {
+      translateY: [-360, 0],
+      scale: [3.2, 1],
+      rotate: [-26, 0],
+      duration: 920,
+      ease: "inCubic"
+    }, 140);
+
+    tl.add(eyeState, {
+      y: [-220, 155],
+      duration: 920,
+      ease: "inCubic",
+      onUpdate: () => {
+        if (window.PORTFOLIO_EYE_OVERRIDE) {
+          window.PORTFOLIO_EYE_OVERRIDE.y = eyeState.y;
+        }
+      }
+    }, 140);
+
+    if (orangeShadow) {
+      tl.add(orangeShadow, {
+        opacity: [0, 0.9],
+        duration: 240,
+        ease: "inQuad"
+      }, 860);
+    }
+
+    // BEAT 2 (1060ms – 1500ms): Impact Squish + Bounce + Citrus Spark Burst + Cute Double Blink!
+    tl.call(() => {
+      if (options.onImpact) options.onImpact();
+      if (burstGroup) burstGroup.setAttribute("opacity", "1");
+    }, 1060);
+
+    if (bodyGroup) {
+      tl.add(bodyGroup, {
+        scaleX: [1, 1.055, 0.98, 1.012, 1],
+        scaleY: [1, 0.945, 1.022, 0.99, 1],
+        duration: 520,
+        ease: "outQuad"
+      }, 1060);
+    }
+
+    tl.add(dropOrange, {
+      translateY: [0, -20, 0, -5, 0],
+      scaleX: [1, 1.12, 0.96, 1.02, 1],
+      scaleY: [1, 0.88, 1.05, 0.98, 1],
+      rotate: [0, 7, -3, 0],
+      duration: 460,
+      ease: "outQuad",
+      onComplete: () => {
+        // Lock seamlessly into untouched original photo (perfect natural contact shadow)
+        if (finalImg) finalImg.setAttribute("opacity", "1");
+        dropOrange.style.opacity = "0";
+        if (orangeShadow) orangeShadow.setAttribute("opacity", "0");
+      }
+    }, 1060);
+
+    if (burstGroup && burstRing && burstRing2) {
+      tl.add(burstGroup, {
+        scale: [0.45, 1.45],
+        opacity: [1, 0],
+        duration: 540,
         ease: "outExpo",
-        onComplete: () => { capySvg.style.transform = ""; }
-      }, 0);
+        onComplete: () => { burstGroup.setAttribute("opacity", "0"); }
+      }, 1060);
     }
 
-    if (statusEl) {
-      tl.add(statusEl, {
+    // BEAT 3 (1540ms – 2440ms): Capybara Glides Smoothly from Center to Right Side (Seoul Street 0.9s curve!)
+    tl.add(dropStage, {
+      translateX: [centerShift, "0%"],
+      scale: [startScale, 1],
+      duration: 900,
+      ease: "cubicBezier(0.65, 0, 0.35, 1)",
+      onComplete: () => {
+        window.PORTFOLIO_EYE_OVERRIDE = { active: false, x: 939, y: 145 };
+        if (hero) hero.classList.remove("is-dropping");
+      }
+    }, 1540);
+
+    if (vignette) {
+      tl.add(vignette, {
         opacity: [0, 1],
-        translateY: [14, 0],
+        duration: 680,
+        ease: "outQuad"
+      }, 1720);
+    }
+
+    // BEAT 4 (1920ms – 2900ms): Left Side Literally DRAWS the About Panel (SVG Stroke Draw + Staggered Copy!)
+    tl.call(() => {
+      if (aboutPanel) {
+        aboutPanel.classList.add("drawing");
+        aboutPanel.style.opacity = "1";
+      }
+      if (options.onAboutReveal) options.onAboutReveal();
+    }, 1920);
+
+    if (drawOuter) {
+      tl.add(drawOuter, {
+        strokeDashoffset: [1000, 0],
+        duration: 920,
+        ease: "inOutCubic"
+      }, 1920);
+    }
+
+    if (drawLine) {
+      tl.add(drawLine, {
+        strokeDashoffset: [1000, 0],
+        duration: 620,
+        ease: "outExpo"
+      }, 2120);
+    }
+
+    if (drawAccent) {
+      tl.add(drawAccent, {
+        strokeDashoffset: [1000, 0],
+        duration: 520,
+        ease: "outExpo"
+      }, 2200);
+    }
+
+    if (ticks.length) {
+      tl.add(ticks, {
+        opacity: [0, 1],
+        scale: [0.4, 1],
+        delay: A.stagger(55),
+        duration: 360,
+        ease: springBouncy
+      }, 2160);
+    }
+
+    if (staggers.length) {
+      tl.add(staggers, {
+        opacity: [0, 1],
+        translateY: [18, 0],
+        delay: A.stagger(75),
         duration: 560,
-        ease: springSnappy
-      }, 120);
-    }
-
-    if (introEl) {
-      tl.add(introEl, {
-        opacity: [0, 0.62],
-        translateY: [16, 0],
-        duration: 620
-      }, 220);
-    }
-
-    if (pills.length) {
-      tl.add(pills, {
-        opacity: [0, 1],
-        translateY: [14, 0],
-        scale: [0.95, 1],
-        delay: A.stagger(58),
         ease: springSnappy,
         onComplete: () => {
-          pills.forEach(p => { p.style.transform = ""; });
+          if (aboutPanel) {
+            aboutPanel.classList.remove("drawing");
+            aboutPanel.classList.add("drawn");
+          }
+          staggers.forEach(el => { el.style.transform = ""; });
         }
-      }, 360);
+      }, 2140);
     }
 
-    if (metaItems.length) {
-      tl.add(metaItems, {
+    // Float showcase cards settle in cleanly around the right-side Capybara
+    if (floatStage) {
+      tl.add(floatStage, {
         opacity: [0, 1],
-        translateY: [10, 0],
-        delay: A.stagger(55),
-        duration: 520
-      }, 540);
+        duration: 450,
+        ease: "outQuad"
+      }, 2380);
+    }
+    if (floatCards.length) {
+      tl.add(floatCards, {
+        scale: [0.88, 1],
+        delay: A.stagger(85),
+        duration: 620,
+        ease: springBouncy
+      }, 2380);
     }
   }
 
@@ -473,9 +921,9 @@
     if (reduceMotion || !A || !A.animate || !cards || !cards.length) return;
     A.animate(cards, {
       opacity: [0, 1],
-      translateY: [18, 0],
-      scale: [0.97, 1],
-      delay: A.stagger(65),
+      translateY: [22, 0],
+      scale: [0.96, 1],
+      delay: A.stagger(68),
       ease: springSnappy,
       onComplete: () => {
         cards.forEach(c => { c.style.transform = ""; });
@@ -504,9 +952,9 @@
         if (targets.length) {
           A.animate(targets, {
             opacity: [0, 1],
-            translateY: [22, 0],
-            scale: [0.98, 1],
-            delay: A.stagger(68),
+            translateY: [26, 0],
+            scale: [0.97, 1],
+            delay: A.stagger(72),
             ease: springSnappy,
             onComplete: () => {
               targets.forEach(t => { t.style.transform = ""; });
@@ -526,7 +974,6 @@
     });
   }
 
-  /* Anime.js v4 Numeric KPI Count-Up (Preserves formatting like "65% → 86%" & "10W+") */
   function initMetricCounters() {
     if (reduceMotion || !A || !A.animate || !("IntersectionObserver" in window)) return;
     const els = Array.from(document.querySelectorAll("[data-count-text]"));
@@ -542,7 +989,7 @@
 
       A.animate(state, {
         t: [0, 1],
-        duration: 980,
+        duration: 1020,
         ease: "outExpo",
         onUpdate: () => {
           let idx = 0;
@@ -572,14 +1019,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Playful Capybara Pet / Click Spring Reaction (Anime.js + Particles)
+     13. Playful Capybara Pet / Click Spring Reaction (Anime.js + Particles)
      ------------------------------------------------------------------------ */
   let petCount = 0;
   let moodResetTimer = null;
   const moodLines = [
     { emoji: "🍊", text: "稳稳顶住小橘子" },
     { emoji: "✨", text: "开心眨眼 +1" },
-    { emoji: "🫧", text: "毛茸茸已充能" },
+    { emoji: "🫧", text: "毛茸茸能量满格" },
     { emoji: "👀", text: "继续锁定你的指针" }
   ];
 
@@ -597,47 +1044,45 @@
       textEl.textContent = `${mood.text} (${petCount})`;
       clearTimeout(moodResetTimer);
       moodResetTimer = setTimeout(() => {
-        emojiEl.textContent = "👀";
-        textEl.textContent = "眼神追踪中 · 点我互动";
+        emojiEl.textContent = "🍊";
+        textEl.textContent = "摸摸水豚 · 眼神追踪中";
       }, 2600);
     }
 
     if (reduceMotion) return;
 
-    // Gentle Anime.js v4 spring squish-bounce on the Capybara SVG
     if (svgEl && A && A.animate) {
       A.animate(svgEl, {
-        scaleX: [1, 1.018, 0.992, 1],
-        scaleY: [1, 0.984, 1.01, 1],
-        duration: 520,
+        scaleX: [1, 1.026, 0.986, 1],
+        scaleY: [1, 0.976, 1.016, 1],
+        duration: 560,
         ease: springBouncy
       });
     }
 
-    // Spawn 3 floating playful particles from click or Capybara head position
     if (layer && hero) {
       const rect = hero.getBoundingClientRect();
-      const baseX = ev && ev.clientX ? ev.clientX - rect.left : rect.width * 0.7;
+      const baseX = ev && ev.clientX ? ev.clientX - rect.left : rect.width * 0.68;
       const baseY = ev && ev.clientY ? ev.clientY - rect.top : rect.height * 0.36;
-      const icons = ["🍊", "✦", "˚"];
+      const icons = ["🍊", "✦", "˚", "✨", "🍊"];
 
       icons.forEach((sym, i) => {
         const node = document.createElement("span");
         node.className = "capy-float-particle";
         node.textContent = sym;
-        node.style.left = `${baseX + (i - 1) * 16}px`;
+        node.style.left = `${baseX + (i - 2) * 14}px`;
         node.style.top = `${baseY}px`;
-        node.style.color = i === 1 ? "#4353FF" : "#F05D42";
+        node.style.color = i % 2 === 1 ? "#4353FF" : "#F05D42";
         layer.appendChild(node);
 
         if (A && A.animate) {
           A.animate(node, {
-            translateY: [0, -(46 + i * 16 + Math.random() * 18)],
-            translateX: [0, (i - 1) * (18 + Math.random() * 14)],
-            scale: [0.5, 1.15, 0.7],
+            translateY: [0, -(58 + i * 16 + Math.random() * 22)],
+            translateX: [0, (i - 2) * (20 + Math.random() * 14)],
+            scale: [0.4, 1.25, 0.65],
             opacity: [0, 1, 0],
-            rotate: [0, (i - 1) * 24],
-            duration: 880 + i * 90,
+            rotate: [0, (i - 2) * 28],
+            duration: 940 + i * 85,
             ease: "outCubic",
             onComplete: () => node.remove()
           });
@@ -653,19 +1098,27 @@
      ------------------------------------------------------------------------ */
   window.PORTFOLIO_MOTION = {
     init(opts) {
-      const deferHero = opts && opts.deferHero;
-      initScrollProgress();
+      const options = opts || {};
+      initScrollProgressAndBeam();
+      initHeroFluidCanvas();
+      initFlipWords();
+      initFloatingHeroCards();
+      initVelocityMarquee();
       initClickSpark();
       initMagnet();
       initDecryptedText();
       initTiltCards();
       initFloatingDock();
       initFilterGlider();
-      if (!deferHero) initHeroChoreography();
+      if (options.skipDropIntro) {
+        setFinishedHeroState(options);
+      } else {
+        playCapyDropBuild(options);
+      }
       initScrollStaggers();
       initMetricCounters();
     },
-    playHeroReveal: initHeroChoreography,
+    playCapyDropBuild,
     updateFilterGlider,
     animateFilterCards,
     petCapybara

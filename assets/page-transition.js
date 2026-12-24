@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PAGE_TRANSITION — Opening Editorial Curtain & 5-Column Page Transitions
+   PAGE_TRANSITION — Unmissable Cinematic Opening Curtain & 5-Column Transitions
    Powered by Anime.js v4 with graceful fallback & BFCache safety.
    ========================================================================== */
 (function () {
@@ -21,7 +21,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Homepage Opening Splash Curtain (#pageIntro)
+     1. Homepage Opening Cinematic Splash Curtain (#pageIntro) — ~2.0s
      ------------------------------------------------------------------------ */
   function runOpeningIntro(options) {
     const opts = options || {};
@@ -38,14 +38,17 @@
 
     const cols = Array.from(intro.querySelectorAll(".intro-col"));
     const stage = document.getElementById("introStage");
+    const ring = document.getElementById("introRing");
     const asterisk = document.getElementById("introAsterisk");
-    const word = document.getElementById("introWord");
+    const chars = Array.from(intro.querySelectorAll(".intro-char"));
     const sub = document.getElementById("introSub");
     const fill = document.getElementById("introProgressFill");
     const counter = document.getElementById("introCounter");
     const status = document.getElementById("introStatus");
+    const aurora = intro.querySelector(".intro-aurora");
+    const grid = intro.querySelector(".intro-grid-overlay");
 
-    // Reset state (supports replay from ⌘K command palette)
+    // Reset state cleanly (also powers ↻ Replay button)
     intro.classList.remove("done");
     intro.style.pointerEvents = "auto";
     cols.forEach(c => { c.style.transform = "translateY(0%)"; });
@@ -53,22 +56,28 @@
       stage.style.opacity = "1";
       stage.style.transform = "translateY(0px)";
     }
+    if (aurora) aurora.style.opacity = "1";
+    if (grid) grid.style.opacity = "1";
+    if (ring) {
+      ring.style.opacity = "0";
+      ring.style.transform = "scale(0.45)";
+    }
     if (fill) fill.style.transform = "scaleX(0)";
     if (counter) counter.textContent = "00%";
-    if (status) status.textContent = "LOADING STUDIO";
+    if (status) status.textContent = "01 · INITIALIZING CAPY STUDIO";
 
     let lifted = false;
     let finished = false;
     let activeTimeline = null;
 
-    // Fast curtain lift when returning directly to an anchor section (#vibecoding, #internship...)
+    // Fast curtain lift when returning directly from detail pages to an anchor section
     const isHashJump = !opts.forceFull && Boolean(window.location.hash && window.location.hash !== "#top");
 
     function liftCurtain() {
       if (lifted) return;
       lifted = true;
       if (activeTimeline && activeTimeline.pause) activeTimeline.pause();
-      if (status) status.textContent = "READY · ENTERING";
+      if (status) status.textContent = "03 · READY · ENTERING STUDIO";
       if (counter) counter.textContent = "100%";
       if (fill) fill.style.transform = "scaleX(1)";
 
@@ -79,15 +88,18 @@
         if (stage) {
           A.animate(stage, {
             opacity: [1, 0],
-            translateY: [0, -24],
-            duration: 280,
+            translateY: [0, -32],
+            scale: [1, 0.96],
+            duration: 320,
             ease: "inOutCubic"
           });
         }
+        if (aurora) A.animate(aurora, { opacity: [1, 0], duration: 300, ease: "outQuad" });
+        if (grid) A.animate(grid, { opacity: [1, 0], duration: 260, ease: "outQuad" });
         A.animate(cols, {
-          translateY: ["0%", "-104%"],
-          duration: 620,
-          delay: A.stagger(50, { from: "center" }),
+          translateY: ["0%", "-106%"],
+          duration: 740,
+          delay: A.stagger(62, { from: "center" }),
           ease: "inOutExpo",
           onComplete: () => {
             if (finished) return;
@@ -103,11 +115,9 @@
       }
     }
 
-    // Allow clicking anywhere during intro to skip immediately
-    const skipHandler = () => liftCurtain();
-    intro.addEventListener("click", skipHandler, { once: true });
+    intro.addEventListener("click", () => liftCurtain(), { once: true });
 
-    // Failsafe: never allow intro curtain to remain stuck (e.g. background tab throttling)
+    // Failsafe timeout so intro can never stay stuck
     setTimeout(() => {
       if (!lifted) liftCurtain();
       setTimeout(() => {
@@ -116,8 +126,8 @@
           intro.classList.add("done");
           onComplete();
         }
-      }, 900);
-    }, 1900);
+      }, 1050);
+    }, 2600);
 
     if (isHashJump) {
       if (stage) stage.style.opacity = "0";
@@ -130,58 +140,70 @@
       const tl = A.createTimeline({ autoplay: true });
       activeTimeline = tl;
 
-      if (asterisk) {
-        tl.add(asterisk, {
-          rotate: [-110, 0],
-          scale: [0.45, 1],
-          opacity: [0, 1],
-          duration: 540,
+      if (ring) {
+        tl.add(ring, {
+          scale: [0.45, 1.38],
+          opacity: [0.95, 0],
+          duration: 950,
           ease: "outExpo"
-        }, 0);
+        }, 60);
       }
 
-      if (word) {
-        tl.add(word, {
-          translateY: ["108%", "0%"],
+      if (asterisk) {
+        tl.add(asterisk, {
+          rotate: [-180, 0],
+          scale: [0.35, 1],
           opacity: [0, 1],
-          duration: 580,
+          duration: 680,
           ease: "outExpo"
         }, 40);
+      }
+
+      if (chars.length) {
+        tl.add(chars, {
+          translateY: ["115%", "0%"],
+          opacity: [0, 1],
+          duration: 620,
+          delay: A.stagger(70),
+          ease: "outExpo"
+        }, 110);
       }
 
       if (sub) {
         tl.add(sub, {
           translateY: ["110%", "0%"],
           opacity: [0, 1],
-          duration: 500,
+          duration: 540,
           ease: "outCubic"
-        }, 160);
+        }, 320);
       }
 
       if (fill) {
         tl.add(fill, {
           scaleX: [0, 1],
-          duration: 660,
+          duration: 1120,
           ease: "inOutQuart"
-        }, 40);
+        }, 80);
       }
 
       tl.add(countState, {
         pct: [0, 100],
-        duration: 660,
+        duration: 1120,
         ease: "inOutQuart",
         onUpdate: () => {
-          if (counter) {
-            const v = Math.round(countState.pct);
-            counter.textContent = `${String(v).padStart(2, "0")}%`;
+          const v = Math.round(countState.pct);
+          if (counter) counter.textContent = `${String(v).padStart(2, "0")}%`;
+          if (status) {
+            if (v >= 88) status.textContent = "03 · READY · ENTERING STUDIO";
+            else if (v >= 42) status.textContent = "02 · CALIBRATING CAPY EYE TRACKING";
           }
         },
         onComplete: () => {
-          setTimeout(liftCurtain, 90);
+          setTimeout(liftCurtain, 170);
         }
-      }, 40);
+      }, 80);
     } else {
-      setTimeout(liftCurtain, 280);
+      setTimeout(liftCurtain, 320);
     }
   }
 
@@ -203,28 +225,28 @@
       if (mainEl) {
         A.animate(mainEl, {
           opacity: [0, 1],
-          translateY: [18, 0],
-          duration: 560,
+          translateY: [22, 0],
+          duration: 600,
           delay: 140,
           ease: "outExpo",
           onComplete: () => { mainEl.style.transform = ""; }
         });
       }
       A.animate(cols, {
-        translateY: ["0%", "-104%"],
-        duration: 540,
-        delay: A.stagger(44, { from: "center" }),
+        translateY: ["0%", "-106%"],
+        duration: 580,
+        delay: A.stagger(48, { from: "center" }),
         ease: "inOutExpo",
         onComplete: clearCurtain
       });
-      setTimeout(clearCurtain, 1100);
+      setTimeout(clearCurtain, 1200);
     } else {
       clearCurtain();
     }
   }
 
   /* ------------------------------------------------------------------------
-     3. Internal Link Exit Curtain Sweep (Seamless Page-to-Page Navigation)
+     3. Internal Link Exit Curtain Sweep
      ------------------------------------------------------------------------ */
   function ensureCurtainEl() {
     let curtain = document.getElementById("pageCurtain");
@@ -273,8 +295,8 @@
 
     A.animate(cols, {
       translateY: ["102%", "0%"],
-      duration: 340,
-      delay: A.stagger(28, { from: "start" }),
+      duration: 360,
+      delay: A.stagger(30, { from: "start" }),
       ease: "inOutQuart",
       onComplete: () => {
         window.location.href = href;
@@ -304,7 +326,6 @@
         return;
       }
 
-      // Only intercept same-origin HTML page navigations within the portfolio
       if (dest.origin !== window.location.origin) return;
       if (dest.pathname === window.location.pathname && dest.search === window.location.search) {
         return;
@@ -315,7 +336,6 @@
     });
   }
 
-  // Handle browser Back/Forward cache cleanly so curtains never stay stuck
   window.addEventListener("pageshow", e => {
     if (e.persisted) {
       clearCurtain();
@@ -331,7 +351,6 @@
     wirePageLinkTransitions
   };
 
-  // Auto-init on inner pages (project.html / internship.html) where #pageIntro is absent
   if (!document.getElementById("pageIntro")) {
     wirePageLinkTransitions();
     if (document.readyState === "loading") {

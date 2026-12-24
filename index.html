@@ -10,46 +10,9 @@
   <link href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" rel="stylesheet" />
   <link href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="stylesheet" href="./assets/styles.css?v=20260424v4" />
 </head>
 <body>
-  <!-- Opening Editorial 5-Column Curtain Reveal -->
-  <div class="page-intro" id="pageIntro" aria-hidden="true">
-    <div class="intro-columns">
-      <span class="intro-col"></span>
-      <span class="intro-col"></span>
-      <span class="intro-col"></span>
-      <span class="intro-col"></span>
-      <span class="intro-col"></span>
-    </div>
-    <div class="intro-stage" id="introStage">
-      <div class="intro-top-meta">
-        <span class="mono">SI YUMENG · PORTFOLIO ’26</span>
-        <span class="mono" id="introStatus">LOADING STUDIO</span>
-      </div>
-      <div class="intro-center">
-        <div class="intro-mark-row">
-          <span class="intro-asterisk" id="introAsterisk">✳︎</span>
-          <div class="intro-word-mask">
-            <span class="intro-word" id="introWord">司宇萌®</span>
-          </div>
-        </div>
-        <div class="intro-sub-mask">
-          <span class="intro-sub" id="introSub">AI Product · Vibe Coding · Capy Studio</span>
-        </div>
-      </div>
-      <div class="intro-bottom">
-        <div class="intro-progress-track">
-          <div class="intro-progress-fill" id="introProgressFill"></div>
-        </div>
-        <div class="intro-bottom-row">
-          <span class="intro-skip mono">CLICK ANYWHERE TO SKIP</span>
-          <span class="intro-counter mono" id="introCounter">00%</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- MotionSites Scroll Progress Hairline -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <!-- ReactBits ClickSpark Full-Viewport Canvas -->
@@ -72,6 +35,7 @@
 
       <div class="mf-right">
         <a href="#about" class="mf-cta">联系我</a>
+        <button class="mf-mini-btn" id="replayIntroBtn" data-magnet="0.22" type="button" title="重播落橘开场动画" aria-label="重播落橘开场动画">🍊↻</button>
         <button class="mf-mini-btn" id="cmdOpenBtn" data-magnet="0.22" type="button" title="打开命令面板 (⌘K / Ctrl+K)" aria-label="命令面板">⌘K</button>
         <button class="mf-mini-btn mf-theme-btn" id="themeToggle" data-magnet="0.22" type="button" title="切换日间 / 夜间模式 (T)" aria-label="切换主题">
           <span class="sr-only" id="themeIcon">◐</span>
@@ -109,175 +73,299 @@
   </div>
 
   <main id="top">
-    <!-- Full-Screen Capybara Interactive Hero Section -->
-    <section class="mf-hero" id="heroStage">
+    <!-- Full-Screen Drop-Build Capybara Interactive Hero Section (Seoul Street Inspired) -->
+    <section class="mf-hero is-dropping" id="heroStage">
       <div class="mf-bg-layer" aria-hidden="true">
-        <div class="mf-bg-motion" id="capyMotion">
-          <svg class="mf-bg-svg" id="capySvg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" role="presentation">
-            <defs>
-              <!-- Soft feathered eyelid shadow & clip paths precisely fitted to capybara-hero.jpg -->
-              <clipPath id="leftEyeClip">
-                <path d="M 808 263 C 811 254, 824 254, 828 262 C 829 269, 822 274, 813 272 C 808 271, 807 267, 808 263 Z" />
-              </clipPath>
-              <clipPath id="rightEyeClip">
-                <path d="M 954 270 C 962 257, 987 255, 1002 263 C 1004 270, 993 278, 972 278 C 960 278, 952 275, 954 270 Z" />
-              </clipPath>
-              <radialGradient id="scleraGradL" cx="48%" cy="46%" r="58%">
-                <stop offset="0%" stop-color="#ECE4DB" />
-                <stop offset="68%" stop-color="#C8B9A9" />
-                <stop offset="100%" stop-color="#6A5240" />
-              </radialGradient>
-              <radialGradient id="scleraGradR" cx="50%" cy="48%" r="58%">
-                <stop offset="0%" stop-color="#F2EBE2" />
-                <stop offset="68%" stop-color="#CEBFB0" />
-                <stop offset="100%" stop-color="#6B523E" />
-              </radialGradient>
-              <radialGradient id="irisGrad" cx="42%" cy="38%" r="60%">
-                <stop offset="0%" stop-color="#3E2A1E" />
-                <stop offset="48%" stop-color="#1A110C" />
-                <stop offset="100%" stop-color="#090605" />
-              </radialGradient>
-              <linearGradient id="lidTopL" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#EED1AC" />
-                <stop offset="78%" stop-color="#D5AF86" />
-                <stop offset="100%" stop-color="#6B4D38" />
-              </linearGradient>
-              <linearGradient id="lidTopR" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#D9AE82" />
-                <stop offset="78%" stop-color="#C39469" />
-                <stop offset="100%" stop-color="#583C29" />
-              </linearGradient>
-              <filter id="eyeSoft" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="0.8" />
-              </filter>
-            </defs>
+        <!-- Stage Wrapper: Starts centered on screen -> glides smoothly to right side after orange drops -->
+        <div class="capy-drop-stage" id="capyDropStage">
+          <div class="mf-bg-motion" id="capyMotion">
+            <svg class="mf-bg-svg" id="capySvg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" role="presentation">
+              <defs>
+                <!-- Soft feathered eyelid shadow & clip paths precisely fitted to capybara-hero.jpg -->
+                <clipPath id="leftEyeClip">
+                  <path d="M 808 263 C 811 254, 824 254, 828 262 C 829 269, 822 274, 813 272 C 808 271, 807 267, 808 263 Z" />
+                </clipPath>
+                <clipPath id="rightEyeClip">
+                  <path d="M 954 270 C 962 257, 987 255, 1002 263 C 1004 270, 993 278, 972 278 C 960 278, 952 275, 954 270 Z" />
+                </clipPath>
+                <radialGradient id="scleraGradL" cx="48%" cy="46%" r="58%">
+                  <stop offset="0%" stop-color="#ECE4DB" />
+                  <stop offset="68%" stop-color="#C8B9A9" />
+                  <stop offset="100%" stop-color="#6A5240" />
+                </radialGradient>
+                <radialGradient id="scleraGradR" cx="50%" cy="48%" r="58%">
+                  <stop offset="0%" stop-color="#F2EBE2" />
+                  <stop offset="68%" stop-color="#CEBFB0" />
+                  <stop offset="100%" stop-color="#6B523E" />
+                </radialGradient>
+                <radialGradient id="irisGrad" cx="42%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#3E2A1E" />
+                  <stop offset="48%" stop-color="#1A110C" />
+                  <stop offset="100%" stop-color="#090605" />
+                </radialGradient>
+                <linearGradient id="lidTopL" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#EED1AC" />
+                  <stop offset="78%" stop-color="#D5AF86" />
+                  <stop offset="100%" stop-color="#6B4D38" />
+                </linearGradient>
+                <linearGradient id="lidTopR" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D9AE82" />
+                  <stop offset="78%" stop-color="#C39469" />
+                  <stop offset="100%" stop-color="#583C29" />
+                </linearGradient>
+                <radialGradient id="orangeShadowGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#5A3314" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#5A3314" stop-opacity="0" />
+                </radialGradient>
+                <filter id="eyeSoft" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="0.8" />
+                </filter>
+              </defs>
 
-            <!-- Base Fluffy Capybara Portrait (1344x756) -->
-            <image href="./assets/images/capybara-hero.jpg" x="0" y="0" width="1344" height="756" />
+              <!-- Capybara Body Group (Squish-bounces on orange impact!) -->
+              <g id="capyBodyGroup" style="transform-box: view-box; transform-origin: 960px 660px;">
+                <!-- Layer 1: Start Still — Clean Fluffy Capybara WITHOUT Orange -->
+                <image id="capyBaseImg" href="./assets/images/capy-base.jpg?v=20260424v4" x="0" y="0" width="1344" height="756" />
+                <!-- Layer 3: Finished Still — Original Photo with Seamless Orange Contact Shadow -->
+                <image id="capyFinalImg" href="./assets/images/capybara-hero.jpg?v=20260424v4" x="0" y="0" width="1344" height="756" opacity="0" />
 
-            <!-- Left Eye (Viewer Left / Far Eye) -->
-            <g clip-path="url(#leftEyeClip)">
-              <ellipse cx="819" cy="264" rx="12" ry="10" fill="url(#scleraGradL)" />
-              <g id="capyPupilL">
-                <circle cx="819" cy="264" r="6.8" fill="url(#irisGrad)" />
-                <circle cx="819" cy="264" r="3.6" fill="#070504" />
-                <circle cx="816.8" cy="261.6" r="1.9" fill="#FFFFFF" opacity="0.95" />
-                <circle cx="821.2" cy="266.3" r="0.9" fill="#FFE6C7" opacity="0.72" />
+                <!-- Dynamic Contact Shadow right on top of Capybara's crown during landing -->
+                <ellipse id="capyOrangeShadow" cx="939" cy="183" rx="34" ry="7" fill="url(#orangeShadowGrad)" opacity="0" />
+
+                <!-- Left Eye (Viewer Left / Far Eye) -->
+                <g clip-path="url(#leftEyeClip)">
+                  <ellipse cx="819" cy="264" rx="12" ry="10" fill="url(#scleraGradL)" />
+                  <g id="capyPupilL">
+                    <circle cx="819" cy="264" r="6.8" fill="url(#irisGrad)" />
+                    <circle cx="819" cy="264" r="3.6" fill="#070504" />
+                    <circle cx="816.8" cy="261.6" r="1.9" fill="#FFFFFF" opacity="0.95" />
+                    <circle cx="821.2" cy="266.3" r="0.9" fill="#FFE6C7" opacity="0.72" />
+                  </g>
+                  <path d="M 806 258 Q 818 253 831 260" fill="none" stroke="#2D1D14" stroke-width="2.4" opacity="0.65" filter="url(#eyeSoft)" />
+                  <rect id="capyLidL" x="805" y="236" width="28" height="24" rx="6" fill="url(#lidTopL)" />
+                </g>
+
+                <!-- Right Eye (Viewer Right / Main Near Eye) -->
+                <g clip-path="url(#rightEyeClip)">
+                  <ellipse cx="978" cy="268.5" rx="25" ry="12" fill="url(#scleraGradR)" />
+                  <g id="capyPupilR">
+                    <circle cx="978" cy="268.5" r="9.6" fill="url(#irisGrad)" />
+                    <circle cx="978" cy="268.5" r="5.1" fill="#070504" />
+                    <circle cx="974.6" cy="265.1" r="2.7" fill="#FFFFFF" opacity="0.96" />
+                    <circle cx="981.2" cy="271.5" r="1.3" fill="#FFE4C2" opacity="0.74" />
+                  </g>
+                  <path d="M 951 267 Q 976 254 1005 262" fill="none" stroke="#261810" stroke-width="3" opacity="0.68" filter="url(#eyeSoft)" />
+                  <rect id="capyLidR" x="950" y="238" width="58" height="26" rx="8" fill="url(#lidTopR)" />
+                </g>
               </g>
-              <!-- Subtle upper lash shadow -->
-              <path d="M 806 258 Q 818 253 831 260" fill="none" stroke="#2D1D14" stroke-width="2.4" opacity="0.65" filter="url(#eyeSoft)" />
-              <!-- Animated Upper Eyelid -->
-              <rect id="capyLidL" x="805" y="236" width="28" height="24" rx="6" fill="url(#lidTopL)" />
-            </g>
 
-            <!-- Right Eye (Viewer Right / Main Near Eye) -->
-            <g clip-path="url(#rightEyeClip)">
-              <ellipse cx="978" cy="268.5" rx="25" ry="12" fill="url(#scleraGradR)" />
-              <g id="capyPupilR">
-                <circle cx="978" cy="268.5" r="9.6" fill="url(#irisGrad)" />
-                <circle cx="978" cy="268.5" r="5.1" fill="#070504" />
-                <circle cx="974.6" cy="265.1" r="2.7" fill="#FFFFFF" opacity="0.96" />
-                <circle cx="981.2" cy="271.5" r="1.3" fill="#FFE4C2" opacity="0.74" />
+              <!-- Citrus Impact Ring & Radiant Sparkle Burst on Landing -->
+              <g id="capyBurstGroup" opacity="0" style="transform-box: view-box; transform-origin: 939px 176px;">
+                <circle id="capyBurstRing" cx="939" cy="176" r="24" fill="none" stroke="#FB923C" stroke-width="3" opacity="0.9" />
+                <circle id="capyBurstRing2" cx="939" cy="176" r="14" fill="none" stroke="#F59E0B" stroke-width="2" opacity="0.75" />
+                <g id="capyBurstRays" stroke="#FB923C" stroke-width="3" stroke-linecap="round">
+                  <line x1="939" y1="126" x2="939" y2="108" />
+                  <line x1="974" y1="140" x2="988" y2="126" />
+                  <line x1="992" y1="172" x2="1010" y2="168" />
+                  <line x1="904" y1="140" x2="890" y2="126" />
+                  <line x1="886" y1="172" x2="868" y2="168" />
+                  <line x1="965" y1="120" x2="974" y2="106" stroke="#10B981" />
+                  <line x1="913" y1="120" x2="904" y2="106" stroke="#4353FF" />
+                </g>
               </g>
-              <!-- Subtle upper lash shadow -->
-              <path d="M 951 267 Q 976 254 1005 262" fill="none" stroke="#261810" stroke-width="3" opacity="0.68" filter="url(#eyeSoft)" />
-              <!-- Animated Upper Eyelid -->
-              <rect id="capyLidR" x="950" y="238" width="58" height="26" rx="8" fill="url(#lidTopR)" />
-            </g>
-          </svg>
+
+              <!-- Layer 2: Falling Real 3D Tangerine (Starts LARGE high above -> shrinks & lands on Capybara's head!) -->
+              <g id="capyDropOrange" style="transform-box: view-box; transform-origin: 939px 145px;">
+                <image href="./assets/images/capy-orange.png?v=20260424v4" x="868" y="64" width="140" height="140" />
+              </g>
+            </svg>
+          </div>
         </div>
         <div class="mf-dot-matrix" id="heroDotMatrix"></div>
+        <!-- ReactBits-inspired Interactive Aurora Orbs & Fluid Ribbon Cursor Trail Canvas -->
+        <canvas class="mf-fluid-canvas" id="heroFluidCanvas"></canvas>
         <div class="mf-bg-spotlight" id="capySpotlight"></div>
-        <div class="mf-bg-vignette"></div>
+        <div class="mf-bg-vignette" id="heroVignette"></div>
       </div>
 
       <!-- Capybara Playful Floating Reaction Layer -->
       <div class="capy-pet-layer" id="capyPetLayer" aria-hidden="true"></div>
 
+      <!-- MotionSites / Aceternity Floating 3D Interactive Glass Cards Framing Capybara -->
+      <div class="hero-float-stage" id="heroFloatStage">
+        <a href="./project.html?id=project-12345" class="hero-float-card float-c1" data-parallax="18">
+          <div class="float-card-top">
+            <span class="float-dot civic"></span>
+            <span class="mono">01 · CORE AGENT</span>
+            <span class="float-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="float-card-title">12345 政务工单 Agent</div>
+          <div class="float-card-metric mono">准确率 <strong>93.1%</strong> · 引用 96.1%</div>
+        </a>
+
+        <a href="./project.html?id=project-deadstop" class="hero-float-card float-c2" data-parallax="24">
+          <div class="float-card-top">
+            <span class="float-dot mart"></span>
+            <span class="mono">02 · INDIE GAME</span>
+          </div>
+          <div class="float-card-title">《末日便利店 v2》</div>
+          <div class="float-card-metric mono">双视角博弈 · 0 外部素材</div>
+        </a>
+
+        <a href="#internship" class="hero-float-card float-c3" data-parallax="14">
+          <div class="float-card-top">
+            <span class="float-dot amber"></span>
+            <span class="mono">AI PM INTERN × 2</span>
+          </div>
+          <div class="float-card-metric mono">意图 <strong>86%</strong> · 问数召回 <strong>93%</strong></div>
+        </a>
+      </div>
+
+      <!-- Left Stage: "画出 About" — Live SVG Stroke-Draw Editorial About Card -->
       <div class="mf-hero-inner">
-        <div class="mf-hero-content">
-          <!-- MotionSites-inspired Editorial Live Status & Capy Mood Pill -->
-          <div class="mf-status-row" id="heroStatusRow">
-            <span class="mf-live-pill">
-              <span class="mf-live-dot" aria-hidden="true"></span>
-              <span>AI Product · Vibe Coding · CityU CS</span>
-            </span>
-            <button type="button" class="mf-mood-chip" id="capyMoodBtn" title="点一点逗水豚互动">
-              <span class="mf-mood-emoji" id="capyMoodEmoji">👀</span>
-              <span id="capyMoodText">眼神追踪中 · 点我互动</span>
-            </button>
-          </div>
+        <div class="hero-about-canvas" id="heroAboutPanel">
+          <!-- Animated SVG Sketch Frame that literally DRAWS ITSELF around the About card -->
+          <svg class="about-draw-svg" id="aboutDrawSvg" viewBox="0 0 600 470" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="aboutStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#111216" stop-opacity="0.85" />
+                <stop offset="48%" stop-color="#4353FF" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#F05D42" stop-opacity="0.82" />
+              </linearGradient>
+            </defs>
+            <!-- Main outer architectural border -->
+            <rect class="about-draw-path" x="1.5" y="1.5" width="597" height="467" rx="24" fill="none" stroke="url(#aboutStrokeGrad)" stroke-width="1.6" vector-effect="non-scaling-stroke" pathLength="1000" />
+            <!-- Top editorial rule beneath About eyebrow -->
+            <line class="about-draw-line" x1="28" y1="54" x2="572" y2="54" stroke="rgba(17,18,22,0.14)" stroke-width="1" vector-effect="non-scaling-stroke" pathLength="1000" />
+            <!-- Accent orange-cobalt brush underline -->
+            <path class="about-draw-accent" d="M 28 54 L 146 54" fill="none" stroke="#F05D42" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1000" />
+          </svg>
 
-          <p class="mf-blurred-intro" id="heroBlurredIntro" aria-hidden="true">
-            Hey there, meet Capy,<br />
-            Si Yumeng’s AI Product &amp; Vibe Coding Space
-          </p>
+          <!-- Corner Registration Ticks -->
+          <span class="about-tick t-tl" aria-hidden="true">+</span>
+          <span class="about-tick t-tr" aria-hidden="true">+</span>
+          <span class="about-tick t-bl" aria-hidden="true">+</span>
+          <span class="about-tick t-br" aria-hidden="true">+</span>
 
-          <p class="mf-typewriter" aria-live="polite">
-            <span id="typewriterText"></span><span class="mf-cursor" id="typewriterCursor" aria-hidden="true"></span>
-          </p>
-
-          <div class="mf-pills" id="heroPills">
-            <!-- Aceternity Moving Border Primary CTA + ReactBits Magnet -->
-            <a href="#vibecoding" class="mf-pill-beam" data-magnet="0.22">
-              <span class="mf-pill-beam-inner">
-                <span>看核心作品</span>
-                <span class="mf-pill-arrow" aria-hidden="true">→</span>
+          <div class="hero-about-body">
+            <!-- Row 1: Drawn About Eyebrow & Interactive Capy Mood -->
+            <div class="about-draw-head about-stagger">
+              <span class="about-eyebrow-tag">
+                <span class="mf-live-dot" aria-hidden="true"></span>
+                <span class="mono">ABOUT · 司宇萌 / SI YUMENG</span>
               </span>
-            </a>
-            <a href="https://symwssy.github.io/12345-demo" target="_blank" rel="noopener" class="mf-pill-solid mf-pill-sweep" data-magnet="0.2">
-              <span>12345 在线演示 ↗</span>
-            </a>
-            <a href="#internship" class="mf-pill-solid mf-pill-sweep" data-magnet="0.2">
-              <span>实习复盘</span>
-            </a>
-            <a href="#extensions" class="mf-pill-solid mf-pill-sweep" data-magnet="0.2">
-              <span>内容与延展</span>
-            </a>
-            <!-- Uiverse Morphing Copy-to-Checkmark Pill -->
-            <button type="button" class="mf-pill-outline mf-copy-pill" id="heroCopyEmailBtn" data-magnet="0.18">
-              <span class="mf-copy-label">Reach me: <span class="mf-email-u" id="heroEmailText">18188626327@163.com</span></span>
-              <span class="mf-copy-icon-wrap" aria-hidden="true">
-                <svg class="mf-copy-svg icon-copy" width="13" height="13" viewBox="0 0 12 12" fill="none">
-                  <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.2" />
-                  <path d="M8 4V2.2C8 1.54 7.46 1 6.8 1H2.2C1.54 1 1 1.54 1 2.2V6.8C1 7.46 1.54 8 2.2 8H4" stroke="currentColor" stroke-width="1.2" />
-                </svg>
-                <svg class="mf-copy-svg icon-check" width="13" height="13" viewBox="0 0 12 12" fill="none">
-                  <path d="M2 6.4L4.7 9L10.2 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+              <button type="button" class="mf-mood-chip" id="capyMoodBtn" title="点一点逗水豚互动">
+                <span class="mf-mood-emoji" id="capyMoodEmoji">🍊</span>
+                <span id="capyMoodText">稳稳接住橘子 · 点我互动</span>
+              </button>
+            </div>
+
+            <!-- Row 2: Bold Editorial Title + FlipWords -->
+            <h1 class="hero-kinetic-title about-stagger" id="heroKineticTitle">
+              <span class="hero-k-line">你好，我是 <span class="hero-name-grad">司宇萌</span></span>
+              <span class="hero-k-line hero-flip-line">
+                <span class="hero-flip-prefix" id="heroFlipPrefix">用 Vibe Coding</span>
+                <span class="hero-flip-box">
+                  <span class="hero-flip-word" id="heroFlipWord">把想法变成作品</span>
+                </span>
               </span>
-            </button>
+            </h1>
+
+            <!-- Row 3: Concise High-Signal About Introduction -->
+            <p class="hero-about-desc about-stagger">
+              香港城市大学计算机硕士 · 中国海洋大学软件工程本科。专注 <strong>AI Agent 产品方案、评测闭环与安全边界</strong>，习惯亲自用 Vibe Coding 把创意做成可交互产品，并在商业化内容写作（累计收益 10W+）与知识小红书中持续延展表达。
+            </p>
+
+            <!-- Row 4: Crisp Identity & Live Typewriter Status -->
+            <p class="mf-typewriter about-stagger" aria-live="polite">
+              <span class="mono tw-prefix">CAPY &gt;</span>
+              <span id="typewriterText"></span><span class="mf-cursor" id="typewriterCursor" aria-hidden="true"></span>
+            </p>
+
+            <!-- Row 5: Uiverse & Aceternity Tactile Action Cluster -->
+            <div class="mf-pills about-stagger" id="heroPills">
+              <a href="#vibecoding" class="mf-pill-beam" data-magnet="0.22">
+                <span class="mf-pill-beam-inner">
+                  <span class="mf-beam-shine" aria-hidden="true"></span>
+                  <span>探索核心作品</span>
+                  <span class="mf-pill-arrow" aria-hidden="true">→</span>
+                </span>
+              </a>
+              <a href="https://symwssy.github.io/12345-demo" target="_blank" rel="noopener" class="uiverse-3d-btn" data-magnet="0.18">
+                <span>12345 在线演示</span>
+                <span class="u3d-arrow" aria-hidden="true">↗</span>
+              </a>
+              <button type="button" class="mf-pill-outline mf-copy-pill" id="heroCopyEmailBtn" data-magnet="0.16">
+                <span class="mf-copy-label"><span class="mf-email-u" id="heroEmailText">18188626327@163.com</span></span>
+                <span class="mf-copy-icon-wrap" aria-hidden="true">
+                  <svg class="mf-copy-svg icon-copy" width="13" height="13" viewBox="0 0 12 12" fill="none">
+                    <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M8 4V2.2C8 1.54 7.46 1 6.8 1H2.2C1.54 1 1 1.54 1 2.2V6.8C1 7.46 1.54 8 2.2 8H4" stroke="currentColor" stroke-width="1.2" />
+                  </svg>
+                  <svg class="mf-copy-svg icon-check" width="13" height="13" viewBox="0 0 12 12" fill="none">
+                    <path d="M2 6.4L4.7 9L10.2 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <!-- Row 6: Compact Interactive Bento Stat Strip -->
+            <div class="hero-bento-stats about-stagger" id="heroBentoStats">
+              <a href="#vibecoding" class="hbs-card">
+                <span class="hbs-val mono">04</span>
+                <span class="hbs-lbl">Vibe Coding 作品</span>
+              </a>
+              <a href="#internship" class="hbs-card">
+                <span class="hbs-val mono">02</span>
+                <span class="hbs-lbl">AI Agent 实习</span>
+              </a>
+              <a href="#extensions" class="hbs-card">
+                <span class="hbs-val mono">10W+</span>
+                <span class="hbs-lbl">内容创作收益</span>
+              </a>
+              <button type="button" class="hbs-card hbs-replay" id="heroReplayBtn">
+                <span class="hbs-val mono">🍊 ↻</span>
+                <span class="hbs-lbl">重播落橘动画</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- MotionSites Editorial Bottom Telemetry Strip -->
-      <div class="mf-hero-meta" id="heroMetaStrip">
-        <div class="mf-meta-item">
-          <span class="mf-meta-num mono">04</span>
-          <span class="mf-meta-lbl">Vibe Coding 作品</span>
-        </div>
-        <span class="mf-meta-sep" aria-hidden="true"></span>
-        <div class="mf-meta-item">
-          <span class="mf-meta-num mono">02</span>
-          <span class="mf-meta-lbl">AI Agent 实习沉淀</span>
-        </div>
-        <span class="mf-meta-sep" aria-hidden="true"></span>
-        <div class="mf-meta-item">
-          <span class="mf-meta-num mono">10W+</span>
-          <span class="mf-meta-lbl">商业化内容收益</span>
-        </div>
-        <span class="mf-meta-sep" aria-hidden="true"></span>
-        <div class="mf-meta-item">
-          <span class="mf-meta-clock mono" id="liveClock">HK / BJ · LIVE</span>
+      <!-- MotionSites / ReactBits Scroll-Velocity Kinetic Marquee Band -->
+      <div class="hero-marquee-bar" id="heroMarqueeBar" aria-hidden="true">
+        <div class="hero-marquee-track" id="heroMarqueeTrack">
+          <div class="hero-marquee-group">
+            <span>MULTI-AGENT ROUTING</span><i>✳︎</i>
+            <span>TRUSTED RAG</span><i>✳︎</i>
+            <span>VIBE CODING</span><i>✳︎</i>
+            <span>12345 政务智能工单</span><i>✳︎</i>
+            <span>DEADSTOP MART V2</span><i>✳︎</i>
+            <span>CANVAS PLATFORM</span><i>✳︎</i>
+            <span>10W+ CREATIVE REACH</span><i>✳︎</i>
+            <span>CITYU CS</span><i>✳︎</i>
+          </div>
+          <div class="hero-marquee-group">
+            <span>MULTI-AGENT ROUTING</span><i>✳︎</i>
+            <span>TRUSTED RAG</span><i>✳︎</i>
+            <span>VIBE CODING</span><i>✳︎</i>
+            <span>12345 政务智能工单</span><i>✳︎</i>
+            <span>DEADSTOP MART V2</span><i>✳︎</i>
+            <span>CANVAS PLATFORM</span><i>✳︎</i>
+            <span>10W+ CREATIVE REACH</span><i>✳︎</i>
+            <span>CITYU CS</span><i>✳︎</i>
+          </div>
         </div>
       </div>
-
-      <a href="#vibecoding" class="mf-scroll-cue" data-magnet="0.25" aria-label="向下浏览作品集">
-        <span class="mono">SCROLL</span>
-        <span class="mf-scroll-track" aria-hidden="true"><span class="mf-scroll-runner"></span></span>
-      </a>
     </section>
+
+    <!-- Aceternity UI Tracing Beam Rail (Tracks scroll across portfolio sections) -->
+    <div class="portfolio-beam-wrap" id="portfolioBeamWrap">
+      <div class="tracing-beam" id="tracingBeam" aria-hidden="true">
+        <span class="tracing-dot" id="tracingDot"></span>
+        <span class="tracing-rail"></span>
+        <span class="tracing-glow" id="tracingGlow"></span>
+      </div>
 
     <!-- MODULE 01: VIBE CODING (Concise Overview Cards -> project.html) -->
     <section class="section" id="vibecoding">
@@ -425,6 +513,7 @@
         </footer>
       </div>
     </section>
+    </div> <!-- /portfolio-beam-wrap -->
   </main>
 
   <!-- Aceternity / ReactBits Floating Glass Dock (Reveals smoothly after scrolling past Hero) -->
@@ -480,10 +569,10 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/vendor/anime.umd.min.js"></script>
-  <script src="./assets/page-transition.js"></script>
-  <script src="./assets/data.js"></script>
-  <script src="./assets/motion.js"></script>
+  <script src="./assets/vendor/anime.umd.min.js?v=20260424v4"></script>
+  <script src="./assets/page-transition.js?v=20260424v4"></script>
+  <script src="./assets/data.js?v=20260424v4"></script>
+  <script src="./assets/motion.js?v=20260424v4"></script>
   <script>
     (function () {
       const DATA = window.PORTFOLIO_DATA;
@@ -696,24 +785,20 @@
         document.getElementById("heroEmailText").textContent = profile.email;
         document.getElementById("heroCopyEmailBtn").addEventListener("click", copyEmail);
 
-        // Hero entrance (pills + typewriter) synchronized with the opening curtain reveal
+        // Hero typewriter synchronized right after the About panel draws in
         const pills = document.getElementById("heroPills");
-        const text = "很高兴你路过这里。好品味总会不期而遇——今天想先看看哪个作品？";
+        const text = "橘子稳稳接住了！移动鼠标看看我的眼睛，或者直接挑一个作品上手试玩。";
         const outEl = document.getElementById("typewriterText");
         const cursorEl = document.getElementById("typewriterCursor");
         let typeTimer = null;
         let typeDelayTimer = null;
-        let pillsTimer = null;
 
         startHeroRevealSequence = () => {
           clearTimeout(typeDelayTimer);
           clearInterval(typeTimer);
-          clearTimeout(pillsTimer);
           if (outEl) outEl.textContent = "";
           if (cursorEl) cursorEl.classList.remove("done");
-          if (pills) pills.classList.remove("visible");
-
-          pillsTimer = setTimeout(() => { if (pills) pills.classList.add("visible"); }, 340);
+          if (pills) pills.classList.add("visible");
 
           let i = 0;
           typeDelayTimer = setTimeout(() => {
@@ -724,8 +809,8 @@
                 clearInterval(typeTimer);
                 if (cursorEl) cursorEl.classList.add("done");
               }
-            }, 36);
-          }, 420);
+            }, 34);
+          }, 260);
         };
 
         // Real-time eye-tracking, blinking & subtle 3D head follow on Capybara hero
@@ -842,14 +927,20 @@
             const rotX = -curNormY * 1.4;
             motionEl.style.transform = `perspective(1400px) translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(1.055)`;
 
-            // Convert screen pointer into exact SVG coordinate space (cross-browser exact for slice)
-            const rect = svgEl.getBoundingClientRect();
-            const scaleS = Math.max(rect.width / 1344, rect.height / 756) || 1;
-            const alignRight = window.innerWidth <= 767;
-            const offsetX = alignRight ? (rect.width - 1344 * scaleS) : (rect.width - 1344 * scaleS) * 0.5;
-            const offsetY = (rect.height - 756 * scaleS) * 0.5;
-            const svgX = (pointerClientX - rect.left - offsetX) / scaleS;
-            const svgY = (pointerClientY - rect.top - offsetY) / scaleS;
+            // Eye tracking: look UP at falling orange during Beat 1, then live cursor tracking!
+            let svgX, svgY;
+            if (window.PORTFOLIO_EYE_OVERRIDE && window.PORTFOLIO_EYE_OVERRIDE.active) {
+              svgX = window.PORTFOLIO_EYE_OVERRIDE.x;
+              svgY = window.PORTFOLIO_EYE_OVERRIDE.y;
+            } else {
+              const rect = svgEl.getBoundingClientRect();
+              const scaleS = Math.max(rect.width / 1344, rect.height / 756) || 1;
+              const alignRight = window.innerWidth <= 767;
+              const offsetX = alignRight ? (rect.width - 1344 * scaleS) : (rect.width - 1344 * scaleS) * 0.5;
+              const offsetY = (rect.height - 756 * scaleS) * 0.5;
+              svgX = (pointerClientX - rect.left - offsetX) / scaleS;
+              svgY = (pointerClientY - rect.top - offsetY) / scaleS;
+            }
 
             const tL = computeEyeDelta(svgX, svgY, 819, 264, 5.2, 3.0);
             const tR = computeEyeDelta(svgX, svgY, 978, 268.5, 12.2, 4.2);
@@ -1185,7 +1276,7 @@
             sub: e.tag,
             run: () => openNoteModal(e, "延展")
           })),
-          { group: "快捷操作", label: "重播开场幕布动画 ↻", sub: "Opening Intro", run: () => replayOpeningIntro() },
+          { group: "快捷操作", label: "重播落橘开场动画 🍊↻", sub: "Drop-Build Intro", run: () => replayOpeningIntro() },
           { group: "快捷操作", label: "切换日间 / 夜间主题", sub: "快捷键 T", run: () => toggleTheme() },
           { group: "快捷操作", label: "复制联系邮箱", sub: DATA.profile.email, run: () => copyEmail() }
         ];
@@ -1252,6 +1343,10 @@
       }
 
       document.getElementById("cmdOpenBtn").addEventListener("click", openCmdPalette);
+      const replayIntroBtn = document.getElementById("replayIntroBtn");
+      if (replayIntroBtn) replayIntroBtn.addEventListener("click", replayOpeningIntro);
+      const heroReplayBtn = document.getElementById("heroReplayBtn");
+      if (heroReplayBtn) heroReplayBtn.addEventListener("click", replayOpeningIntro);
       const heroCmdBtn = document.getElementById("heroCmdBtn");
       if (heroCmdBtn) heroCmdBtn.addEventListener("click", openCmdPalette);
       cmdBackdrop.addEventListener("click", e => { if (e.target === cmdBackdrop) closeCmdPalette(); });
@@ -1385,16 +1480,10 @@
 
       function replayOpeningIntro() {
         window.scrollTo({ top: 0, behavior: "instant" });
-        if (window.PORTFOLIO_TRANSITION && window.PORTFOLIO_TRANSITION.runOpeningIntro) {
-          window.PORTFOLIO_TRANSITION.runOpeningIntro({
-            forceFull: true,
-            onRevealStart: () => {
-              if (startHeroRevealSequence) startHeroRevealSequence();
-              if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.playHeroReveal) {
-                window.PORTFOLIO_MOTION.playHeroReveal();
-              }
-              if (triggerCapyWelcomeBlink) triggerCapyWelcomeBlink();
-            }
+        if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.playCapyDropBuild) {
+          window.PORTFOLIO_MOTION.playCapyDropBuild({
+            onImpact: () => { if (triggerCapyWelcomeBlink) triggerCapyWelcomeBlink(); },
+            onAboutReveal: () => { if (startHeroRevealSequence) startHeroRevealSequence(); }
           });
         }
       }
@@ -1427,21 +1516,16 @@
         wireSpotlightHover();
         initObservers();
 
-        const hasOpeningIntro = Boolean(window.PORTFOLIO_TRANSITION && window.PORTFOLIO_TRANSITION.runOpeningIntro);
-        if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.init) {
-          window.PORTFOLIO_MOTION.init({ deferHero: hasOpeningIntro });
+        if (window.PORTFOLIO_TRANSITION && window.PORTFOLIO_TRANSITION.wirePageLinkTransitions) {
+          window.PORTFOLIO_TRANSITION.wirePageLinkTransitions();
         }
 
-        if (hasOpeningIntro) {
-          window.PORTFOLIO_TRANSITION.wirePageLinkTransitions();
-          window.PORTFOLIO_TRANSITION.runOpeningIntro({
-            onRevealStart: () => {
-              if (startHeroRevealSequence) startHeroRevealSequence();
-              if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.playHeroReveal) {
-                window.PORTFOLIO_MOTION.playHeroReveal();
-              }
-              if (triggerCapyWelcomeBlink) triggerCapyWelcomeBlink();
-            }
+        const isHashReturn = Boolean(window.location.hash && window.location.hash !== "#top");
+        if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.init) {
+          window.PORTFOLIO_MOTION.init({
+            skipDropIntro: isHashReturn,
+            onImpact: () => { if (triggerCapyWelcomeBlink) triggerCapyWelcomeBlink(); },
+            onAboutReveal: () => { if (startHeroRevealSequence) startHeroRevealSequence(); }
           });
         } else if (startHeroRevealSequence) {
           startHeroRevealSequence();
