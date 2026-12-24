@@ -963,6 +963,14 @@
       badgeRig.style.opacity = "1";
       badgeRig.style.transform = "";
     }
+    const windStreaks = document.getElementById("capyWindStreaks");
+    if (windStreaks) windStreaks.setAttribute("opacity", "0");
+    const bodyGroup = document.getElementById("capyBodyGroup");
+    if (bodyGroup) bodyGroup.style.transform = "";
+    window.__LANYARD_WANTED_MODE = "settled";
+    if (window.PORTFOLIO_LANYARD && window.PORTFOLIO_LANYARD.showSettled) {
+      window.PORTFOLIO_LANYARD.showSettled();
+    }
     if (aboutPanel) {
       aboutPanel.classList.remove("drawing");
       aboutPanel.classList.add("drawn");
@@ -986,6 +994,7 @@
     const burstGroup = document.getElementById("capyBurstGroup");
     const burstRing = document.getElementById("capyBurstRing");
     const burstRing2 = document.getElementById("capyBurstRing2");
+    const windStreaks = document.getElementById("capyWindStreaks");
     const aboutPanel = document.getElementById("heroAboutPanel");
     const badgeRig = document.getElementById("badgeRig");
     const vignette = document.getElementById("heroVignette");
@@ -1010,19 +1019,27 @@
     const centerShift = isMobile ? "0%" : (window.innerWidth <= 1080 ? "-14%" : "-19.5%");
     const startScale = isMobile ? 1.0 : 1.06;
 
-    // 1. Reset Stage to Frame 0: Centered Capybara WITHOUT Orange, Pure White Stage
+    // 1. Reset Stage to Frame 0: Pure White Sky -> ONLY Big 3D Orange centered; Capybara waits off-screen below!
     if (hero) hero.classList.add("is-dropping");
     if (vignette) vignette.style.opacity = "0";
     if (floatStage) floatStage.style.opacity = "0";
     if (finalImg) finalImg.setAttribute("opacity", "0");
     if (orangeShadow) orangeShadow.setAttribute("opacity", "0");
     if (burstGroup) burstGroup.setAttribute("opacity", "0");
+    if (windStreaks) {
+      windStreaks.setAttribute("opacity", "0");
+      windStreaks.style.transform = "translateY(140px)";
+    }
 
     dropStage.style.transform = `translateX(${centerShift}) scale(${startScale})`;
-    if (bodyGroup) bodyGroup.style.transform = "scaleX(1) scaleY(1)";
+    if (bodyGroup) bodyGroup.style.transform = "translateY(780px) scaleX(1) scaleY(1)";
     dropOrange.style.opacity = "0";
-    dropOrange.style.transform = "translateY(-360px) scale(3.2) rotate(-26deg)";
+    dropOrange.style.transform = "translateY(220px) scale(1.7) rotate(-22deg)";
 
+    window.__LANYARD_WANTED_MODE = "hidden";
+    if (window.PORTFOLIO_LANYARD && window.PORTFOLIO_LANYARD.hide) {
+      window.PORTFOLIO_LANYARD.hide();
+    }
     if (badgeRig) {
       badgeRig.classList.remove("visible");
       badgeRig.style.opacity = "0";
@@ -1038,60 +1055,81 @@
     ticks.forEach(t => { t.style.opacity = "0"; t.style.transform = "scale(0.5)"; });
     staggers.forEach(el => { el.style.opacity = "0"; el.style.transform = "translateY(18px)"; });
 
-    // Direct Capybara's eyes upward to watch the falling tangerine!
+    // Capybara's eyes look straight UP as it rises into camera frame!
     const eyeState = { y: -220 };
     window.PORTFOLIO_EYE_OVERRIDE = { active: true, x: 939, y: -220 };
 
     const tl = A.createTimeline({ autoplay: true });
     activeDropTimeline = tl;
 
-    // BEAT 1 (120ms – 1060ms): Big 3D Tangerine shrinks & drops onto Capybara's head!
+    // BEAT 0 (60ms – 560ms): Big 3D Tangerine Appears Center-Screen in Pure White Sky!
     tl.add(dropOrange, {
       opacity: [0, 1],
-      duration: 180,
-      ease: "outQuad"
-    }, 120);
+      scale: [1.55, 2.75],
+      rotate: [-22, -6],
+      translateY: [240, 215],
+      duration: 480,
+      ease: "outBack"
+    }, 60);
 
+    // BEAT 1 (580ms – 1500ms): Camera Follows Falling Orange Downward -> Capybara Rises From Below to Catch It!
     tl.add(dropOrange, {
-      translateY: [-360, 0],
-      scale: [3.2, 1],
-      rotate: [-26, 0],
+      translateY: [215, 0],
+      scale: [2.75, 1],
+      rotate: [-6, 0],
       duration: 920,
-      ease: "inCubic"
-    }, 140);
+      ease: "inOutCubic"
+    }, 580);
+
+    if (bodyGroup) {
+      tl.add(bodyGroup, {
+        translateY: [780, 0],
+        duration: 920,
+        ease: "inOutCubic"
+      }, 580);
+    }
+
+    if (windStreaks) {
+      tl.add(windStreaks, {
+        opacity: [0, 0.9, 0],
+        translateY: [180, -340],
+        duration: 840,
+        ease: "inOutQuad"
+      }, 600);
+    }
 
     tl.add(eyeState, {
       y: [-220, 155],
       duration: 920,
-      ease: "inCubic",
+      ease: "inOutCubic",
       onUpdate: () => {
         if (window.PORTFOLIO_EYE_OVERRIDE) {
           window.PORTFOLIO_EYE_OVERRIDE.y = eyeState.y;
         }
       }
-    }, 140);
+    }, 580);
 
     if (orangeShadow) {
       tl.add(orangeShadow, {
         opacity: [0, 0.9],
         duration: 240,
         ease: "inQuad"
-      }, 860);
+      }, 1280);
     }
 
-    // BEAT 2 (1060ms – 1500ms): Impact Squish + Bounce + Citrus Spark Burst + Cute Double Blink!
+    // BEAT 2 (1500ms – 1940ms): Impact Squish + Bounce + Citrus Spark Burst + Cute Double Blink!
     tl.call(() => {
       if (options.onImpact) options.onImpact();
       if (burstGroup) burstGroup.setAttribute("opacity", "1");
-    }, 1060);
+    }, 1500);
 
     if (bodyGroup) {
       tl.add(bodyGroup, {
         scaleX: [1, 1.055, 0.98, 1.012, 1],
         scaleY: [1, 0.945, 1.022, 0.99, 1],
-        duration: 520,
+        duration: 500,
         ease: "outQuad"
-      }, 1060);
+      }, 1500);
     }
 
     tl.add(dropOrange, {
@@ -1102,52 +1140,55 @@
       duration: 460,
       ease: "outQuad",
       onComplete: () => {
-        // Lock seamlessly into untouched original photo (perfect natural contact shadow)
         if (finalImg) finalImg.setAttribute("opacity", "1");
         dropOrange.style.opacity = "0";
         if (orangeShadow) orangeShadow.setAttribute("opacity", "0");
       }
-    }, 1060);
+    }, 1500);
 
     if (burstGroup && burstRing && burstRing2) {
       tl.add(burstGroup, {
-        scale: [0.45, 1.45],
+        scale: [0.45, 1.48],
         opacity: [1, 0],
         duration: 540,
         ease: "outExpo",
         onComplete: () => { burstGroup.setAttribute("opacity", "0"); }
-      }, 1060);
+      }, 1500);
     }
 
-    // BEAT 3 (1540ms – 2440ms): Capybara Glides Smoothly from Center to Right Side (Seoul Street 0.9s curve!)
+    // BEAT 3 (1960ms – 2840ms): Capybara Glides Smoothly from Center to Right Side (Seoul Street 0.88s curve!)
     tl.add(dropStage, {
       translateX: [centerShift, "0%"],
       scale: [startScale, 1],
-      duration: 900,
+      duration: 880,
       ease: "cubicBezier(0.65, 0, 0.35, 1)",
       onComplete: () => {
         window.PORTFOLIO_EYE_OVERRIDE = { active: false, x: 939, y: 145 };
         if (hero) hero.classList.remove("is-dropping");
       }
-    }, 1540);
+    }, 1960);
 
     if (vignette) {
       tl.add(vignette, {
         opacity: [0, 1],
         duration: 680,
         ease: "outQuad"
-      }, 1720);
+      }, 2140);
     }
 
-    // BEAT 4 (1900ms – 2950ms): Left Lanyard ID Badge Swings Down & Draws Itself (工牌摆动入场 + SVG 描边!)
+    // BEAT 4 (2280ms – 3200ms): React Bits Three.js 3D Physics Lanyard ID Badge Swings Into Place on Left!
     tl.call(() => {
+      window.__LANYARD_WANTED_MODE = "intro";
+      if (window.PORTFOLIO_LANYARD && window.PORTFOLIO_LANYARD.triggerIntro) {
+        window.PORTFOLIO_LANYARD.triggerIntro();
+      }
       if (badgeRig) badgeRig.classList.add("visible");
       if (aboutPanel) {
         aboutPanel.classList.add("drawing");
         aboutPanel.style.opacity = "1";
       }
       if (options.onAboutReveal) options.onAboutReveal();
-    }, 1900);
+    }, 2280);
 
     if (badgeRig) {
       tl.add(badgeRig, {
@@ -1155,13 +1196,13 @@
         translateY: [-56, 0],
         duration: 620,
         ease: springSnappy
-      }, 1900);
+      }, 2280);
       tl.add(badgeRig, {
         rotate: [-7, 4.2, -2, 0.8, 0],
         duration: 1180,
         ease: "outQuad",
         onComplete: () => { badgeRig.style.transform = ""; }
-      }, 1900);
+      }, 2280);
     }
 
     if (drawOuter) {
@@ -1169,7 +1210,7 @@
         strokeDashoffset: [1000, 0],
         duration: 920,
         ease: "inOutCubic"
-      }, 1920);
+      }, 2280);
     }
 
     if (drawLine) {
@@ -1177,7 +1218,7 @@
         strokeDashoffset: [1000, 0],
         duration: 620,
         ease: "outExpo"
-      }, 2120);
+      }, 2480);
     }
 
     if (drawAccent) {
@@ -1185,7 +1226,7 @@
         strokeDashoffset: [1000, 0],
         duration: 520,
         ease: "outExpo"
-      }, 2200);
+      }, 2560);
     }
 
     if (ticks.length) {
@@ -1195,7 +1236,7 @@
         delay: A.stagger(55),
         duration: 360,
         ease: springBouncy
-      }, 2160);
+      }, 2520);
     }
 
     if (staggers.length) {
@@ -1212,7 +1253,7 @@
           }
           staggers.forEach(el => { el.style.transform = ""; });
         }
-      }, 2140);
+      }, 2500);
     }
 
     // Float showcase cards settle in cleanly around the right-side Capybara
@@ -1355,6 +1396,9 @@
     const hero = document.getElementById("heroStage");
 
     const mood = moodLines[(petCount - 1) % moodLines.length];
+    if (window.PORTFOLIO_LANYARD && window.PORTFOLIO_LANYARD.setMoodLabel) {
+      window.PORTFOLIO_LANYARD.setMoodLabel(`${mood.emoji}  ${mood.text}`);
+    }
     if (emojiEl && textEl) {
       emojiEl.textContent = mood.emoji;
       textEl.textContent = `${mood.text} (${petCount})`;
@@ -1362,6 +1406,9 @@
       moodResetTimer = setTimeout(() => {
         emojiEl.textContent = "🍊";
         textEl.textContent = "摸摸水豚 · 眼神追踪中";
+        if (window.PORTFOLIO_LANYARD && window.PORTFOLIO_LANYARD.setMoodLabel) {
+          window.PORTFOLIO_LANYARD.setMoodLabel("🍊  稳稳接住橘子");
+        }
       }, 2600);
     }
 

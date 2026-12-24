@@ -10,7 +10,7 @@
   <link href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" rel="stylesheet" />
   <link href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=20260424v7" />
+  <link rel="stylesheet" href="./assets/styles.css?v=20260424v8" />
 </head>
 <body class="ss-mode">
   <!-- ReactBits ClickSpark Full-Viewport Canvas -->
@@ -173,7 +173,17 @@
                 </g>
               </g>
 
-              <!-- Layer 2: Falling Real 3D Tangerine (Starts LARGE high above -> shrinks & lands on Capybara's head!) -->
+              <!-- Subtle Vertical Camera-Follow Speed Streaks (Visible while camera follows falling orange) -->
+              <g id="capyWindStreaks" opacity="0" stroke="rgba(234, 88, 12, 0.22)" stroke-width="2.5" stroke-linecap="round">
+                <line x1="740" y1="620" x2="740" y2="510" />
+                <line x1="815" y1="700" x2="815" y2="560" stroke="rgba(67, 83, 255, 0.18)" />
+                <line x1="1065" y1="680" x2="1065" y2="540" />
+                <line x1="1130" y1="590" x2="1130" y2="470" stroke="rgba(17, 18, 22, 0.12)" />
+                <line x1="875" y1="420" x2="875" y2="330" stroke="rgba(17, 18, 22, 0.10)" />
+                <line x1="1015" y1="440" x2="1015" y2="345" stroke="rgba(234, 88, 12, 0.16)" />
+              </g>
+
+              <!-- Layer 2: Falling Real 3D Tangerine (Starts LARGE center-screen -> camera follows down onto Capybara's head!) -->
               <g id="capyDropOrange" style="transform-box: view-box; transform-origin: 939px 145px;">
                 <image href="./assets/images/capy-orange.png?v=20260424v4" x="868" y="64" width="140" height="140" />
               </g>
@@ -190,7 +200,10 @@
       <!-- Capybara Playful Floating Reaction Layer -->
       <div class="capy-pet-layer" id="capyPetLayer" aria-hidden="true"></div>
 
-      <!-- Left Stage: Tactile Studio Lanyard ID Badge (工牌) — Swings & Draws In After Capybara Glides Right -->
+      <!-- React Bits 3D Three.js Physics Lanyard Stage (Drag, Stretch, Throw & Click-to-Flip ID Badge!) -->
+      <div class="lanyard-stage" id="lanyardStage" aria-label="可拖拽翻转的司宇萌 3D 挂绳工牌"></div>
+
+      <!-- Fallback Static Badge (Automatically hidden when WebGL 3D Lanyard mounts) -->
       <div class="mf-hero-inner">
         <div class="badge-lanyard-rig" id="badgeRig">
           <!-- Woven Lanyard Strap + Brushed Metal Clip -->
@@ -519,10 +532,11 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/vendor/anime.umd.min.js?v=20260424v7"></script>
-  <script src="./assets/page-transition.js?v=20260424v7"></script>
-  <script src="./assets/data.js?v=20260424v7"></script>
-  <script src="./assets/motion.js?v=20260424v7"></script>
+  <script src="./assets/vendor/anime.umd.min.js?v=20260424v8"></script>
+  <script src="./assets/page-transition.js?v=20260424v8"></script>
+  <script src="./assets/data.js?v=20260424v8"></script>
+  <script type="module" src="./assets/lanyard.js?v=20260424v8"></script>
+  <script src="./assets/motion.js?v=20260424v8"></script>
   <script>
     (function () {
       const DATA = window.PORTFOLIO_DATA;
@@ -855,6 +869,8 @@
               petCapybara(e);
             });
           }
+          window.PORTFOLIO_ACTIONS = window.PORTFOLIO_ACTIONS || {};
+          window.PORTFOLIO_ACTIONS.petCapy = petCapybara;
 
           function computeEyeDelta(svgX, svgY, eyeX, eyeY, maxRx, maxRy) {
             const dx = svgX - eyeX;
@@ -1451,6 +1467,11 @@
           });
         }
       }
+
+      window.PORTFOLIO_ACTIONS = Object.assign(window.PORTFOLIO_ACTIONS || {}, {
+        copyEmail,
+        replayDrop: replayOpeningIntro
+      });
 
       // Wire in-page hash anchors (e.g. #vibecoding, #internship, #extensions, #about) to Seoul Street stepped slides
       document.addEventListener("click", e => {
