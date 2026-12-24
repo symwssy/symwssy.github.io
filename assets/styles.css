@@ -581,7 +581,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   transform: scale(1.06);
 }
 
-.mf-bg-img {
+.mf-bg-img,
+.mf-bg-svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
