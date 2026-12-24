@@ -19,42 +19,330 @@
   const springBouncy = A && A.createSpring ? A.createSpring({ mass: 0.88, stiffness: 320, damping: 15 }) : "outBack";
 
   /* ------------------------------------------------------------------------
-     1. MotionSites + Aceternity: Scroll Progress Hairline & Tracing Beam
+     1. Seoul Street Full-Screen Stepped Deck Engine (About -> Vibe -> Intern -> Ext)
+        Exact Impulse/Sustained wheel detection, 1100ms cooldown + 1-deep queue,
+        touch swipe, keyboard arrows, fixed sliding tab underline & per-slide build()
      ------------------------------------------------------------------------ */
-  function initScrollProgressAndBeam() {
-    const bar = document.getElementById("scrollProgress");
-    const beamWrap = document.getElementById("portfolioBeamWrap");
-    const beamGlow = document.getElementById("tracingGlow");
-    const beamDot = document.getElementById("tracingDot");
-
-    let rafId = 0;
-    function update() {
-      rafId = 0;
-      const docHeight = Math.max(
-        document.documentElement.scrollHeight - window.innerHeight,
-        1
-      );
-      const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
-      if (bar) bar.style.transform = `scaleX(${progress.toFixed(4)})`;
-
-      if (beamWrap && beamGlow && beamDot) {
-        const rect = beamWrap.getBoundingClientRect();
-        const viewAnchor = window.innerHeight * 0.42;
-        const raw = (viewAnchor - rect.top) / Math.max(rect.height, 1);
-        const clamped = Math.min(1, Math.max(0, raw));
-        const pct = (clamped * 100).toFixed(2) + "%";
-        beamGlow.style.height = pct;
-        beamDot.style.top = pct;
+  function runDecryptOnElement(el) {
+    if (!el || reduceMotion) return;
+    const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·";
+    if (el._decryptTimer) clearInterval(el._decryptTimer);
+    const target = el.dataset.decrypt || el.textContent;
+    let frame = 0;
+    const total = Math.max(12, target.length + 6);
+    el._decryptTimer = setInterval(() => {
+      frame++;
+      const revealCount = Math.floor((frame / total) * target.length);
+      let out = "";
+      for (let i = 0; i < target.length; i++) {
+        const ch = target[i];
+        if (i < revealCount || ch === " " || ch === "/" || ch === "·" || /[\u4e00-\u9fa5]/.test(ch)) {
+          out += ch;
+        } else {
+          out += glyphs[Math.floor(Math.random() * glyphs.length)];
+        }
       }
+      el.textContent = out;
+      if (frame >= total) {
+        clearInterval(el._decryptTimer);
+        el._decryptTimer = null;
+        el.textContent = target;
+      }
+    }, 26);
+  }
+
+  function animateTextNumbers(el) {
+    if (!el || reduceMotion || !A || !A.animate) return;
+    const template = el.dataset.countText || el.textContent;
+    const matches = [...template.matchAll(/\d+(?:\.\d+)?/g)];
+    if (!matches.length) return;
+    const targets = matches.map(m => parseFloat(m[0]));
+    const state = { t: 0 };
+    A.animate(state, {
+      t: [0, 1],
+      duration: 980,
+      ease: "outExpo",
+      onUpdate: () => {
+        let idx = 0;
+        el.textContent = template.replace(/\d+(?:\.\d+)?/g, raw => {
+          const target = targets[idx++];
+          const hasDot = raw.includes(".");
+          const val = target * state.t;
+          return hasDot ? val.toFixed(1) : String(Math.round(val));
+        });
+      },
+      onComplete: () => { el.textContent = template; }
+    });
+  }
+
+  function initSteppedDeck(options) {
+    const track = document.getElementById("ssTrack");
+    const slides = Array.from(document.querySelectorAll(".ss-sec"));
+    const tabsWrap = document.getElementById("ssTabs");
+    const tabs = Array.from(document.querySelectorAll("[data-slide-tab]"));
+    const tabLine = document.getElementById("ssTabLine");
+    const dots = Array.from(document.querySelectorAll("[data-slide-dot]"));
+    const navEl = document.getElementById("siteNav");
+    if (!track || !slides.length) return null;
+
+    const total = slides.length;
+    let currentIdx = Math.max(0, Math.min(total - 1, options.initialSlide || 0));
+    let isSliding = false;
+    let lastStepAt = 0;
+    let queuedDir = 0;
+    let queueTimer = null;
+
+    function syncTabUnderline() {
+      if (!tabsWrap || !tabLine) return;
+      const activeTab = tabs[currentIdx];
+      if (!activeTab) return;
+      const wrapRect = tabsWrap.getBoundingClientRect();
+      const tabRect = activeTab.getBoundingClientRect();
+      const left = tabRect.left - wrapRect.left;
+      tabLine.style.width = `${tabRect.width.toFixed(1)}px`;
+      tabLine.style.transform = `translate3d(${left.toFixed(1)}px, 0, 0)`;
     }
 
-    function schedule() {
-      if (!rafId) rafId = requestAnimationFrame(update);
+    function updateChrome(i) {
+      tabs.forEach((t, idx) => t.classList.toggle("on", idx === i));
+      dots.forEach((d, idx) => d.classList.toggle("on", idx === i));
+      if (navEl) navEl.dataset.onSurface = String(i > 0);
+      syncTabUnderline();
     }
 
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    update();
+    function build(i) {
+      const slide = slides[i];
+      if (!slide || slide.dataset.built === "true") return;
+      slide.dataset.built = "true";
+
+      if (i === 0) {
+        if (options.skipDropIntro) setFinishedHeroState(options);
+        else playCapyDropBuild(options);
+        return;
+      }
+
+      slide.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+      slide.querySelectorAll("[data-decrypt]").forEach(el => runDecryptOnElement(el));
+
+      if (i === 1) {
+        setTimeout(() => updateFilterGlider(), 40);
+      }
+
+      const targets = slide.querySelectorAll(".ss-anim-item, .project-tile, .principle-cell, .ext-card");
+      if (!reduceMotion && A && A.animate && targets.length) {
+        A.animate(targets, {
+          opacity: [0, 1],
+          translateY: [22, 0],
+          scale: [0.975, 1],
+          delay: A.stagger(58),
+          duration: 580,
+          ease: springSnappy,
+          onComplete: () => {
+            targets.forEach(t => { t.style.transform = ""; });
+          }
+        });
+      } else {
+        targets.forEach(t => { t.style.opacity = "1"; t.style.transform = ""; });
+      }
+
+      slide.querySelectorAll("[data-count-text]").forEach(el => animateTextNumbers(el));
+    }
+
+    function goTo(i, goOpts) {
+      const opts = goOpts || {};
+      const next = Math.max(0, Math.min(total - 1, i));
+      if (!opts.force && (next === currentIdx || isSliding)) return;
+
+      currentIdx = next;
+      updateChrome(currentIdx);
+
+      const instant = Boolean(opts.instant || reduceMotion);
+      if (instant) {
+        track.classList.add("no-anim");
+        track.style.transform = `translate3d(0, ${-currentIdx * 100}%, 0)`;
+        void track.offsetHeight;
+        track.classList.remove("no-anim");
+        isSliding = false;
+        build(currentIdx);
+        return;
+      }
+
+      isSliding = true;
+      track.style.transform = `translate3d(0, ${-currentIdx * 100}%, 0)`;
+      setTimeout(() => {
+        isSliding = false;
+        build(currentIdx);
+      }, 800);
+    }
+
+    function step(dir) {
+      if (!dir) return;
+      const target = currentIdx + (dir > 0 ? 1 : -1);
+      if (target < 0 || target >= total) return;
+
+      const now = performance.now();
+      const elapsed = now - lastStepAt;
+      if (elapsed < 1100 || isSliding) {
+        queuedDir = dir > 0 ? 1 : -1;
+        if (!queueTimer) {
+          const wait = Math.max(120, 1100 - elapsed);
+          queueTimer = setTimeout(() => {
+            queueTimer = null;
+            const d = queuedDir;
+            queuedDir = 0;
+            if (d) step(d);
+          }, wait);
+        }
+        return;
+      }
+
+      lastStepAt = now;
+      goTo(target);
+    }
+
+    function isModalOpen() {
+      return Boolean(
+        document.getElementById("modalBackdrop")?.classList.contains("open") ||
+        document.getElementById("cmdBackdrop")?.classList.contains("open")
+      );
+    }
+
+    function canInnerScroll(dir) {
+      const box = slides[currentIdx]?.querySelector(".ss-scroll-box");
+      if (!box) return false;
+      if (box.scrollHeight <= box.clientHeight + 8) return false;
+      if (dir > 0) return box.scrollTop + box.clientHeight < box.scrollHeight - 4;
+      return box.scrollTop > 4;
+    }
+
+    // Exact Seoul Street Wheel Impulse / Sustained Detector
+    const recentDeltas = [];
+    let lastWheelTime = 0;
+    let prevAbsDelta = 0;
+    let armed = true;
+
+    window.addEventListener("wheel", e => {
+      if (isModalOpen()) return;
+      const scale = e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? window.innerHeight : 1);
+      const dy = e.deltaY * scale;
+      const dx = e.deltaX * scale;
+      const primary = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+      if (Math.abs(primary) < 1) return;
+
+      const dir = primary > 0 ? 1 : -1;
+      if (canInnerScroll(dir)) return;
+
+      e.preventDefault();
+
+      const now = performance.now();
+      const absD = Math.abs(primary);
+      const isNewRun = (now - lastWheelTime) > 180;
+      if (isNewRun) {
+        recentDeltas.length = 0;
+        armed = true;
+      } else if (absD < prevAbsDelta * 0.97) {
+        armed = true;
+      }
+
+      const avgPrev4 = recentDeltas.length
+        ? recentDeltas.slice(-4).reduce((s, v) => s + v, 0) / Math.min(4, recentDeltas.length)
+        : 0;
+
+      const isImpulse = armed && (isNewRun || absD > 1.35 * avgPrev4 + 2);
+      const isSustained =
+        recentDeltas.length >= 2 &&
+        absD >= 0.98 * avgPrev4 &&
+        absD >= 8 &&
+        (now - lastStepAt) >= 1100;
+
+      if (isImpulse) {
+        armed = false;
+        step(dir);
+      } else if (isSustained) {
+        step(dir);
+      }
+
+      recentDeltas.push(absD);
+      if (recentDeltas.length > 8) recentDeltas.shift();
+      prevAbsDelta = absD;
+      lastWheelTime = now;
+    }, { passive: false });
+
+    // Touch Swipe (>42px vertical, once per touch)
+    let touchStartY = 0;
+    let touchStartX = 0;
+    let touchStepped = false;
+    window.addEventListener("touchstart", e => {
+      if (isModalOpen() || e.touches.length !== 1) return;
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+      touchStepped = false;
+    }, { passive: true });
+
+    window.addEventListener("touchmove", e => {
+      if (touchStepped || isModalOpen() || e.touches.length !== 1) return;
+      const dy = touchStartY - e.touches[0].clientY;
+      const dx = touchStartX - e.touches[0].clientX;
+      if (Math.abs(dy) > 42 && Math.abs(dy) > Math.abs(dx)) {
+        const dir = dy > 0 ? 1 : -1;
+        if (canInnerScroll(dir)) return;
+        touchStepped = true;
+        step(dir);
+      }
+    }, { passive: true });
+
+    // Keyboard Arrows / PageUp / PageDown / Space / 1-4
+    document.addEventListener("keydown", e => {
+      if (isModalOpen()) return;
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        step(1);
+      } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        step(-1);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        goTo(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        goTo(total - 1);
+      } else if (/^[1-4]$/.test(e.key)) {
+        goTo(Number(e.key) - 1);
+      }
+    });
+
+    // Tabs, Dots, Chevrons & Jump Controls
+    tabs.forEach(tab => tab.addEventListener("click", () => goTo(Number(tab.dataset.slideTab))));
+    dots.forEach(dot => dot.addEventListener("click", () => goTo(Number(dot.dataset.slideDot))));
+    document.querySelectorAll("[data-slide-jump]").forEach(el => {
+      el.addEventListener("click", e => {
+        e.preventDefault();
+        goTo(Number(el.dataset.slideJump));
+      });
+    });
+    document.querySelectorAll("[data-slide-next]").forEach(btn => {
+      btn.addEventListener("click", () => step(1));
+    });
+
+    window.addEventListener("resize", syncTabUnderline, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncTabUnderline);
+    }
+
+    // Initialize at starting slide (0 = About with Orange Drop, or hash slide if returning from inner page)
+    goTo(currentIdx, { instant: true, force: true });
+
+    window.__deck = {
+      goTo,
+      step,
+      build,
+      getIdx: () => currentIdx
+    };
+    return window.__deck;
   }
 
   /* ------------------------------------------------------------------------
@@ -1099,24 +1387,21 @@
   window.PORTFOLIO_MOTION = {
     init(opts) {
       const options = opts || {};
-      initScrollProgressAndBeam();
       initHeroFluidCanvas();
       initFlipWords();
       initFloatingHeroCards();
-      initVelocityMarquee();
       initClickSpark();
       initMagnet();
       initDecryptedText();
       initTiltCards();
-      initFloatingDock();
       initFilterGlider();
-      if (options.skipDropIntro) {
-        setFinishedHeroState(options);
-      } else {
-        playCapyDropBuild(options);
+      const deck = initSteppedDeck(options);
+      if (!deck) {
+        if (options.skipDropIntro) setFinishedHeroState(options);
+        else playCapyDropBuild(options);
+        initScrollStaggers();
+        initMetricCounters();
       }
-      initScrollStaggers();
-      initMetricCounters();
     },
     playCapyDropBuild,
     updateFilterGlider,

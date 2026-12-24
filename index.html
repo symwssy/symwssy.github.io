@@ -10,31 +10,23 @@
   <link href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" rel="stylesheet" />
   <link href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=20260424v4" />
+  <link rel="stylesheet" href="./assets/styles.css?v=20260424v5" />
 </head>
-<body>
-  <!-- MotionSites Scroll Progress Hairline -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<body class="ss-mode">
   <!-- ReactBits ClickSpark Full-Viewport Canvas -->
   <canvas class="click-spark-canvas" id="clickSparkCanvas" aria-hidden="true"></canvas>
 
-  <!-- Fixed Mainframe-style Minimal Navbar (Transparent over Capybara Hero, Frosted on Scroll) -->
-  <header class="site-nav mf-nav" id="siteNav">
-    <div class="mf-nav-inner">
-      <a href="#top" class="mf-logo" data-magnet="0.18">
+  <!-- Fixed Seoul Street Style Header + Sliding-Underline Tabs (Never hides or moves) -->
+  <header class="ss-nav" id="siteNav">
+    <div class="ss-bar">
+      <a href="#top" class="mf-logo" data-slide-jump="0" data-magnet="0.18">
         <span class="mf-logo-text" id="brandName">司宇萌®</span>
         <span class="mf-asterisk" aria-hidden="true">✳︎</span>
       </a>
 
-      <nav class="mf-links" aria-label="主导航">
-        <a href="#vibecoding" class="mf-link">Vibe Coding</a><span class="mf-comma">, </span>
-        <a href="#internship" class="mf-link">实习小结</a><span class="mf-comma">, </span>
-        <a href="#extensions" class="mf-link">延展</a><span class="mf-comma">, </span>
-        <a href="#about" class="mf-link">关于</a>
-      </nav>
+      <div class="ss-bar-meta mono">AI PRODUCT · VIBE CODING · PORTFOLIO ’26</div>
 
       <div class="mf-right">
-        <a href="#about" class="mf-cta">联系我</a>
         <button class="mf-mini-btn" id="replayIntroBtn" data-magnet="0.22" type="button" title="重播落橘开场动画" aria-label="重播落橘开场动画">🍊↻</button>
         <button class="mf-mini-btn" id="cmdOpenBtn" data-magnet="0.22" type="button" title="打开命令面板 (⌘K / Ctrl+K)" aria-label="命令面板">⌘K</button>
         <button class="mf-mini-btn mf-theme-btn" id="themeToggle" data-magnet="0.22" type="button" title="切换日间 / 夜间模式 (T)" aria-label="切换主题">
@@ -54,27 +46,34 @@
             <path class="moon-arc" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
-        <button class="mf-hamburger" id="mobileMenuBtn" type="button" aria-label="展开导航菜单" aria-expanded="false">
-          <span class="bar top"></span>
-          <span class="bar mid"></span>
-          <span class="bar bot"></span>
-        </button>
+        <button class="mf-cta ss-contact-btn" type="button" data-slide-jump="3">联系我</button>
       </div>
     </div>
+
+    <nav class="ss-tabs" id="ssTabs" aria-label="分屏章节切换">
+      <button class="ss-tab on" type="button" data-slide-tab="0">ABOUT</button>
+      <i class="ss-sep" aria-hidden="true"></i>
+      <button class="ss-tab" type="button" data-slide-tab="1">VIBE CODING</button>
+      <i class="ss-sep" aria-hidden="true"></i>
+      <button class="ss-tab" type="button" data-slide-tab="2">实习小结</button>
+      <i class="ss-sep" aria-hidden="true"></i>
+      <button class="ss-tab" type="button" data-slide-tab="3">延展 · 联系</button>
+      <span class="ss-tab-line" id="ssTabLine" aria-hidden="true"></span>
+    </nav>
   </header>
 
-  <!-- Full-screen Mobile Menu Overlay (z-index: 9) -->
-  <div class="mf-mobile-overlay" id="mobileDrawer" aria-hidden="true">
-    <a href="#vibecoding" class="mf-mobile-link">Vibe Coding</a>
-    <a href="#internship" class="mf-mobile-link">实习小结</a>
-    <a href="#extensions" class="mf-mobile-link">延展</a>
-    <a href="#about" class="mf-mobile-link">关于</a>
-    <a href="#about" class="mf-mobile-link underline">联系我</a>
-  </div>
+  <!-- Right-Edge Minimal Vertical Step Dots -->
+  <aside class="ss-dots" id="ssDots" aria-label="页面进度指示">
+    <button class="ss-dot on" type="button" data-slide-dot="0" aria-label="第 1 屏：About"><span class="ss-dot-lbl mono">01 ABOUT</span></button>
+    <button class="ss-dot" type="button" data-slide-dot="1" aria-label="第 2 屏：Vibe Coding"><span class="ss-dot-lbl mono">02 VIBE CODING</span></button>
+    <button class="ss-dot" type="button" data-slide-dot="2" aria-label="第 3 屏：实习小结"><span class="ss-dot-lbl mono">03 实习小结</span></button>
+    <button class="ss-dot" type="button" data-slide-dot="3" aria-label="第 4 屏：延展与联系"><span class="ss-dot-lbl mono">04 延展 · 联系</span></button>
+  </aside>
 
-  <main id="top">
-    <!-- Full-Screen Drop-Build Capybara Interactive Hero Section (Seoul Street Inspired) -->
-    <section class="mf-hero is-dropping" id="heroStage">
+  <!-- Fixed Full-Screen Stepped Track (0.8s cubic-bezier(.65,0,.35,1) slide) -->
+  <main class="ss-track" id="ssTrack">
+    <!-- SLIDE 0: ABOUT — Drop-Build Capybara Interactive Hero (Orange Drops -> Glides Right -> Draws About) -->
+    <section class="ss-sec mf-hero is-dropping" id="heroStage" data-slide="0">
       <div class="mf-bg-layer" aria-hidden="true">
         <!-- Stage Wrapper: Starts centered on screen -> glides smoothly to right side after orange drops -->
         <div class="capy-drop-stage" id="capyDropStage">
@@ -332,215 +331,153 @@
         </div>
       </div>
 
-      <!-- MotionSites / ReactBits Scroll-Velocity Kinetic Marquee Band -->
-      <div class="hero-marquee-bar" id="heroMarqueeBar" aria-hidden="true">
-        <div class="hero-marquee-track" id="heroMarqueeTrack">
-          <div class="hero-marquee-group">
-            <span>MULTI-AGENT ROUTING</span><i>✳︎</i>
-            <span>TRUSTED RAG</span><i>✳︎</i>
-            <span>VIBE CODING</span><i>✳︎</i>
-            <span>12345 政务智能工单</span><i>✳︎</i>
-            <span>DEADSTOP MART V2</span><i>✳︎</i>
-            <span>CANVAS PLATFORM</span><i>✳︎</i>
-            <span>10W+ CREATIVE REACH</span><i>✳︎</i>
-            <span>CITYU CS</span><i>✳︎</i>
-          </div>
-          <div class="hero-marquee-group">
-            <span>MULTI-AGENT ROUTING</span><i>✳︎</i>
-            <span>TRUSTED RAG</span><i>✳︎</i>
-            <span>VIBE CODING</span><i>✳︎</i>
-            <span>12345 政务智能工单</span><i>✳︎</i>
-            <span>DEADSTOP MART V2</span><i>✳︎</i>
-            <span>CANVAS PLATFORM</span><i>✳︎</i>
-            <span>10W+ CREATIVE REACH</span><i>✳︎</i>
-            <span>CITYU CS</span><i>✳︎</i>
-          </div>
-        </div>
-      </div>
+      <!-- Seoul Street Bottom Chevron -> Steps to Slide 1 (Vibe Coding) -->
+      <button type="button" class="ss-chev ss-chev-light" data-slide-next aria-label="下一屏：Vibe Coding">
+        <span class="mono">VIBE CODING</span>
+        <svg width="26" height="14" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 2l15 15L32 2" />
+        </svg>
+      </button>
     </section>
 
-    <!-- Aceternity UI Tracing Beam Rail (Tracks scroll across portfolio sections) -->
-    <div class="portfolio-beam-wrap" id="portfolioBeamWrap">
-      <div class="tracing-beam" id="tracingBeam" aria-hidden="true">
-        <span class="tracing-dot" id="tracingDot"></span>
-        <span class="tracing-rail"></span>
-        <span class="tracing-glow" id="tracingGlow"></span>
-      </div>
+    <!-- SLIDE 1: VIBE CODING (Full-Screen Showcase Grid -> project.html) -->
+    <section class="ss-sec ss-slide-surface" id="vibecoding" data-slide="1">
+      <div class="ss-scroll-box">
+        <div class="container ss-slide-container">
+          <div class="section-head ss-head-compact ss-anim-item">
+            <div>
+              <span class="section-eyebrow" style="color:var(--accent);">
+                <span class="eyebrow-dot" style="background:var(--accent);"></span>
+                <span data-decrypt="01 / Vibe Coding">01 / Vibe Coding</span>
+              </span>
+              <h2 class="section-title">Vibe Coding · 核心作品</h2>
+            </div>
+            <div class="segmented-filter" id="vcFilters" role="tablist" aria-label="项目分类筛选">
+              <span class="filter-glider" id="vcFilterGlider" aria-hidden="true"></span>
+              <button class="filter-pill active" data-vc-filter="all" type="button">全部 (4)</button>
+              <button class="filter-pill" data-vc-filter="agent" type="button">AI Agent</button>
+              <button class="filter-pill" data-vc-filter="game" type="button">独立游戏</button>
+              <button class="filter-pill" data-vc-filter="canvas" type="button">前端画布</button>
+              <button class="filter-pill" data-vc-filter="miniprogram" type="button">微信小程序</button>
+            </div>
+          </div>
 
-    <!-- MODULE 01: VIBE CODING (Concise Overview Cards -> project.html) -->
-    <section class="section" id="vibecoding">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-eyebrow" style="color:var(--accent);">
-              <span class="eyebrow-dot" style="background:var(--accent);"></span>
-              <span data-decrypt="01 / Vibe Coding">01 / Vibe Coding</span>
-            </span>
-            <h2 class="section-title">Vibe Coding</h2>
-            <p class="section-subtitle">
-              首页仅作精简概览，点击任意项目卡片即可跳转至独立的详细介绍页面，查看架构拆解并上手互动试玩。
-            </p>
-          </div>
-          <div class="segmented-filter" id="vcFilters" role="tablist" aria-label="项目分类筛选">
-            <span class="filter-glider" id="vcFilterGlider" aria-hidden="true"></span>
-            <button class="filter-pill active" data-vc-filter="all" type="button">全部 (4)</button>
-            <button class="filter-pill" data-vc-filter="agent" type="button">AI Agent</button>
-            <button class="filter-pill" data-vc-filter="game" type="button">独立游戏</button>
-            <button class="filter-pill" data-vc-filter="canvas" type="button">前端画布</button>
-            <button class="filter-pill" data-vc-filter="miniprogram" type="button">微信小程序</button>
-          </div>
+          <div class="projects-grid ss-vc-grid" id="vcContainer"></div>
+          <div class="principles-strip ss-principles-compact" id="vcPrinciples"></div>
         </div>
-
-        <div class="projects-grid" id="vcContainer"></div>
-        <div class="principles-strip reveal" id="vcPrinciples"></div>
       </div>
+
+      <button type="button" class="ss-chev" data-slide-next aria-label="下一屏：实习小结">
+        <span class="mono">实习小结</span>
+        <svg width="26" height="14" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 2l15 15L32 2" />
+        </svg>
+      </button>
     </section>
 
-    <!-- MODULE 02: 实习小结 -->
-    <section class="section" id="internship">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-eyebrow" style="color:var(--amber);">
-              <span class="eyebrow-dot" style="background:var(--amber);"></span>
-              <span data-decrypt="02 / Internship Summary">02 / Internship Summary</span>
-            </span>
-            <h2 class="section-title">实习小结</h2>
-            <p class="section-subtitle">
-              无锡快讯智造（智能差旅报销 Agent）与广州天枰科技（自然语言智能问数）两段 AI 产品实习的真实指标与复盘沉淀。
-            </p>
-          </div>
-        </div>
-
-        <div class="intern-bento reveal">
-          <div class="spotlight-card panel-pad">
-            <div class="panel-head">
-              <h3 class="panel-title">AI 产品实习经历</h3>
-              <span class="panel-tag">INTERNSHIP</span>
+    <!-- SLIDE 2: 实习小结 (AI PM Internships + Animated Metrics + Retrospective Notes) -->
+    <section class="ss-sec ss-slide-surface" id="internship" data-slide="2">
+      <div class="ss-scroll-box">
+        <div class="container ss-slide-container">
+          <div class="section-head ss-head-compact ss-anim-item">
+            <div>
+              <span class="section-eyebrow" style="color:var(--amber);">
+                <span class="eyebrow-dot" style="background:var(--amber);"></span>
+                <span data-decrypt="02 / Internship Summary">02 / Internship Summary</span>
+              </span>
+              <h2 class="section-title">实习小结 · AI 产品实践</h2>
             </div>
-            <div class="ledger-list" id="internshipLedger"></div>
+            <p class="ss-head-note">点击任意实习经历查看脱敏 WHY / HOW / WHAT 复盘</p>
           </div>
 
-          <div class="spotlight-card panel-pad">
-            <div class="panel-head">
-              <h3 class="panel-title">核心成果与沉淀</h3>
-              <span class="panel-tag">IMPACT</span>
+          <div class="intern-bento ss-intern-bento">
+            <div class="spotlight-card panel-pad ss-panel-compact ss-anim-item">
+              <div class="panel-head ss-panel-head-sm">
+                <h3 class="panel-title">AI 产品实习经历</h3>
+                <span class="panel-tag">INTERNSHIP</span>
+              </div>
+              <div class="ledger-list ss-ledger-compact" id="internshipLedger"></div>
             </div>
-            <div class="takeaway-grid" id="internshipMetrics"></div>
-          </div>
-        </div>
 
-        <div class="notes-table reveal">
-          <div class="notes-table-head">
-            <span>INTERNSHIP RETROSPECTIVES · 实习复盘小结</span>
-            <span>点击条目阅读全文</span>
-          </div>
-          <div id="internshipNotesList"></div>
-        </div>
-      </div>
-    </section>
+            <div class="ss-intern-right">
+              <div class="spotlight-card panel-pad ss-panel-compact ss-anim-item">
+                <div class="panel-head ss-panel-head-sm">
+                  <h3 class="panel-title">核心成果指标</h3>
+                  <span class="panel-tag">IMPACT</span>
+                </div>
+                <div class="takeaway-grid ss-takeaway-compact" id="internshipMetrics"></div>
+              </div>
 
-    <!-- MODULE 03: 延展 -->
-    <section class="section" id="extensions">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-eyebrow" style="color:var(--rose);">
-              <span class="eyebrow-dot" style="background:var(--rose);"></span>
-              <span data-decrypt="03 / Extensions">03 / Extensions</span>
-            </span>
-            <h2 class="section-title">延展</h2>
-            <p class="section-subtitle">
-              代码之外的长期表达与内容实验：从商业化写作到知识类小红书运营，把对叙事节奏、受众心理与清晰表达的敏感度反哺回产品创造。
-            </p>
-          </div>
-        </div>
-
-        <div class="ext-highlights-grid reveal" id="extHighlightsGrid"></div>
-
-        <div class="ext-bottom-bento reveal">
-          <div class="notes-table">
-            <div class="notes-table-head">
-              <span>EXTENDED NOTES · 创作、表达与跨界思考</span>
-              <span>点击条目阅读全文</span>
+              <div class="notes-table ss-notes-compact ss-anim-item">
+                <div class="notes-table-head">
+                  <span>RETROSPECTIVES · 复盘笔记</span>
+                  <span>点击阅读</span>
+                </div>
+                <div id="internshipNotesList"></div>
+              </div>
             </div>
-            <div id="extNotesList"></div>
-          </div>
-
-          <div class="spotlight-card panel-pad">
-            <div class="panel-head">
-              <h3 class="panel-title">此刻推进 · Now</h3>
-              <span class="panel-tag rose">2026 LIVE</span>
-            </div>
-            <div class="now-stack" id="extNowList"></div>
           </div>
         </div>
       </div>
+
+      <button type="button" class="ss-chev" data-slide-next aria-label="下一屏：延展与联系">
+        <span class="mono">延展 · 联系</span>
+        <svg width="26" height="14" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 2l15 15L32 2" />
+        </svg>
+      </button>
     </section>
 
-    <!-- COMPACT ABOUT & CONTACT FOOTER -->
-    <section class="about-section" id="about">
-      <div class="container">
-        <div class="about-grid reveal">
-          <div>
-            <span class="section-eyebrow" style="color:var(--accent-3);">
-              <span class="eyebrow-dot" style="background:var(--accent-3);"></span>
-              <span data-decrypt="About · 司宇萌">About · 司宇萌</span>
-            </span>
-            <h2 class="section-title">在 AI 产品边界、Vibe Coding 与内容表达之间自由切换。</h2>
-            <p class="about-bio" id="aboutBio"></p>
-            <div class="edu-list" id="eduList"></div>
-            <div class="skill-groups" id="skillGroups"></div>
+    <!-- SLIDE 3: 延展 & 联系 (10W+ Content Creation, Xiaohongshu & Connect) -->
+    <section class="ss-sec ss-slide-surface" id="extensions" data-slide="3">
+      <div class="ss-scroll-box">
+        <div class="container ss-slide-container" id="about">
+          <div class="section-head ss-head-compact ss-anim-item">
+            <div>
+              <span class="section-eyebrow" style="color:var(--rose);">
+                <span class="eyebrow-dot" style="background:var(--rose);"></span>
+                <span data-decrypt="03 / Extensions & Connect">03 / Extensions &amp; Connect</span>
+              </span>
+              <h2 class="section-title">延展与联系 · 表达边界</h2>
+            </div>
+            <div class="ss-edu-inline" id="eduList"></div>
           </div>
 
-          <div class="spotlight-card contact-card">
-            <div class="panel-head">
-              <h3 class="panel-title">保持联系 · Connect</h3>
-              <span class="panel-tag indigo">OPEN</span>
+          <div class="ext-highlights-grid ss-ext-grid" id="extHighlightsGrid"></div>
+
+          <div class="ext-bottom-bento ss-ext-bottom">
+            <div class="notes-table ss-notes-compact ss-anim-item">
+              <div class="notes-table-head">
+                <span>EXTENDED NOTES · 创作、表达与跨界思考</span>
+                <span>点击阅读</span>
+              </div>
+              <div id="extNotesList"></div>
             </div>
-            <blockquote class="quote-line" id="aboutQuote"></blockquote>
-            <div class="contact-actions" id="contactActions"></div>
+
+            <div class="spotlight-card contact-card ss-panel-compact ss-anim-item">
+              <div class="panel-head ss-panel-head-sm">
+                <h3 class="panel-title">保持联系 · Connect</h3>
+                <span class="panel-tag indigo">OPEN 2026</span>
+              </div>
+              <blockquote class="quote-line ss-quote-compact" id="aboutQuote"></blockquote>
+              <div class="contact-actions" id="contactActions"></div>
+              <div class="ss-mini-footer">
+                <span id="footerCopy"></span>
+                <span class="mono">↑↓ 切屏 · ⌘K 搜索 · T 主题</span>
+              </div>
+            </div>
           </div>
         </div>
-
-        <footer class="site-footer">
-          <span id="footerCopy"></span>
-          <div class="footer-keys">
-            <span><span class="kbd">⌘K</span> 命令面板</span>
-            <span><span class="kbd">T</span> 切换主题</span>
-            <span><span class="kbd">ESC</span> 关闭窗口</span>
-          </div>
-        </footer>
       </div>
+
+      <button type="button" class="ss-chev ss-chev-top" data-slide-jump="0" aria-label="回到首屏：水豚与 About">
+        <svg width="24" height="13" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 17L17 2l15 15" />
+        </svg>
+        <span class="mono">BACK TO TOP</span>
+      </button>
     </section>
-    </div> <!-- /portfolio-beam-wrap -->
   </main>
-
-  <!-- Aceternity / ReactBits Floating Glass Dock (Reveals smoothly after scrolling past Hero) -->
-  <nav class="floating-dock" id="floatingDock" aria-label="快捷悬浮导航">
-    <a class="dock-item" href="#top" data-dock-target="top" data-label="水豚首页" aria-label="回到顶部">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5" /><path d="M5 12l7-7 7 7" /></svg>
-    </a>
-    <a class="dock-item" href="#vibecoding" data-dock-target="vibecoding" data-label="01 · Vibe Coding" aria-label="Vibe Coding">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
-    </a>
-    <a class="dock-item" href="#internship" data-dock-target="internship" data-label="02 · 实习小结" aria-label="实习小结">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /></svg>
-    </a>
-    <a class="dock-item" href="#extensions" data-dock-target="extensions" data-label="03 · 延展创作" aria-label="延展">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5 3.8 1.8 6-4.8-3.6-4.8 3.6 1.8-6-5-3.8 6.1-1.9L12 3z" /></svg>
-    </a>
-    <a class="dock-item" href="#about" data-dock-target="about" data-label="关于与联系" aria-label="关于">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.6-3.8 4.6-5.5 8-5.5s6.4 1.7 8 5.5" /></svg>
-    </a>
-    <span class="dock-divider" aria-hidden="true"></span>
-    <button class="dock-item" type="button" id="dockCmdBtn" data-label="命令面板 ⌘K" aria-label="打开命令面板">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-    </button>
-    <button class="dock-item" type="button" id="dockThemeBtn" data-label="切换主题 (T)" aria-label="切换日夜主题">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
-    </button>
-  </nav>
 
   <!-- Note Reading Modal -->
   <div class="overlay-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -569,10 +506,10 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/vendor/anime.umd.min.js?v=20260424v4"></script>
-  <script src="./assets/page-transition.js?v=20260424v4"></script>
-  <script src="./assets/data.js?v=20260424v4"></script>
-  <script src="./assets/motion.js?v=20260424v4"></script>
+  <script src="./assets/vendor/anime.umd.min.js?v=20260424v5"></script>
+  <script src="./assets/page-transition.js?v=20260424v5"></script>
+  <script src="./assets/data.js?v=20260424v5"></script>
+  <script src="./assets/motion.js?v=20260424v5"></script>
   <script>
     (function () {
       const DATA = window.PORTFOLIO_DATA;
@@ -1134,17 +1071,21 @@
           </button>
         `).join("");
 
-        document.getElementById("extNowList").innerHTML = extensionNow.map(item => `
-          <div class="now-item">
-            <strong>${escapeHtml(item.title)}</strong>
-            ${escapeHtml(item.text)}
-          </div>
-        `).join("");
+        const extNowEl = document.getElementById("extNowList");
+        if (extNowEl) {
+          extNowEl.innerHTML = extensionNow.map(item => `
+            <div class="now-item">
+              <strong>${escapeHtml(item.title)}</strong>
+              ${escapeHtml(item.text)}
+            </div>
+          `).join("");
+        }
       }
 
       function renderAboutFooter() {
         const { profile } = DATA;
-        document.getElementById("aboutBio").textContent = profile.aboutBio;
+        const aboutBioEl = document.getElementById("aboutBio");
+        if (aboutBioEl) aboutBioEl.textContent = profile.aboutBio;
         document.getElementById("aboutQuote").textContent = `“${profile.quote}”`;
         document.getElementById("eduList").innerHTML = profile.education.map(e => `
           <div class="edu-row">
@@ -1283,6 +1224,11 @@
       }
 
       function jumpTo(selector) {
+        const map = { "#top": 0, "#heroStage": 0, "#vibecoding": 1, "#internship": 2, "#extensions": 3, "#about": 3 };
+        if (window.__deck && Object.prototype.hasOwnProperty.call(map, selector)) {
+          window.__deck.goTo(map[selector]);
+          return;
+        }
         const el = document.querySelector(selector);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -1409,6 +1355,7 @@
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
       const siteNavEl = document.getElementById("siteNav");
       function setMobileMenu(open) {
+        if (!mobileDrawer || !mobileMenuBtn) return;
         mobileDrawer.classList.toggle("open", open);
         mobileMenuBtn.classList.toggle("open", open);
         if (siteNavEl) siteNavEl.classList.toggle("menu-open", open);
@@ -1416,8 +1363,10 @@
         mobileDrawer.setAttribute("aria-hidden", String(!open));
         document.body.style.overflow = open ? "hidden" : "";
       }
-      mobileMenuBtn.addEventListener("click", () => setMobileMenu(!mobileDrawer.classList.contains("open")));
-      mobileDrawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMobileMenu(false)));
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener("click", () => setMobileMenu(!mobileDrawer.classList.contains("open")));
+        mobileDrawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMobileMenu(false)));
+      }
 
       document.addEventListener("keydown", e => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -1427,7 +1376,7 @@
           return;
         }
         if (e.key === "Escape") {
-          if (mobileDrawer.classList.contains("open")) setMobileMenu(false);
+          if (mobileDrawer && mobileDrawer.classList.contains("open")) setMobileMenu(false);
           if (cmdBackdrop.classList.contains("open")) closeCmdPalette();
           if (modalBackdrop.classList.contains("open")) closeModal();
           return;
@@ -1479,7 +1428,7 @@
       }
 
       function replayOpeningIntro() {
-        window.scrollTo({ top: 0, behavior: "instant" });
+        if (window.__deck) window.__deck.goTo(0, { instant: true });
         if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.playCapyDropBuild) {
           window.PORTFOLIO_MOTION.playCapyDropBuild({
             onImpact: () => { if (triggerCapyWelcomeBlink) triggerCapyWelcomeBlink(); },
@@ -1487,6 +1436,18 @@
           });
         }
       }
+
+      // Wire in-page hash anchors (e.g. #vibecoding, #internship, #extensions, #about) to Seoul Street stepped slides
+      document.addEventListener("click", e => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const href = a.getAttribute("href");
+        const map = { "#top": 0, "#heroStage": 0, "#vibecoding": 1, "#internship": 2, "#extensions": 3, "#about": 3 };
+        if (window.__deck && Object.prototype.hasOwnProperty.call(map, href)) {
+          e.preventDefault();
+          window.__deck.goTo(map[href]);
+        }
+      });
 
       (function init() {
         syncTheme();
@@ -1520,10 +1481,15 @@
           window.PORTFOLIO_TRANSITION.wirePageLinkTransitions();
         }
 
-        const isHashReturn = Boolean(window.location.hash && window.location.hash !== "#top");
+        const hashToSlide = { "#vibecoding": 1, "#internship": 2, "#extensions": 3, "#about": 3 };
+        const initialSlide = Object.prototype.hasOwnProperty.call(hashToSlide, window.location.hash)
+          ? hashToSlide[window.location.hash]
+          : 0;
+
         if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.init) {
           window.PORTFOLIO_MOTION.init({
-            skipDropIntro: isHashReturn,
+            initialSlide,
+            skipDropIntro: initialSlide !== 0,
             onImpact: () => { if (triggerCapyWelcomeBlink) triggerCapyWelcomeBlink(); },
             onAboutReveal: () => { if (startHeroRevealSequence) startHeroRevealSequence(); }
           });
