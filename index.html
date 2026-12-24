@@ -13,6 +13,43 @@
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
+  <!-- Opening Editorial 5-Column Curtain Reveal -->
+  <div class="page-intro" id="pageIntro" aria-hidden="true">
+    <div class="intro-columns">
+      <span class="intro-col"></span>
+      <span class="intro-col"></span>
+      <span class="intro-col"></span>
+      <span class="intro-col"></span>
+      <span class="intro-col"></span>
+    </div>
+    <div class="intro-stage" id="introStage">
+      <div class="intro-top-meta">
+        <span class="mono">SI YUMENG · PORTFOLIO ’26</span>
+        <span class="mono" id="introStatus">LOADING STUDIO</span>
+      </div>
+      <div class="intro-center">
+        <div class="intro-mark-row">
+          <span class="intro-asterisk" id="introAsterisk">✳︎</span>
+          <div class="intro-word-mask">
+            <span class="intro-word" id="introWord">司宇萌®</span>
+          </div>
+        </div>
+        <div class="intro-sub-mask">
+          <span class="intro-sub" id="introSub">AI Product · Vibe Coding · Capy Studio</span>
+        </div>
+      </div>
+      <div class="intro-bottom">
+        <div class="intro-progress-track">
+          <div class="intro-progress-fill" id="introProgressFill"></div>
+        </div>
+        <div class="intro-bottom-row">
+          <span class="intro-skip mono">CLICK ANYWHERE TO SKIP</span>
+          <span class="intro-counter mono" id="introCounter">00%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MotionSites Scroll Progress Hairline -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <!-- ReactBits ClickSpark Full-Viewport Canvas -->
@@ -444,6 +481,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./assets/vendor/anime.umd.min.js"></script>
+  <script src="./assets/page-transition.js"></script>
   <script src="./assets/data.js"></script>
   <script src="./assets/motion.js"></script>
   <script>
@@ -649,31 +687,46 @@
         `;
       }
 
+      let startHeroRevealSequence = null;
+      let triggerCapyWelcomeBlink = null;
+
       function renderHero() {
         const { profile } = DATA;
         document.getElementById("brandName").textContent = `${profile.name}®`;
         document.getElementById("heroEmailText").textContent = profile.email;
         document.getElementById("heroCopyEmailBtn").addEventListener("click", copyEmail);
 
-        // Action pills fade in + slide up 400ms after load (independent of typewriter)
+        // Hero entrance (pills + typewriter) synchronized with the opening curtain reveal
         const pills = document.getElementById("heroPills");
-        setTimeout(() => { if (pills) pills.classList.add("visible"); }, 400);
-
-        // Typewriter effect (startDelay: 600ms, speed: 38ms/char, blinking cursor disappears when done)
         const text = "很高兴你路过这里。好品味总会不期而遇——今天想先看看哪个作品？";
         const outEl = document.getElementById("typewriterText");
         const cursorEl = document.getElementById("typewriterCursor");
-        let i = 0;
-        setTimeout(() => {
-          const timer = setInterval(() => {
-            i++;
-            outEl.textContent = text.slice(0, i);
-            if (i >= text.length) {
-              clearInterval(timer);
-              if (cursorEl) cursorEl.classList.add("done");
-            }
-          }, 38);
-        }, 600);
+        let typeTimer = null;
+        let typeDelayTimer = null;
+        let pillsTimer = null;
+
+        startHeroRevealSequence = () => {
+          clearTimeout(typeDelayTimer);
+          clearInterval(typeTimer);
+          clearTimeout(pillsTimer);
+          if (outEl) outEl.textContent = "";
+          if (cursorEl) cursorEl.classList.remove("done");
+          if (pills) pills.classList.remove("visible");
+
+          pillsTimer = setTimeout(() => { if (pills) pills.classList.add("visible"); }, 340);
+
+          let i = 0;
+          typeDelayTimer = setTimeout(() => {
+            typeTimer = setInterval(() => {
+              i++;
+              outEl.textContent = text.slice(0, i);
+              if (i >= text.length) {
+                clearInterval(typeTimer);
+                if (cursorEl) cursorEl.classList.add("done");
+              }
+            }, 36);
+          }, 420);
+        };
 
         // Real-time eye-tracking, blinking & subtle 3D head follow on Capybara hero
         const motionEl = document.getElementById("capyMotion");
@@ -711,6 +764,12 @@
           function triggerBlink() {
             if (blinkState === 0) blinkState = 1;
           }
+          triggerCapyWelcomeBlink = () => {
+            setTimeout(() => {
+              triggerBlink();
+              setTimeout(triggerBlink, 230);
+            }, 340);
+          };
 
           function scheduleBlink() {
             const delay = 2800 + Math.random() * 3200;
@@ -1096,13 +1155,21 @@
             group: "项目详情页",
             label: `打开详情页：${p.title}`,
             sub: `${p.featured ? "核心项目 · " : ""}${p.categoryLabel} →`,
-            run: () => { window.location.href = `./project.html?id=${encodeURIComponent(p.id)}`; }
+            run: () => {
+              const url = `./project.html?id=${encodeURIComponent(p.id)}`;
+              if (window.PORTFOLIO_TRANSITION) window.PORTFOLIO_TRANSITION.navigateWithCurtain(url);
+              else window.location.href = url;
+            }
           })),
           ...DATA.internships.map(i => ({
             group: "实习脱敏复盘页",
             label: `打开实习复盘：${i.org} · ${i.shortTitle}`,
             sub: `${i.period} →`,
-            run: () => { window.location.href = `./internship.html?id=${encodeURIComponent(i.id)}`; }
+            run: () => {
+              const url = `./internship.html?id=${encodeURIComponent(i.id)}`;
+              if (window.PORTFOLIO_TRANSITION) window.PORTFOLIO_TRANSITION.navigateWithCurtain(url);
+              else window.location.href = url;
+            }
           })),
           { group: "外部演示", label: "打开 12345 政务热线在线演示 ↗", sub: "symwssy.github.io/12345-demo", run: () => window.open("https://symwssy.github.io/12345-demo", "_blank", "noopener") },
           { group: "外部演示", label: "打开 Canvas Platform 画布在线演示 ↗", sub: "d1rection.github.io/canvas-platform", run: () => window.open("https://d1rection.github.io/canvas-platform/", "_blank", "noopener") },
@@ -1118,6 +1185,7 @@
             sub: e.tag,
             run: () => openNoteModal(e, "延展")
           })),
+          { group: "快捷操作", label: "重播开场幕布动画 ↻", sub: "Opening Intro", run: () => replayOpeningIntro() },
           { group: "快捷操作", label: "切换日间 / 夜间主题", sub: "快捷键 T", run: () => toggleTheme() },
           { group: "快捷操作", label: "复制联系邮箱", sub: DATA.profile.email, run: () => copyEmail() }
         ];
@@ -1315,6 +1383,22 @@
         }
       }
 
+      function replayOpeningIntro() {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        if (window.PORTFOLIO_TRANSITION && window.PORTFOLIO_TRANSITION.runOpeningIntro) {
+          window.PORTFOLIO_TRANSITION.runOpeningIntro({
+            forceFull: true,
+            onRevealStart: () => {
+              if (startHeroRevealSequence) startHeroRevealSequence();
+              if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.playHeroReveal) {
+                window.PORTFOLIO_MOTION.playHeroReveal();
+              }
+              if (triggerCapyWelcomeBlink) triggerCapyWelcomeBlink();
+            }
+          });
+        }
+      }
+
       (function init() {
         syncTheme();
 
@@ -1342,8 +1426,25 @@
 
         wireSpotlightHover();
         initObservers();
+
+        const hasOpeningIntro = Boolean(window.PORTFOLIO_TRANSITION && window.PORTFOLIO_TRANSITION.runOpeningIntro);
         if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.init) {
-          window.PORTFOLIO_MOTION.init();
+          window.PORTFOLIO_MOTION.init({ deferHero: hasOpeningIntro });
+        }
+
+        if (hasOpeningIntro) {
+          window.PORTFOLIO_TRANSITION.wirePageLinkTransitions();
+          window.PORTFOLIO_TRANSITION.runOpeningIntro({
+            onRevealStart: () => {
+              if (startHeroRevealSequence) startHeroRevealSequence();
+              if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.playHeroReveal) {
+                window.PORTFOLIO_MOTION.playHeroReveal();
+              }
+              if (triggerCapyWelcomeBlink) triggerCapyWelcomeBlink();
+            }
+          });
+        } else if (startHeroRevealSequence) {
+          startHeroRevealSequence();
         }
       })();
     })();

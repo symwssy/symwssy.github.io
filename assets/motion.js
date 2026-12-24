@@ -418,6 +418,16 @@
     const introEl = document.getElementById("heroBlurredIntro");
     const pills = document.querySelectorAll("#heroPills > *");
     const metaItems = document.querySelectorAll("#heroMetaStrip .mf-meta-item");
+    const capySvg = document.getElementById("capySvg");
+
+    if (capySvg) {
+      tl.add(capySvg, {
+        scale: [1.08, 1],
+        duration: 920,
+        ease: "outExpo",
+        onComplete: () => { capySvg.style.transform = ""; }
+      }, 0);
+    }
 
     if (statusEl) {
       tl.add(statusEl, {
@@ -425,7 +435,7 @@
         translateY: [14, 0],
         duration: 560,
         ease: springSnappy
-      }, 60);
+      }, 120);
     }
 
     if (introEl) {
@@ -433,7 +443,7 @@
         opacity: [0, 0.62],
         translateY: [16, 0],
         duration: 620
-      }, 160);
+      }, 220);
     }
 
     if (pills.length) {
@@ -446,7 +456,7 @@
         onComplete: () => {
           pills.forEach(p => { p.style.transform = ""; });
         }
-      }, 390);
+      }, 360);
     }
 
     if (metaItems.length) {
@@ -455,7 +465,7 @@
         translateY: [10, 0],
         delay: A.stagger(55),
         duration: 520
-      }, 580);
+      }, 540);
     }
   }
 
@@ -642,7 +652,8 @@
      Public Init API
      ------------------------------------------------------------------------ */
   window.PORTFOLIO_MOTION = {
-    init() {
+    init(opts) {
+      const deferHero = opts && opts.deferHero;
       initScrollProgress();
       initClickSpark();
       initMagnet();
@@ -650,10 +661,11 @@
       initTiltCards();
       initFloatingDock();
       initFilterGlider();
-      initHeroChoreography();
+      if (!deferHero) initHeroChoreography();
       initScrollStaggers();
       initMetricCounters();
     },
+    playHeroReveal: initHeroChoreography,
     updateFilterGlider,
     animateFilterCards,
     petCapybara

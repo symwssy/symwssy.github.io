@@ -9,10 +9,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/styles.css" />
   <link rel="stylesheet" href="./assets/internship.css" />
+  <script defer src="./assets/vendor/anime.umd.min.js"></script>
+  <script defer src="./assets/page-transition.js"></script>
   <script defer src="./assets/data.js"></script>
   <script defer src="./assets/internship-detail.js"></script>
 </head>
 <body>
+  <div class="page-curtain is-enter" id="pageCurtain" aria-hidden="true">
+    <div class="curtain-columns">
+      <span class="curtain-col"></span>
+      <span class="curtain-col"></span>
+      <span class="curtain-col"></span>
+      <span class="curtain-col"></span>
+      <span class="curtain-col"></span>
+    </div>
+    <div class="curtain-badge"><span>✳︎</span><span>司宇萌®</span></div>
+  </div>
   <header class="intern-header">
     <nav class="wrap bar" aria-label="实习项目导航">
       <a href="./index.html#internship" class="back-link">← 返回实习小结</a>
