@@ -1117,7 +1117,7 @@
       }, 1280);
     }
 
-    // BEAT 2 (1500ms – 1940ms): Impact Squish + Bounce + Citrus Spark Burst + Cute Double Blink!
+    // BEAT 2 (1500ms – 1900ms): Smooth Landing Settle + Subtle Citrus Ring + Single Calm Blink
     tl.call(() => {
       if (options.onImpact) options.onImpact();
       if (burstGroup) burstGroup.setAttribute("opacity", "1");
@@ -1125,19 +1125,15 @@
 
     if (bodyGroup) {
       tl.add(bodyGroup, {
-        scaleX: [1, 1.055, 0.98, 1.012, 1],
-        scaleY: [1, 0.945, 1.022, 0.99, 1],
-        duration: 500,
+        translateY: [0, 7, 0],
+        duration: 380,
         ease: "outQuad"
       }, 1500);
     }
 
     tl.add(dropOrange, {
-      translateY: [0, -20, 0, -5, 0],
-      scaleX: [1, 1.12, 0.96, 1.02, 1],
-      scaleY: [1, 0.88, 1.05, 0.98, 1],
-      rotate: [0, 7, -3, 0],
-      duration: 460,
+      translateY: [0, -10, 0],
+      duration: 340,
       ease: "outQuad",
       onComplete: () => {
         if (finalImg) finalImg.setAttribute("opacity", "1");

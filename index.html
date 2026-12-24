@@ -532,11 +532,11 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/vendor/anime.umd.min.js?v=20260424v11"></script>
-  <script src="./assets/page-transition.js?v=20260424v11"></script>
-  <script src="./assets/data.js?v=20260424v11"></script>
-  <script type="module" src="./assets/lanyard.js?v=20260424v11"></script>
-  <script src="./assets/motion.js?v=20260424v11"></script>
+  <script src="./assets/vendor/anime.umd.min.js?v=20260424v12"></script>
+  <script src="./assets/page-transition.js?v=20260424v12"></script>
+  <script src="./assets/data.js?v=20260424v12"></script>
+  <script type="module" src="./assets/lanyard.js?v=20260424v12"></script>
+  <script src="./assets/motion.js?v=20260424v12"></script>
   <script>
     (function () {
       const DATA = window.PORTFOLIO_DATA;
@@ -814,20 +814,13 @@
             if (blinkState === 0) blinkState = 1;
           }
           triggerCapyWelcomeBlink = () => {
-            setTimeout(() => {
-              triggerBlink();
-              setTimeout(triggerBlink, 230);
-            }, 340);
+            setTimeout(triggerBlink, 240);
           };
 
           function scheduleBlink() {
-            const delay = 2800 + Math.random() * 3200;
+            const delay = 4800 + Math.random() * 3600;
             setTimeout(() => {
               triggerBlink();
-              // Occasional cute double-blink
-              if (Math.random() < 0.24) {
-                setTimeout(triggerBlink, 240);
-              }
               scheduleBlink();
             }, delay);
           }
@@ -850,27 +843,6 @@
               dotMatrixEl.style.setProperty("--my", `${e.clientY.toFixed(0)}px`);
             }
           }, { passive: true });
-
-          const capyMoodBtn = document.getElementById("capyMoodBtn");
-          function petCapybara(ev) {
-            triggerBlink();
-            setTimeout(triggerBlink, 210);
-            if (window.PORTFOLIO_MOTION && window.PORTFOLIO_MOTION.petCapybara) {
-              window.PORTFOLIO_MOTION.petCapybara(ev);
-            }
-          }
-          heroEl.addEventListener("click", e => {
-            if (e.target.closest("a, button")) return;
-            petCapybara(e);
-          });
-          if (capyMoodBtn) {
-            capyMoodBtn.addEventListener("click", e => {
-              e.stopPropagation();
-              petCapybara(e);
-            });
-          }
-          window.PORTFOLIO_ACTIONS = window.PORTFOLIO_ACTIONS || {};
-          window.PORTFOLIO_ACTIONS.petCapy = petCapybara;
 
           function computeEyeDelta(svgX, svgY, eyeX, eyeY, maxRx, maxRy) {
             const dx = svgX - eyeX;

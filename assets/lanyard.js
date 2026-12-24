@@ -472,25 +472,21 @@ function paintBadgeFrontCanvas(canvas, avatarImg, state) {
   ctx.font = '600 24px "JetBrains Mono", monospace';
   ctx.fillText('CREATOR PASS  ·  NO.2026-SYM', px + 36, yHead + 1);
 
-  // Right Mood Chip
-  const moodW = 284;
-  const moodH = 56;
+  // Right Status Badge (Clean static studio status pill)
+  const moodW = 240;
+  const moodH = 54;
   const moodX = W - px - moodW;
   const moodY = yHead - moodH / 2;
   ctx.fillStyle = '#FFFFFF';
-  roundRectPath(ctx, moodX, moodY, moodW, moodH, 28);
+  roundRectPath(ctx, moodX, moodY, moodW, moodH, 27);
   ctx.fill();
-  ctx.save();
-  ctx.setLineDash([7, 6]);
-  ctx.strokeStyle = 'rgba(17, 18, 22, 0.3)';
-  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = 'rgba(17, 18, 22, 0.16)';
+  ctx.lineWidth = 2.2;
   ctx.stroke();
-  ctx.restore();
   ctx.fillStyle = '#262A36';
-  ctx.font = '600 24px "Noto Sans SC", "Inter", sans-serif';
+  ctx.font = '600 23px "JetBrains Mono", "Noto Sans SC", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText(state.moodLabel || '🍊  稳稳接住橘子', moodX + moodW / 2, yHead + 2);
-  addZone('mood', moodX, moodY, moodW, moodH);
+  ctx.fillText('HK / BJ · LIVE', moodX + moodW / 2, yHead + 2);
 
   // Editorial divider + coral accent stroke
   const yRule = 204;
@@ -1616,13 +1612,7 @@ function mountPortfolioLanyard() {
     if (!active || event.button > 0) return;
     toPointer(event);
     const hit = pickCard();
-    if (!hit) {
-      // Pass through click on empty space to pet Capybara!
-      if (window.PORTFOLIO_ACTIONS && window.PORTFOLIO_ACTIONS.petCapy) {
-        window.PORTFOLIO_ACTIONS.petCapy(event);
-      }
-      return;
-    }
+    if (!hit) return;
     sim.grab = {
       local: hit.point.clone().sub(sim.body.position).applyQuaternion(sim.body.quaternion.clone().invert()),
       rotation: sim.body.quaternion.clone(),
