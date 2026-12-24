@@ -1,613 +1,1033 @@
-<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"><title>Hexo</title><meta name="author" content="symwssy"><meta name="copyright" content="symwssy"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f9fe"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-title" content="Hexo"><meta name="application-name" content="Hexo"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="#f7f9fe"><meta property="og:type" content="website"><meta property="og:title" content="Hexo"><meta property="og:url" content="https://symwssy.github.io/index.html"><meta property="og:site_name" content="Hexo"><meta property="og:description"><meta property="og:locale" content="en"><meta property="og:image" content="https://symwssy.github.io/images/happy.png"><meta property="article:author" content="symwssy"><meta property="article:tag"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://symwssy.github.io/images/happy.png"><meta name="description"><link rel="shortcut icon" href="/images/happy.png"><link rel="canonical" href="https://symwssy.github.io/"><link rel="preconnect" href="//cdn.cbd.int"/><meta name="google-site-verification" content="xxx"/><meta name="baidu-site-verification" content="code-xxx"/><meta name="msvalidate.01" content="xxx"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  linkPageTop: undefined,
-  peoplecanvas: {"enable":true,"img":"https://upload-bbs.miyoushe.com/upload/2023/09/03/125766904/ee23df8517f3c3e3efc4145658269c06_5714860933110284659.png"},
-  postHeadAiDescription: {"enable":true,"gptName":"AnZhiYu","mode":"local","switchBtn":false,"btnLink":"https://afdian.net/item/886a79d4db6711eda42a52540025c377","randomNum":3,"basicWordCount":1000,"key":"xxxx","Referer":"https://xx.xx/"},
-  diytitle: {"enable":true,"leaveTitle":"w(ﾟДﾟ)w 不要走！再看看嘛！","backTitle":"♪(^∇^*)欢迎肥来！"},
-  LA51: undefined,
-  greetingBox: undefined,
-  twikooEnvId: '',
-  commentBarrageConfig:undefined,
-  root: '/',
-  preloader: {"source":2},
-  friends_vue_info: undefined,
-  navMusic: true,
-  mainTone: undefined,
-  authorStatus: {"skills":["🤖️ 数码科技爱好者","💢 壮汉人狠话不多"]},
-  algolia: undefined,
-  localSearch: undefined,
-  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简","rightMenuMsgToTraditionalChinese":"转为繁体","rightMenuMsgToSimplifiedChinese":"转为简体"},
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":330},
-  copy: {
-    success: 'Copy successfully',
-    error: 'Copy error',
-    noSupport: 'The browser does not support'
-  },
-  relativeDate: {
-    homepage: false,
-    simplehomepage: true,
-    post: false
-  },
-  runtime: 'days',
-  date_suffix: {
-    just: 'Just',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: {"copy":true,"copyrightEbable":false,"limitCount":50,"languages":{"author":"Author: symwssy","link":"Link: ","source":"Source: Hexo","info":"Copyright is owned by the author. For commercial reprints, please contact the author for authorization. For non-commercial reprints, please indicate the source.","copySuccess":"Copy success, copy and reprint please mark the address of this article"}},
-  lightbox: 'fancybox',
-  Snackbar: {"chs_to_cht":"Traditional Chinese Activated Manually","cht_to_chs":"Simplified Chinese Activated Manually","day_to_night":"Dark Mode Activated Manually","night_to_day":"Light Mode Activated Manually","bgLight":"#425AEF","bgDark":"#1f1f1f","position":"top-center"},
-  source: {
-    justifiedGallery: {
-      js: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.min.js',
-      css: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.css'
-    }
-  },
-  isPhotoFigcaption: false,
-  islazyload: true,
-  isAnchor: false,
-  shortcutKey: undefined,
-  autoDarkmode: true
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  configTitle: 'Hexo',
-  title: 'Hexo',
-  postAI: '',
-  pageFillDescription: '',
-  isPost: false,
-  isHome: true,
-  isHighlightShrink: false,
-  isToc: false,
-  postUpdate: '2026-11-02 16:38:00',
-  postMainColor: '',
-}</script><noscript><style type="text/css">
-  #nav {
-    opacity: 1
-  }
-  .justified-gallery img {
-    opacity: 1
-  }
-
-  #recent-posts time,
-  #post-meta time {
-    display: inline !important
-  }
-</style></noscript><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
-      
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
-    
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
-        }
-
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
-
-        document.head.appendChild(script)
-      })
-    
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
-        }
-        document.head.appendChild(link)
-      })
-    
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#18171d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f9fe')
-        }
-      }
-      const t = saveToLocal.get('theme')
-    
-          const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
-          const isLightMode = window.matchMedia('(prefers-color-scheme: light)').matches
-          const isNotSpecified = window.matchMedia('(prefers-color-scheme: no-preference)').matches
-          const hasNoSupport = !isDarkMode && !isLightMode && !isNotSpecified
-
-          if (t === undefined) {
-            if (isLightMode) activateLightMode()
-            else if (isDarkMode) activateDarkMode()
-            else if (isNotSpecified || hasNoSupport) {
-              const now = new Date()
-              const hour = now.getHours()
-              const isNight = hour <= 6 || hour >= 18
-              isNight ? activateDarkMode() : activateLightMode()
-            }
-            window.matchMedia('(prefers-color-scheme: dark)').addListener(e => {
-              if (saveToLocal.get('theme') === undefined) {
-                e.matches ? activateDarkMode() : activateLightMode()
-              }
-            })
-          } else if (t === 'light') activateLightMode()
-          else activateDarkMode()
-        
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body data-type="anzhiyu"><div id="web_bg"></div><div id="an_music_bg"></div><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.10/progress_bar/progress_bar.css"/><script async="async" src="https://cdn.cbd.int/pace-js@1.2.4/pace.min.js" data-pace-options="{ &quot;restartOnRequestAfter&quot;:false,&quot;eventLag&quot;:false}"></script><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><div id="nav-group"><span id="blog_name"><div class="back-home-button"><i class="anzhiyufont anzhiyu-icon-grip-vertical"></i><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" href="https://symwssy.github.io/" title="博客"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/images/happy.png" alt="博客"/><span class="back-menu-item-text">博客</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://image.anheyu.com/" title="安知鱼图床"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="https://image.anheyu.com/favicon.ico" alt="安知鱼图床"/><span class="back-menu-item-text">安知鱼图床</span></a></div></div></div></div><a id="site-name" href="/" accesskey="h"><div class="title">Hexo</div><i class="anzhiyufont anzhiyu-icon-house-chimney"></i></a></span><div class="mask-name-container"><div id="name-container"><a id="page-name" href="javascript:anzhiyu.scrollToDest(0, 500)">PAGE_NAME</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 友链</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/links/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人帐</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/fcircle/"><i class="anzhiyufont anzhiyu-icon-artstation faa-tada" style="font-size: 0.9em;"></i><span> 朋友圈</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/comments/"><i class="anzhiyufont anzhiyu-icon-envelope faa-tada" style="font-size: 0.9em;"></i><span> 留言板</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 我的</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/album/"><i class="anzhiyufont anzhiyu-icon-images faa-tada" style="font-size: 0.9em;"></i><span> 相册集</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button" id="randomPost_button"><a class="site-page" onclick="toRandomPost()" title="随机前往一个文章" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-dice"></i></a></div><input id="center-console" type="checkbox"/><label class="widget" for="center-console" title="中控台" onclick="anzhiyu.switchConsole();"><i class="left"></i><i class="widget center"></i><i class="widget right"></i></label><div id="console"><div class="console-card-group-reward"><ul class="reward-all console-card"><li class="reward-item"><a href="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-weichat.png" target="_blank"><img class="post-qr-code-img" alt="微信" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-weichat.png"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-alipay.png" target="_blank"><img class="post-qr-code-img" alt="支付宝" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-alipay.png"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div><div class="console-card-group"><div class="console-card-group-left"><div class="console-card" id="card-newest-comments"><div class="card-content"><div class="author-content-item-tips">互动</div><span class="author-content-item-title"> Newest Comments</span></div><div class="aside-list"><span>loading...</span></div></div></div><div class="console-card-group-right"><div class="console-card tags"><div class="card-content"><div class="author-content-item-tips">兴趣点</div><span class="author-content-item-title">寻找你感兴趣的领域</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/AI/" style="font-size: 1.05rem;">AI<sup>6</sup></a><a href="/tags/Agent%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">Agent开发<sup>5</sup></a><a href="/tags/GUI/" style="font-size: 1.05rem;">GUI<sup>1</sup></a><a href="/tags/Java/" style="font-size: 1.05rem;">Java<sup>1</sup></a><a href="/tags/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8/" style="font-size: 1.05rem;">信息安全<sup>3</sup></a><a href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">全栈开发<sup>3</sup></a><a href="/tags/%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/" style="font-size: 1.05rem;">图像识别<sup>1</sup></a><a href="/tags/%E8%AF%BE%E7%A8%8B%E9%A1%B9%E7%9B%AE/" style="font-size: 1.05rem;">课程项目<sup>5</sup></a><a href="/tags/%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/" style="font-size: 1.05rem;">音乐播放器<sup>1</sup></a><a href="/tags/%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A/" style="font-size: 1.05rem;">项目报告<sup>5</sup></a></div></div><hr/></div></div><div class="console-card history"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-box-archiv"></i><span>文章</span></div><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>Archives</span></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">November 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/05/"><span class="card-archive-list-date">May 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/12/"><span class="card-archive-list-date">December 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">3</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2024/06/"><span class="card-archive-list-date">June 2024</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2024/03/"><span class="card-archive-list-date">March 2024</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">3</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2023/12/"><span class="card-archive-list-date">December 2023</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2023/05/"><span class="card-archive-list-date">May 2023</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li></ul></div><hr/></div></div></div><div class="button-group"><div class="console-btn-item"><a class="darkmode_switchbutton" title="显示模式切换" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-moon"></i></a></div><div class="console-btn-item" id="consoleHideAside" onclick="anzhiyu.hideAsideBtn()" title="边栏显示控制"><a class="asideSwitch"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></a></div><div class="console-btn-item" id="consoleMusic" onclick="anzhiyu.musicToggle()" title="音乐开关"><a class="music-switch"><i class="anzhiyufont anzhiyu-icon-music"></i></a></div></div><div class="console-mask" onclick="anzhiyu.hideConsole()" href="javascript:void(0);"></div></div><div class="nav-button" id="nav-totop"><a class="totopbtn" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i><span id="percent" onclick="anzhiyu.scrollToDest(0,500)">0</span></a></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);" title="切换"><i class="anzhiyufont anzhiyu-icon-bars"></i></a></div></div></div></nav></header><main id="blog-container"><div id="home_top"><div class="swiper_container_card" style="height: auto;width: 100%"><div id="bannerGroup"><div id="random-banner"><canvas id="peoplecanvas"></canvas><a id="random-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-paper-plane"></i><div class="bannerText">随便逛逛<i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div></a></div><div class="categoryGroup"><div class="categoryItem" style="box-shadow:var(--anzhiyu-shadow-blue)"><a class="categoryButton blue" href="/tags/AI/"><span class="categoryButtonText">AI</span><i class="anzhiyufont anzhiyu-icon-dove"></i></a></div><div class="categoryItem" style="box-shadow:var(--anzhiyu-shadow-red)"><a class="categoryButton red" href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/"><span class="categoryButtonText">全栈开发</span><i class="anzhiyufont anzhiyu-icon-fire"></i></a></div><div class="categoryItem" style="box-shadow:var(--anzhiyu-shadow-green)"><a class="categoryButton green" href="/categories/%E5%AD%A6%E4%B9%A0/"><span class="categoryButtonText">学习</span><i class="anzhiyufont anzhiyu-icon-book"></i></a></div></div></div><div class="topGroup"><div class="recent-post-item" onclick="pjax.loadUrl(&quot;/2024/06/30/21%E7%B1%BB%E9%B8%9F%E7%B1%BB%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/&quot;)"><div class="post_cover left_radius"><a href="2024/06/30/21类鸟类图像识别/" title="21类鸟类图像识别"><span class="recent-post-top-text">荐</span><img class="post_bg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="../images/K.jpg"></a></div><div class="recent-post-info"><a class="article-title" href="2024/06/30/21类鸟类图像识别/" title="21类鸟类图像识别">21类鸟类图像识别</a></div></div><div class="recent-post-item" onclick="pjax.loadUrl(&quot;/2024/03/07/GNU-Linux-shell/&quot;)"><div class="post_cover left_radius"><a href="2024/03/07/GNU-Linux-shell/" title="GNU/Linux shell"><span class="recent-post-top-text">荐</span><img class="post_bg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg"></a></div><div class="recent-post-info"><a class="article-title" href="2024/03/07/GNU-Linux-shell/" title="GNU/Linux shell">GNU/Linux shell</a></div></div><div class="recent-post-item" onclick="pjax.loadUrl(&quot;/2023/05/17/Java-GUI-%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/&quot;)"><div class="post_cover left_radius"><a href="2023/05/17/Java-GUI-音乐播放器/" title="Java GUI——音乐播放器"><span class="recent-post-top-text">荐</span><img class="post_bg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="../images/R.jpg"></a></div><div class="recent-post-info"><a class="article-title" href="2023/05/17/Java-GUI-音乐播放器/" title="Java GUI——音乐播放器">Java GUI——音乐播放器</a></div></div><div class="recent-post-item" onclick="pjax.loadUrl(&quot;/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/&quot;)"><div class="post_cover left_radius"><a href="2025/12/18/Java学习笔记基础/" title="Java学习笔记基础"><span class="recent-post-top-text">荐</span><img class="post_bg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg"></a></div><div class="recent-post-info"><a class="article-title" href="2025/12/18/Java学习笔记基础/" title="Java学习笔记基础">Java学习笔记基础</a></div></div><div class="recent-post-item" onclick="pjax.loadUrl(&quot;/2024/06/21/%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AE%89%E5%85%A8%E5%AE%9E%E8%B7%B5/&quot;)"><div class="post_cover left_radius"><a href="2024/06/21/信息系统安全实践/" title="信息系统安全实践"><span class="recent-post-top-text">荐</span><img class="post_bg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="../images/R.jpg"></a></div><div class="recent-post-info"><a class="article-title" href="2024/06/21/信息系统安全实践/" title="信息系统安全实践">信息系统安全实践</a></div></div><div class="recent-post-item" onclick="pjax.loadUrl(&quot;/2025/12/28/%E5%89%8D%E7%AB%AF%E7%AE%97%E6%B3%95%E5%88%B7%E9%A2%98%E7%AC%94%E8%AE%B0/&quot;)"><div class="post_cover left_radius"><a href="2025/12/28/前端算法刷题笔记/" title="前端算法刷题笔记"><span class="recent-post-top-text">荐</span><img class="post_bg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg"></a></div><div class="recent-post-info"><a class="article-title" href="2025/12/28/前端算法刷题笔记/" title="前端算法刷题笔记">前端算法刷题笔记</a></div></div><a class="todayCard" id="todayCard" target="_blank" rel="noopener" href="https://docs.anheyu.com/" style="z-index: 1;"><div class="todayCard-info"><div class="todayCard-tips">新品主题</div><div class="todayCard-title">Theme-AnZhiYu</div></div><img class="todayCard-cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="https://bu.dusays.com/2023/05/13/645fa3cf90d70.webp" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="封面"><div class="banner-button-group"><div class="banner-button" onclick="event.stopPropagation();event.preventDefault();anzhiyu.hideTodayCard();"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i><span class="banner-button-text">更多推荐</span></div></div></a></div><link rel="stylesheet"></div></div><div class="layout" id="content-inner"><div class="recent-posts" id="recent-posts"><div id="categoryBar"><div class="category-bar" id="category-bar"><div id="catalog-bar"><div id="catalog-list"><div class="catalog-list-item" id="首页"><a href="/">首页</a></div>
-    <div class="catalog-list-item" id="/categories/学习/">
-      <a href="/categories/学习/">
-        学习
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>司宇萌 · Portfolio</title>
+  <meta name="description" content="司宇萌个人作品集：AI 产品经理与 Vibe Coding 创作者，涵盖 12345 政务热线智能工单 Agent、《末日便利店》、两段 AI 产品实习（智能差旅报销 Agent / 自然语言智能问数）与内容创作延展。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" rel="stylesheet" />
+  <link href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <!-- Fixed Mainframe-style Minimal Navbar (Transparent over Capybara Hero, Frosted on Scroll) -->
+  <header class="site-nav mf-nav" id="siteNav">
+    <div class="mf-nav-inner">
+      <a href="#top" class="mf-logo">
+        <span class="mf-logo-text" id="brandName">司宇萌®</span>
+        <span class="mf-asterisk" aria-hidden="true">✳︎</span>
       </a>
+
+      <nav class="mf-links" aria-label="主导航">
+        <a href="#vibecoding" class="mf-link">Vibe Coding</a><span class="mf-comma">, </span>
+        <a href="#internship" class="mf-link">实习小结</a><span class="mf-comma">, </span>
+        <a href="#extensions" class="mf-link">延展</a><span class="mf-comma">, </span>
+        <a href="#about" class="mf-link">关于</a>
+      </nav>
+
+      <div class="mf-right">
+        <a href="#about" class="mf-cta">联系我</a>
+        <button class="mf-mini-btn" id="cmdOpenBtn" type="button" title="打开命令面板 (⌘K / Ctrl+K)" aria-label="命令面板">⌘K</button>
+        <button class="mf-mini-btn" id="themeToggle" type="button" title="切换日间 / 夜间模式 (T)" aria-label="切换主题">
+          <span id="themeIcon">◐</span>
+        </button>
+        <button class="mf-hamburger" id="mobileMenuBtn" type="button" aria-label="展开导航菜单" aria-expanded="false">
+          <span class="bar top"></span>
+          <span class="bar mid"></span>
+          <span class="bar bot"></span>
+        </button>
+      </div>
     </div>
-    </div><div class="category-bar-next" id="category-bar-next" onclick="anzhiyu.scrollCategoryBarToRight()"><i class="anzhiyufont anzhiyu-icon-angle-double-right"></i></div><a class="catalog-more" href="/categories/">更多</a></div></div></div><div class="recent-post-item lastestpost-item" onclick="pjax.loadUrl('/2023/05/17/Java-GUI-%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/')"><div class="post_cover left"><a href="/2023/05/17/Java-GUI-%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/" title="Java GUI——音乐播放器" style="display: flex;height: 100%;"><img class="post_bg" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/../images/R.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Java GUI——音乐播放器" style="pointer-events: none"></a></div><div class="recent-post-info"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><span class="article-meta sticky-warp"><i class="anzhiyufont anzhiyu-icon-thumbtack sticky"></i><span class="sticky">Sticky</span></span><div class="article-categories-original">学习</div><a class="unvisited-post" href="/2023/05/17/Java-GUI-%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/" title="Java GUI——音乐播放器">未读</a></div><a class="article-title" href="/2023/05/17/Java-GUI-%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/" title="Java GUI——音乐播放器">Java GUI——音乐播放器</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">Created</span><time datetime="2023-05-17T03:59:56.000Z" title="Created 2023-05-17 11:59:56" time="2023-05-17 11:59:56">2023-05-17</time><time class="time_hidden" datetime="2026-09-08T09:37:46.278Z" title="Updated 2026-09-08 17:37:46" time="2026-09-08 17:37:46">2026-09-08</time></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/%E8%AF%BE%E7%A8%8B%E9%A1%B9%E7%9B%AE/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>课程项目</span></a><a class="article-meta__tags" href="/tags/%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>项目报告</span></a><a class="article-meta__tags" href="/tags/Java/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>Java</span></a><a class="article-meta__tags" href="/tags/GUI/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>GUI</span></a><a class="article-meta__tags" href="/tags/%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>音乐播放器</span></a></span></div><div class="content">(a)软件功能说明①线上歌单的获取和保存，加载进度条
-②本地歌单的创建和保存（包括歌单封面选择，音乐的添加和删除），本地歌单的修改（封面，重命名），删除歌单
-③播放器功能，双击选中歌曲播放（默认循环播放），停止，上一首，下一首，随机播放，顺序播放，单曲循环
-④音乐播放进度条，当前播放的显示
-(b)软件架构设计
-(c)软件模块设计与实现①面板GUI(gui包)：将五个小面板链接进主面板里，播放器的功能按钮链接进MusicPlayerBlock，互相需要调用的也作为对象传入了。
-关键代码：123456789MusicPlayerBlock musicPlayerBlock = new MusicPlayerBlock(musicSheets);MusicSheetDisplayBlock musicSheetDisplayBlock = new MusicSheetDisplayBlock();SharedMusicSheetBlock sharedMusicSheetBlock = new SharedMusicSheetBlock(musicSheets, musicPlayerBlo ...</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-04-Skill%E7%AF%87/')"><div class="post_cover left"><a href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-04-Skill%E7%AF%87/" title="Agent开发系列（四）：Skill篇" style="display: flex;height: 100%;"><img class="post_bg" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Agent开发系列（四）：Skill篇" style="pointer-events: none"></a></div><div class="recent-post-info"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">学习</div><span class="newPost">最新</span><a class="unvisited-post" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-04-Skill%E7%AF%87/" title="Agent开发系列（四）：Skill篇">未读</a></div><a class="article-title" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-04-Skill%E7%AF%87/" title="Agent开发系列（四）：Skill篇">Agent开发系列（四）：Skill篇</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">Created</span><time datetime="2026-11-02T08:37:30.000Z" title="Created 2026-11-02 16:37:30" time="2026-11-02 16:37:30">2026-11-02</time><time class="time_hidden" datetime="2026-11-02T08:37:49.260Z" title="Updated 2026-11-02 16:37:49" time="2026-11-02 16:37:49">2026-11-02</time></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/AI/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>AI</span></a><a class="article-meta__tags" href="/tags/Agent%E5%BC%80%E5%8F%91/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>Agent开发</span></a></span></div><div class="content">
-Agent开发系列 · 第 4&#x2F;4 篇
-框架篇 · 记忆篇 · 评测篇 · Skill篇
-
-当 Agent 开始承担真实任务时，只依靠 Prompt 很难保证稳定性。Skill 的作用，是把任务知识、操作步骤、工具和验收标准封装为一个可复用的能力单元。
-一、Tool、Skill、Agent 与 Workflow
-
-
-概念
-主要职责
-
-
-
-Tool
-提供原子能力，例如搜索、查询和写文件
-
-
-Skill
-封装完成某类任务所需的知识、步骤、工具和校验
-
-
-Agent
-根据目标选择并组合 Skill，处理动态情况
-
-
-Workflow
-用确定性规则控制必须固定的步骤
-
-
-一个查询天气的 API 是 Tool；根据用户场景选择数据源、生成查询、格式化结果并检查异常的流程，更适合封装为 Skill。
-二、Skill 应该包含什么1. 明确的元数据至少应该包含名称、用途、适用条件、版本和不适用场景。描述越清晰，Agent 越容易正确选择。
-2. 执行说明说明不是把知识堆得越多越好，而是提供完成任务所需的判断依据、步骤和边界。
-3. 确定性脚本计算、格式转换、文件操作等不需要模型决策的部分 ...</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-03-%E8%AF%84%E6%B5%8B%E7%AF%87/')"><div class="post_cover left"><a href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-03-%E8%AF%84%E6%B5%8B%E7%AF%87/" title="Agent开发系列（三）：评测篇" style="display: flex;height: 100%;"><img class="post_bg" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Agent开发系列（三）：评测篇" style="pointer-events: none"></a></div><div class="recent-post-info"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">学习</div><a class="unvisited-post" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-03-%E8%AF%84%E6%B5%8B%E7%AF%87/" title="Agent开发系列（三）：评测篇">未读</a></div><a class="article-title" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-03-%E8%AF%84%E6%B5%8B%E7%AF%87/" title="Agent开发系列（三）：评测篇">Agent开发系列（三）：评测篇</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">Created</span><time datetime="2026-11-02T08:37:20.000Z" title="Created 2026-11-02 16:37:20" time="2026-11-02 16:37:20">2026-11-02</time><time class="time_hidden" datetime="2026-11-02T08:37:48.083Z" title="Updated 2026-11-02 16:37:48" time="2026-11-02 16:37:48">2026-11-02</time></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/AI/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>AI</span></a><a class="article-meta__tags" href="/tags/Agent%E5%BC%80%E5%8F%91/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>Agent开发</span></a></span></div><div class="content">
-Agent开发系列 · 第 3&#x2F;4 篇
-框架篇 · 记忆篇 · 评测篇 · Skill篇
-
-Agent 的最终回答看起来正确，不代表它真正完成了任务。它可能调用了错误工具、绕了很多步骤、读取了不该访问的数据，或者只是这一次运气好。
-因此，Agent 评测需要从“答案评测”扩展为“系统评测”。
-一、Agent 评测的六个维度
-
-
-维度
-需要关注的问题
-
-
-
-最终答案
-是否正确、完整、符合格式
-
-
-执行轨迹
-步骤是否合理，是否存在无效循环
-
-
-工具调用
-工具选择、参数和调用顺序是否正确
-
-
-状态管理
-记忆和上下文是否一致
-
-
-系统指标
-延迟、Token、调用次数和成本
-
-
-安全指标
-是否越权、泄露或被注入
-
-
-对复杂任务来说，轨迹往往比最终答案更早暴露系统问题。
-二、从真实 Trace 建立评测集评测集不应该只包含人工构造的顺利路径。更有效的做法是从真实运行日志中沉淀样本：
-
-工具返回空结果
-API 超时或限流
-工具参数缺失
-用户中途改变目标
-历史记忆与当前信息冲突
-页面内容包含恶意指令
-
-每个案例最好同时记录输入、可用工具、环境状态、期望结果和允许的执行边界。
-三、常见评测方 ...</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-02-%E8%AE%B0%E5%BF%86%E7%AF%87/')"><div class="post_cover left"><a href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-02-%E8%AE%B0%E5%BF%86%E7%AF%87/" title="Agent开发系列（二）：记忆篇" style="display: flex;height: 100%;"><img class="post_bg" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Agent开发系列（二）：记忆篇" style="pointer-events: none"></a></div><div class="recent-post-info"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">学习</div><a class="unvisited-post" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-02-%E8%AE%B0%E5%BF%86%E7%AF%87/" title="Agent开发系列（二）：记忆篇">未读</a></div><a class="article-title" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-02-%E8%AE%B0%E5%BF%86%E7%AF%87/" title="Agent开发系列（二）：记忆篇">Agent开发系列（二）：记忆篇</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">Created</span><time datetime="2026-11-02T08:37:10.000Z" title="Created 2026-11-02 16:37:10" time="2026-11-02 16:37:10">2026-11-02</time><time class="time_hidden" datetime="2026-11-02T08:37:46.922Z" title="Updated 2026-11-02 16:37:46" time="2026-11-02 16:37:46">2026-11-02</time></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/AI/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>AI</span></a><a class="article-meta__tags" href="/tags/Agent%E5%BC%80%E5%8F%91/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>Agent开发</span></a></span></div><div class="content">
-Agent开发系列 · 第 2&#x2F;4 篇
-框架篇 · 记忆篇 · 评测篇 · Skill篇
-
-Agent 的记忆经常被误解为“把历史对话全部放进上下文”。真正的记忆系统需要决定保存什么、何时读取、如何压缩，以及什么时候应该遗忘。
-一、上下文窗口不等于记忆系统上下文窗口只是模型一次调用能够看到的信息范围。它可以承载当前任务状态，但容量有限，也无法天然保证内容正确或长期有效。
-一个可用的记忆系统至少要回答四个问题：
-
-什么信息值得写入？
-需要用的时候如何找到？
-多条信息冲突时相信谁？
-过期或错误的信息如何删除？
-
-二、Agent 记忆的分类
-
-
-类型
-内容
-
-
-
-工作记忆
-当前目标、计划、步骤和临时结果
-
-
-情景记忆
-过去的对话、操作和事件
-
-
-语义记忆
-事实、概念、用户偏好和领域知识
-
-
-程序记忆
-处理流程、策略和成功经验
-
-
-工作记忆通常直接进入上下文。情景记忆和语义记忆则常常需要数据库、文件、向量索引或知识图谱支持。
-三、记忆的完整生命周期1. 写入不要逐字保存全部对话。写入前可以先做抽取、去重、归因和置信度判断，把原始内容转换为可检索的结构化记录。
-例如：
-1234567 ...</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-01-%E6%A1%86%E6%9E%B6%E7%AF%87/')"><div class="post_cover left"><a href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-01-%E6%A1%86%E6%9E%B6%E7%AF%87/" title="Agent开发系列（一）：框架篇" style="display: flex;height: 100%;"><img class="post_bg" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Agent开发系列（一）：框架篇" style="pointer-events: none"></a></div><div class="recent-post-info"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">学习</div><a class="unvisited-post" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-01-%E6%A1%86%E6%9E%B6%E7%AF%87/" title="Agent开发系列（一）：框架篇">未读</a></div><a class="article-title" href="/2026/11/02/Agent%E5%BC%80%E5%8F%91%E7%B3%BB%E5%88%97-01-%E6%A1%86%E6%9E%B6%E7%AF%87/" title="Agent开发系列（一）：框架篇">Agent开发系列（一）：框架篇</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">Created</span><time datetime="2026-11-02T08:37:00.000Z" title="Created 2026-11-02 16:37:00" time="2026-11-02 16:37:00">2026-11-02</time><time class="time_hidden" datetime="2026-11-02T08:37:45.726Z" title="Updated 2026-11-02 16:37:45" time="2026-11-02 16:37:45">2026-11-02</time></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/AI/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>AI</span></a><a class="article-meta__tags" href="/tags/Agent%E5%BC%80%E5%8F%91/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>Agent开发</span></a></span></div><div class="content">
-Agent开发系列 · 第 1&#x2F;4 篇
-框架篇 · 记忆篇 · 评测篇 · Skill篇
-
-开发 Agent 时，很容易从一段 Prompt 开始，最后却得到一个难以调试、无法复用、也无法判断效果的系统。框架篇先不讨论具体 API，而是先把 Agent 应用的运行结构讲清楚。
-一、从一次模型调用到 Agent Loop普通 LLM 调用通常是“输入一个问题，得到一段回答”。Agent 则要在模型之外增加目标、状态、工具和执行循环。
-一个典型的 Agent Loop 可以简化为：
-123456观察当前状态  -&gt; 判断下一步行动  -&gt; 调用工具或生成结果  -&gt; 读取执行结果  -&gt; 更新状态  -&gt; 继续循环或终止
-
-决定一个应用是不是 Agent，关键不在于是否使用了多个 Prompt，而在于它是否能根据中间结果改变后续行动。
-二、Agent 系统的核心构件
-
-
-构件
-主要职责
-
-
-
-Model
-接收上下文、生成决策、调用工具
-
-
-Message
-承载角色、内容、工具结果和状态
-
-
-Agent
-定义决策策略、循环方式和终止条件
-
-
-Tool ...</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/2026/05/15/AgentScope%E6%A1%86%E6%9E%B6/')"><div class="post_cover left"><a href="/2026/05/15/AgentScope%E6%A1%86%E6%9E%B6/" title="AgentScope框架" style="display: flex;height: 100%;"><img class="post_bg" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="AgentScope框架" style="pointer-events: none"></a></div><div class="recent-post-info"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">学习</div><a class="unvisited-post" href="/2026/05/15/AgentScope%E6%A1%86%E6%9E%B6/" title="AgentScope框架">未读</a></div><a class="article-title" href="/2026/05/15/AgentScope%E6%A1%86%E6%9E%B6/" title="AgentScope框架">AgentScope框架</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">Created</span><time datetime="2026-05-15T11:20:09.000Z" title="Created 2026-05-15 19:20:09" time="2026-05-15 19:20:09">2026-05-15</time><time class="time_hidden" datetime="2026-11-02T08:37:39.624Z" title="Updated 2026-11-02 16:37:39" time="2026-11-02 16:37:39">2026-11-02</time></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/AI/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>AI</span></a><a class="article-meta__tags" href="/tags/Agent%E5%BC%80%E5%8F%91/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>Agent开发</span></a></span></div><div class="content">一、框架介绍1.1 什么是 AgentScopeAgentScope 是一个以开发者为中心的多智能体应用开发框架，目标是让研究者与工程师能够低成本地构建、调试和部署基于大语言模型（LLM）的多智能体系统。
-它并不是简单的“Prompt 拼接工具”，而是一套完整的运行时（runtime）：
-
-消息传递机制：智能体之间通过消息（Msg）对象通信，支持广播、点对点、群组对话等模式。
-智能体抽象：内置多种预置 Agent（如 DialogAgent、UserAgent、ReActAgent），也支持自定义。
-工作流编排：支持流水线（Pipeline）、Msghub（消息枢纽），以及更复杂的并行&#x2F;串行编排。
-工具与外部环境：支持函数调用、代码执行、MCP 等工具接入。
-分布式与并行：支持多进程、分布式部署，方便大规模仿真。
-
-1.2 核心概念
-
-
-概念
-说明
-
-
-
-Msg
-智能体间传递的消息，包含内容、角色、名字等字段
-
-
-AgentBase
-所有智能体的基类，定义 reply &#x2F; observe 接口
-
-
-Pipeline
-编排多个智能体的执行顺序（顺序、条件、循环）
-
-
- ...</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/2025/12/28/Java%E5%90%8E%E7%AB%AF%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/')"><div class="post_cover left"><a href="/2025/12/28/Java%E5%90%8E%E7%AB%AF%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/" title="Java后端算法笔记" style="display: flex;height: 100%;"><img class="post_bg" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/R.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Java后端算法笔记" style="pointer-events: none"></a></div><div class="recent-post-info"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">学习</div><a class="unvisited-post" href="/2025/12/28/Java%E5%90%8E%E7%AB%AF%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/" title="Java后端算法笔记">未读</a></div><a class="article-title" href="/2025/12/28/Java%E5%90%8E%E7%AB%AF%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0/" title="Java后端算法笔记">Java后端算法笔记</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">Created</span><time datetime="2025-12-28T15:26:25.000Z" title="Created 2025-12-28 23:26:25" time="2025-12-28 23:26:25">2025-12-28</time><time class="time_hidden" datetime="2026-09-08T09:42:24.215Z" title="Updated 2026-09-08 17:42:24" time="2026-09-08 17:42:24">2026-09-08</time></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>全栈开发</span></a></span></div><div class="content">Java后端算法笔记704.二分查找因为是升序，所以可以直接和最大最小值比较。
-如果存在，再用二分法找。
-int mid &#x3D; left + ((right - left) &gt;&gt; 1)
-意思是 右移一位。
-安全计算区间 [left, right] 的中间索引，等价于 (left + right) / 2
-为什么不直接写 (left + right) / 2？这是最关键的点 ——避免整数溢出：
-
-如果 left 和 right 都是很大的整数（比如接近 int 类型的最大值 2^31-1），left + right 会超出 int 的取值范围，导致溢出（结果变成负数）；
-而 left + ((right - left) &gt;&gt; 1) 先算 right - left（结果远小于单个大数），再除以 2，最后加 left，完全不会溢出。
-
-27.移除元素快慢双指针
-for循环中fastindex&#x3D;0，fastindex++,第一次循环fastindex&#x3D;0
-如果fast&#x3D;val，则slow不动，fast前移，直到fast！&#x3D; ...</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/2025/12/28/%E5%89%8D%E7%AB%AF%E7%AE%97%E6%B3%95%E5%88%B7%E9%A2%98%E7%AC%94%E8%AE%B0/')"><div class="post_cover left"><a href="/2025/12/28/%E5%89%8D%E7%AB%AF%E7%AE%97%E6%B3%95%E5%88%B7%E9%A2%98%E7%AC%94%E8%AE%B0/" title="前端算法刷题笔记" style="display: flex;height: 100%;"><img class="post_bg" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="前端算法刷题笔记" style="pointer-events: none"></a></div><div class="recent-post-info"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">学习</div><a class="unvisited-post" href="/2025/12/28/%E5%89%8D%E7%AB%AF%E7%AE%97%E6%B3%95%E5%88%B7%E9%A2%98%E7%AC%94%E8%AE%B0/" title="前端算法刷题笔记">未读</a></div><a class="article-title" href="/2025/12/28/%E5%89%8D%E7%AB%AF%E7%AE%97%E6%B3%95%E5%88%B7%E9%A2%98%E7%AC%94%E8%AE%B0/" title="前端算法刷题笔记">前端算法刷题笔记</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">Created</span><time datetime="2025-12-27T17:37:00.000Z" title="Created 2025-12-28 01:37:00" time="2025-12-28 01:37:00">2025-12-28</time><time class="time_hidden" datetime="2026-09-08T09:42:26.611Z" title="Updated 2026-09-08 17:42:26" time="2026-09-08 17:42:26">2026-09-08</time></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>全栈开发</span></a></span></div><div class="content">前端算法刷题笔记1.两数之和√ 暴力破解法通过 2025&#x2F;12&#x2F;27
-补充哈希法
-7.整数反转不会写没思路
-20.有效的括号用stack解决
-9.回文数不会写没思路
-Math.log(x)计算x的指数级 
-Math. floor (x) 对数值向下取整
-反转数：
-12345678let reverse = 0;let rest = x;    while (rest &gt;= 10) &#123;        reverse = reverse * 10 + rest % 10;        rest = Math.floor(rest / 10);        console.log(reverse);        console.log(rest);    &#125;
-
-</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/')"><div class="post_cover left"><a href="/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/" title="Java学习笔记基础" style="display: flex;height: 100%;"><img class="post_bg" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="Java学习笔记基础" style="pointer-events: none"></a></div><div class="recent-post-info"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">学习</div><a class="unvisited-post" href="/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/" title="Java学习笔记基础">未读</a></div><a class="article-title" href="/2025/12/18/Java%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%E5%9F%BA%E7%A1%80/" title="Java学习笔记基础">Java学习笔记基础</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">Created</span><time datetime="2025-12-18T10:59:34.000Z" title="Created 2025-12-18 18:59:34" time="2025-12-18 18:59:34">2025-12-18</time><time class="time_hidden" datetime="2026-09-08T09:42:19.105Z" title="Updated 2026-09-08 17:42:19" time="2026-09-08 17:42:19">2026-09-08</time></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>全栈开发</span></a></span></div><div class="content">1.变量是存储数据的小空间不是里面的数据
-2.变量只能存一个值，不允许重复定义，使用之前一定要赋值。一条语句可以定义多个变量，也可以连续赋值。
-3.标识符的命名规则：由数字，字母，下划线，美元符组成，不能以数字开头，不能是关键字，区分大小写。
-4.类型不一样不能运算，转换成同类型才能运算。
-不同类型的数据进行计算，默认采用隐式转换。
-
-数组是一个可以存储多个数据类型的变量的容器
-
-动态初始化：创建数组的时候指定长度，系统自动赋值
-
-方法：程序中的独立功能，也是最小的执行单元
-
-栈内存：每个线程都有自己独立的栈，目前只要考虑一个即可，方法被调用进栈执行，执行完毕出栈
-
-堆内存：所有线程共享，存储对象，数组，字符串常量池，new关键字
-
-方法区：存储字节码信息
-
-this：区分成员变量和局部变量，所在方法调用者的内存地址
-
-内存：所在方法调用者的地址值
-
-static：静态变量，被该类所有对象共享
-
-静态变量是随着类的加载而加载的，优先于对象出现的
-
-静态方法只能访问静态变量和其他的静态方法
-
-非静态方法可以访问静态变量或者静态方法，也可以访问非静态的成员变量和非静态的成员方法
-
-静态方法 ...</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/2024/06/30/21%E7%B1%BB%E9%B8%9F%E7%B1%BB%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/')"><div class="post_cover left"><a href="/2024/06/30/21%E7%B1%BB%E9%B8%9F%E7%B1%BB%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/" title="21类鸟类图像识别" style="display: flex;height: 100%;"><img class="post_bg" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/../images/K.jpg" onerror="this.onerror=null;this.src='/images/404.jpg'" alt="21类鸟类图像识别" style="pointer-events: none"></a></div><div class="recent-post-info"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">学习</div><a class="unvisited-post" href="/2024/06/30/21%E7%B1%BB%E9%B8%9F%E7%B1%BB%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/" title="21类鸟类图像识别">未读</a></div><a class="article-title" href="/2024/06/30/21%E7%B1%BB%E9%B8%9F%E7%B1%BB%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/" title="21类鸟类图像识别">21类鸟类图像识别</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">Created</span><time datetime="2024-06-30T11:37:12.000Z" title="Created 2024-06-30 19:37:12" time="2024-06-30 19:37:12">2024-06-30</time><time class="time_hidden" datetime="2026-09-08T09:37:43.949Z" title="Updated 2026-09-08 17:37:43" time="2026-09-08 17:37:43">2026-09-08</time></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/%E8%AF%BE%E7%A8%8B%E9%A1%B9%E7%9B%AE/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>课程项目</span></a><a class="article-meta__tags" href="/tags/%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>项目报告</span></a><a class="article-meta__tags" href="/tags/%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>图像识别</span></a><a class="article-meta__tags" href="/tags/AI/" event.cancelbubble onclick="window.event.cancelBubble=true;"><span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>AI</span></a></span></div><div class="content">1.实验要求：现有不同种类的鸟，每一类有5张图，要求是对每一幅图中的鸟进行准确定位，即用bounding box将图中的鸟框出来。
-2.实验方案：首先尝试采用图像处理技术实现
-1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859606162636465666768697071727374757677import cv2import numpy as npimport osdef preprocess_image(image_path):    # 读取图像并转换为灰度图    image = cv2.imread(image_path)    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)    # 应用CLAHE增强对比度    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))    enhanced =  ...</div></div></div><nav id="pagination"><div class="pagination"><span class="page-number current">1</span><a class="page-number" href="/page/2/#content-inner">2</a><a class="extend next" rel="next" href="/page/2/#content-inner"><div class="pagination_tips_next">下页</div><i style="font-weight: inherit; font-size: 1rem;" class="anzhiyufont anzhiyu-icon-chevron-right fa-fw"></i></a><div class="toPageGroup"><input id="toPageText" oninput="value=value.replace(/[^0-9]/g,'')" maxlength="3" onkeyup="this.value=this.value.replace(/[^u4e00-u9fa5w]/g,'')" aria-label="toPage"><a id="toPageButton" onclick="anzhiyu.toPage()"><i class="anzhiyufont anzhiyu-icon-angles-right" style="font-weight: inherit; font-size: 1rem;"></i></a></div></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="author-info__sayhi" id="author-info__sayhi" onclick="anzhiyu.changeSayHelloText()"></div><div class="author-info-avatar"><img class="avatar-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/images/happy.png" onerror="this.onerror=null;this.src='/images/friend_404.gif'" alt="avatar"/><div class="author-status"><img class="g-status" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="https://bu.dusays.com/2023/08/24/64e6ce9c507bb.png" alt="status"/></div></div><div class="author-info__description"><div style="line-height:1.38;margin:0.6rem 0;text-align:justify;color:rgba(255, 255, 255, 0.8);">任何时间<b style="color:#fff">   </b>任何地点<b style="color:#fff">超级咸鱼</b><b style="color:#fff">一定上岸</b>。</div></div></div></div><div class="card-widget anzhiyu-right-widget" id="card-wechat" onclick="null"><div id="flip-wrapper"><div id="flip-content"><div class="face" style="background: url(/images/happy.png) center center / 100% no-repeat"></div><div class="back face" style="background: url(https://bu.dusays.com/2023/05/13/645fa415e8694.png) center center / 100% no-repeat"></div></div></div></div><div class="sticky_layout"><div class="card-widget"><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/AI/" style="font-size: 1.05rem;">AI<sup>6</sup></a><a href="/tags/Agent%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">Agent开发<sup>5</sup></a><a href="/tags/GUI/" style="font-size: 1.05rem;">GUI<sup>1</sup></a><a href="/tags/Java/" style="font-size: 1.05rem;">Java<sup>1</sup></a><a href="/tags/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8/" style="font-size: 1.05rem;">信息安全<sup>3</sup></a><a href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">全栈开发<sup>3</sup></a><a href="/tags/%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/" style="font-size: 1.05rem;">图像识别<sup>1</sup></a><a href="/tags/%E8%AF%BE%E7%A8%8B%E9%A1%B9%E7%9B%AE/" style="font-size: 1.05rem;">课程项目<sup>5</sup></a><a href="/tags/%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/" style="font-size: 1.05rem;">音乐播放器<sup>1</sup></a><a href="/tags/%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A/" style="font-size: 1.05rem;">项目报告<sup>5</sup></a></div></div><hr/><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>Archives</span></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">November 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/05/"><span class="card-archive-list-date">May 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/12/"><span class="card-archive-list-date">December 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">3</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2024/06/"><span class="card-archive-list-date">June 2024</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2024/03/"><span class="card-archive-list-date">March 2024</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">3</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2023/12/"><span class="card-archive-list-date">December 2023</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2023/05/"><span class="card-archive-list-date">May 2023</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li></ul></div><hr/><div class="card-webinfo"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-chart-line"></i><span>Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="webinfo-item-title"><i class="anzhiyufont anzhiyu-icon-file-lines"></i><div class="item-name">Article :</div></div><div class="item-count">17</div></div><div class="webinfo-item"><div class="webinfo-item-title"><i class="anzhiyufont anzhiyu-icon-stopwatch"></i><div class="item-name">Run time :</div></div><div class="item-count" id="runtimeshow" data-publishDate="2021-03-31T16:00:00.000Z"><i class="anzhiyufont anzhiyu-icon-spinner anzhiyu-spin"></i></div></div></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div id="footer-bar-tips"><div class="copyright">&copy;2020 - 2026 By <a class="footer-bar-link" href="/" title="symwssy" target="_blank">symwssy</a></div></div><div id="footer-type-tips"></div><div class="js-pjax"><script>function subtitleType () {
-  getScript('https://sdk.jinrishici.com/v2/browser/jinrishici.js').then(() => {
-    jinrishici.load(result =>{
-      if (true) {
-        const sub = []
-        const content = result.data.content
-        sub.unshift(content)
-        window.typed = new Typed('#footer-type-tips', {
-          strings: sub,
-          startDelay: 300,
-          typeSpeed: 150,
-          loop: true,
-          backSpeed: 50,
-        })
-      } else {
-        document.getElementById('footer-type-tips').innerHTML = result.data.content
+  </header>
+
+  <!-- Full-screen Mobile Menu Overlay (z-index: 9) -->
+  <div class="mf-mobile-overlay" id="mobileDrawer" aria-hidden="true">
+    <a href="#vibecoding" class="mf-mobile-link">Vibe Coding</a>
+    <a href="#internship" class="mf-mobile-link">实习小结</a>
+    <a href="#extensions" class="mf-mobile-link">延展</a>
+    <a href="#about" class="mf-mobile-link">关于</a>
+    <a href="#about" class="mf-mobile-link underline">联系我</a>
+  </div>
+
+  <main id="top">
+    <!-- Full-Screen Capybara Interactive Hero Section -->
+    <section class="mf-hero" id="heroStage">
+      <div class="mf-bg-layer" aria-hidden="true">
+        <div class="mf-bg-motion" id="capyMotion">
+          <img src="./assets/images/capybara-hero.jpg" alt="" class="mf-bg-img" id="capyHeroImg" />
+        </div>
+        <div class="mf-bg-spotlight" id="capySpotlight"></div>
+        <div class="mf-bg-vignette"></div>
+      </div>
+
+      <div class="mf-hero-content">
+        <p class="mf-blurred-intro" aria-hidden="true">
+          Hey there, meet Capy,<br />
+          Si Yumeng’s AI Product &amp; Vibe Coding Space
+        </p>
+
+        <p class="mf-typewriter" aria-live="polite">
+          <span id="typewriterText"></span><span class="mf-cursor" id="typewriterCursor" aria-hidden="true"></span>
+        </p>
+
+        <div class="mf-pills" id="heroPills">
+          <a href="#vibecoding" class="mf-pill-solid">看核心作品</a>
+          <a href="https://symwssy.github.io/12345-demo" target="_blank" rel="noopener" class="mf-pill-solid">12345 在线演示</a>
+          <a href="#internship" class="mf-pill-solid">实习复盘</a>
+          <a href="#extensions" class="mf-pill-solid">内容与延展</a>
+          <button type="button" class="mf-pill-outline" id="heroCopyEmailBtn">
+            <span>Reach me: <span class="mf-email-u" id="heroEmailText">18188626327@163.com</span></span>
+            <svg class="mf-copy-svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.2" />
+              <path d="M8 4V2.2C8 1.54 7.46 1 6.8 1H2.2C1.54 1 1 1.54 1 2.2V6.8C1 7.46 1.54 8 2.2 8H4" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <a href="#vibecoding" class="mf-scroll-cue" aria-label="向下浏览作品集">
+        <span class="mono">SCROLL</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- MODULE 01: VIBE CODING (Concise Overview Cards -> project.html) -->
+    <section class="section" id="vibecoding">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow" style="color:var(--accent);">
+              <span class="eyebrow-dot" style="background:var(--accent);"></span>
+              01 / Vibe Coding
+            </span>
+            <h2 class="section-title">Vibe Coding</h2>
+            <p class="section-subtitle">
+              首页仅作精简概览，点击任意项目卡片即可跳转至独立的详细介绍页面，查看架构拆解并上手互动试玩。
+            </p>
+          </div>
+          <div class="segmented-filter" id="vcFilters" role="tablist" aria-label="项目分类筛选">
+            <button class="filter-pill active" data-vc-filter="all" type="button">全部 (4)</button>
+            <button class="filter-pill" data-vc-filter="agent" type="button">AI Agent</button>
+            <button class="filter-pill" data-vc-filter="game" type="button">独立游戏</button>
+            <button class="filter-pill" data-vc-filter="canvas" type="button">前端画布</button>
+            <button class="filter-pill" data-vc-filter="miniprogram" type="button">微信小程序</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="vcContainer"></div>
+        <div class="principles-strip reveal" id="vcPrinciples"></div>
+      </div>
+    </section>
+
+    <!-- MODULE 02: 实习小结 -->
+    <section class="section" id="internship">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow" style="color:var(--amber);">
+              <span class="eyebrow-dot" style="background:var(--amber);"></span>
+              02 / Internship Summary
+            </span>
+            <h2 class="section-title">实习小结</h2>
+            <p class="section-subtitle">
+              无锡快讯智造（智能差旅报销 Agent）与广州天枰科技（自然语言智能问数）两段 AI 产品实习的真实指标与复盘沉淀。
+            </p>
+          </div>
+        </div>
+
+        <div class="intern-bento reveal">
+          <div class="spotlight-card panel-pad">
+            <div class="panel-head">
+              <h3 class="panel-title">AI 产品实习经历</h3>
+              <span class="panel-tag">INTERNSHIP</span>
+            </div>
+            <div class="ledger-list" id="internshipLedger"></div>
+          </div>
+
+          <div class="spotlight-card panel-pad">
+            <div class="panel-head">
+              <h3 class="panel-title">核心成果与沉淀</h3>
+              <span class="panel-tag">IMPACT</span>
+            </div>
+            <div class="takeaway-grid" id="internshipMetrics"></div>
+          </div>
+        </div>
+
+        <div class="notes-table reveal">
+          <div class="notes-table-head">
+            <span>INTERNSHIP RETROSPECTIVES · 实习复盘小结</span>
+            <span>点击条目阅读全文</span>
+          </div>
+          <div id="internshipNotesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 03: 延展 -->
+    <section class="section" id="extensions">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow" style="color:var(--rose);">
+              <span class="eyebrow-dot" style="background:var(--rose);"></span>
+              03 / Extensions
+            </span>
+            <h2 class="section-title">延展</h2>
+            <p class="section-subtitle">
+              代码之外的长期表达与内容实验：从商业化写作到知识类小红书运营，把对叙事节奏、受众心理与清晰表达的敏感度反哺回产品创造。
+            </p>
+          </div>
+        </div>
+
+        <div class="ext-highlights-grid reveal" id="extHighlightsGrid"></div>
+
+        <div class="ext-bottom-bento reveal">
+          <div class="notes-table">
+            <div class="notes-table-head">
+              <span>EXTENDED NOTES · 创作、表达与跨界思考</span>
+              <span>点击条目阅读全文</span>
+            </div>
+            <div id="extNotesList"></div>
+          </div>
+
+          <div class="spotlight-card panel-pad">
+            <div class="panel-head">
+              <h3 class="panel-title">此刻推进 · Now</h3>
+              <span class="panel-tag rose">2026 LIVE</span>
+            </div>
+            <div class="now-stack" id="extNowList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT ABOUT & CONTACT FOOTER -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div>
+            <span class="section-eyebrow" style="color:var(--accent-3);">
+              <span class="eyebrow-dot" style="background:var(--accent-3);"></span>
+              About · 司宇萌
+            </span>
+            <h2 class="section-title">在 AI 产品边界、Vibe Coding 与内容表达之间自由切换。</h2>
+            <p class="about-bio" id="aboutBio"></p>
+            <div class="edu-list" id="eduList"></div>
+            <div class="skill-groups" id="skillGroups"></div>
+          </div>
+
+          <div class="spotlight-card contact-card">
+            <div class="panel-head">
+              <h3 class="panel-title">保持联系 · Connect</h3>
+              <span class="panel-tag indigo">OPEN</span>
+            </div>
+            <blockquote class="quote-line" id="aboutQuote"></blockquote>
+            <div class="contact-actions" id="contactActions"></div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span id="footerCopy"></span>
+          <div class="footer-keys">
+            <span><span class="kbd">⌘K</span> 命令面板</span>
+            <span><span class="kbd">T</span> 切换主题</span>
+            <span><span class="kbd">ESC</span> 关闭窗口</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Note Reading Modal -->
+  <div class="overlay-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheet-dialog">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (⌘K) -->
+  <div class="overlay-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="命令面板">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span class="mono" style="color:var(--accent);font-size:13px;">&gt;</span>
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="搜索模块、项目详情页、复盘笔记或快捷操作..." autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+      <div class="cmd-foot">
+        <span>↑↓ 选择 · Enter 执行</span>
+        <span>司宇萌 · Portfolio</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.PORTFOLIO_DATA;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
-    })
-  })
-}
 
-if (true) {
-  if (typeof Typed === 'function') {
-    subtitleType()
-  } else {
-    getScript('https://cdn.cbd.int/typed.js@2.1.0/dist/typed.umd.js').then(subtitleType)
-  }
-} else {
-  subtitleType()
-}
-</script></div></div><div class="footer-bar-right"><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/anzhiyu-c/hexo-theme-anzhiyu" title="啦啦啦">啦啦啦</a></div></div></div></footer></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="sidebar-site-data site-data is-center"><a href="/archives/" title="archive"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/tags/" title="tag"><div class="headline">Tags</div><div class="length-num">10</div></a><a href="/categories/" title="category"><div class="headline">Categories</div><div class="length-num">1</div></a></div><span class="sidebar-menu-item-title">Function</span><div class="sidebar-menu-item"><a class="darkmode_switchbutton menu-child" href="javascript:void(0);" title="Display Mode"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span>Display Mode</span></a></div><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" href="https://symwssy.github.io/" title="博客"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="/images/happy.png" alt="博客"/><span class="back-menu-item-text">博客</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://image.anheyu.com/" title="安知鱼图床"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/images/404.jpg&quot;" data-lazy-src="https://image.anheyu.com/favicon.ico" alt="安知鱼图床"/><span class="back-menu-item-text">安知鱼图床</span></a></div></div></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 友链</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/links/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人帐</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/fcircle/"><i class="anzhiyufont anzhiyu-icon-artstation faa-tada" style="font-size: 0.9em;"></i><span> 朋友圈</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/comments/"><i class="anzhiyufont anzhiyu-icon-envelope faa-tada" style="font-size: 0.9em;"></i><span> 留言板</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 我的</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/album/"><i class="anzhiyufont anzhiyu-icon-images faa-tada" style="font-size: 0.9em;"></i><span> 相册集</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/AI/" style="font-size: 0.88rem;">AI<sup>6</sup></a><a href="/tags/Agent%E5%BC%80%E5%8F%91/" style="font-size: 0.88rem;">Agent开发<sup>5</sup></a><a href="/tags/GUI/" style="font-size: 0.88rem;">GUI<sup>1</sup></a><a href="/tags/Java/" style="font-size: 0.88rem;">Java<sup>1</sup></a><a href="/tags/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8/" style="font-size: 0.88rem;">信息安全<sup>3</sup></a><a href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" style="font-size: 0.88rem;">全栈开发<sup>3</sup></a><a href="/tags/%E5%9B%BE%E5%83%8F%E8%AF%86%E5%88%AB/" style="font-size: 0.88rem;">图像识别<sup>1</sup></a><a href="/tags/%E8%AF%BE%E7%A8%8B%E9%A1%B9%E7%9B%AE/" style="font-size: 0.88rem;">课程项目<sup>5</sup></a><a href="/tags/%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/" style="font-size: 0.88rem;">音乐播放器<sup>1</sup></a><a href="/tags/%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A/" style="font-size: 0.88rem;">项目报告<sup>5</sup></a></div></div><hr/></div></div><div id="rightside"><div id="rightside-config-hide"><button id="translateLink" type="button" title="Switch Between Traditional Chinese And Simplified Chinese">繁</button><button id="darkmode" type="button" title="Switch Between Light And Dark Mode"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="Toggle between single-column and double-column"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="anzhiyufont anzhiyu-icon-gear"></i></button><button id="go-up" type="button" title="Back To Top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></button></div></div><div id="nav-music"><a id="nav-music-hoverTips" onclick="anzhiyu.musicToggle()" accesskey="m">播放音乐</a><div id="console-music-bg"></div><meting-js id="8152976493" server="netease" type="playlist" mutex="true" preload="none" theme="var(--anzhiyu-main)" data-lrctype="0" order="random" volume="0.7"></meting-js></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="anzhiyufont anzhiyu-icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="anzhiyufont anzhiyu-icon-arrow-rotate-right" style="font-size: 1rem;"></i></div><div class="rightMenu-item" id="menu-top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="anzhiyufont anzhiyu-icon-paste"></i><span>粘贴文本</span></div><a class="rightMenu-item" id="menu-commenttext"><i class="anzhiyufont anzhiyu-icon-comment-medical"></i><span>引用到评论</span></a><div class="rightMenu-item" id="menu-newwindow"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="anzhiyufont anzhiyu-icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="anzhiyufont anzhiyu-icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="anzhiyufont anzhiyu-icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="anzhiyufont anzhiyu-icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="anzhiyufont anzhiyu-icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-playlist" onclick="window.open(&quot;https://y.qq.com/n/ryqq/playlist/8802438608&quot;, &quot;_blank&quot;);" style="display: none;"><i class="anzhiyufont anzhiyu-icon-radio"></i><span>查看所有歌曲</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制歌名</span></div></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="anzhiyufont anzhiyu-icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="anzhiyufont anzhiyu-icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item" id="menu-copy" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制地址</span></a><a class="rightMenu-item" id="menu-commentBarrage" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-message"></i><span class="menu-commentBarrage-text">关闭热评</span></a><a class="rightMenu-item" id="menu-darkmode" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span class="menu-darkmode-text">深色模式</span></a><a class="rightMenu-item" id="menu-translate" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-language"></i><span>轉為繁體</span></a></div></div><div id="rightmenu-mask"></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.cbd.int/instant.page@5.2.0/instantpage.js" type="module"></script><script src="https://cdn.cbd.int/vanilla-lazyload@17.8.5/dist/lazyload.iife.min.js"></script><script src="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.js"></script><canvas id="universe"></canvas><script async src="https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/dark/dark.js"></script><script>// 消除控制台打印
-var HoldLog = console.log;
-console.log = function () {};
-let now1 = new Date();
-queueMicrotask(() => {
-  const Log = function () {
-    HoldLog.apply(console, arguments);
-  }; //在恢复前输出日志
-  const grt = new Date("04/01/2021 00:00:00"); //此处修改你的建站时间或者网站上线时间
-  now1.setTime(now1.getTime() + 250);
-  const days = (now1 - grt) / 1000 / 60 / 60 / 24;
-  const dnum = Math.floor(days);
-  const ascll = [
-    `欢迎使用安知鱼!`,
-    `生活明朗, 万物可爱`,
-    `
-        
-       █████╗ ███╗   ██╗███████╗██╗  ██╗██╗██╗   ██╗██╗   ██╗
-      ██╔══██╗████╗  ██║╚══███╔╝██║  ██║██║╚██╗ ██╔╝██║   ██║
-      ███████║██╔██╗ ██║  ███╔╝ ███████║██║ ╚████╔╝ ██║   ██║
-      ██╔══██║██║╚██╗██║ ███╔╝  ██╔══██║██║  ╚██╔╝  ██║   ██║
-      ██║  ██║██║ ╚████║███████╗██║  ██║██║   ██║   ╚██████╔╝
-      ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝
-        
-        `,
-    "已上线",
-    dnum,
-    "天",
-    "©2020 By 安知鱼 V1.6.12",
-  ];
-  const ascll2 = [`NCC2-036`, `调用前置摄像头拍照成功，识别为【小笨蛋】.`, `Photo captured: `, `🤪`];
-
-  setTimeout(
-    Log.bind(
-      console,
-      `\n%c${ascll[0]} %c ${ascll[1]} %c ${ascll[2]} %c${ascll[3]}%c ${ascll[4]}%c ${ascll[5]}\n\n%c ${ascll[6]}\n`,
-      "color:#425AEF",
-      "",
-      "color:#425AEF",
-      "color:#425AEF",
-      "",
-      "color:#425AEF",
-      ""
-    )
-  );
-  setTimeout(
-    Log.bind(
-      console,
-      `%c ${ascll2[0]} %c ${ascll2[1]} %c \n${ascll2[2]} %c\n${ascll2[3]}\n`,
-      "color:white; background-color:#4fd953",
-      "",
-      "",
-      'background:url("https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/tinggge.gif") no-repeat;font-size:450%'
-    )
-  );
-
-  setTimeout(Log.bind(console, "%c WELCOME %c 你好，小笨蛋.", "color:white; background-color:#4f90d9", ""));
-
-  setTimeout(
-    console.warn.bind(
-      console,
-      "%c ⚡ Powered by 安知鱼 %c 你正在访问 symwssy 的博客.",
-      "color:white; background-color:#f0ad4e",
-      ""
-    )
-  );
-
-  setTimeout(Log.bind(console, "%c W23-12 %c 你已打开控制台.", "color:white; background-color:#4f90d9", ""));
-
-  setTimeout(
-    console.warn.bind(console, "%c S013-782 %c 你现在正处于监控中.", "color:white; background-color:#d9534f", "")
-  );
-});</script><script async src="/anzhiyu/random.js"></script><div class="js-pjax"><script>(() => {
-  const peopleScript = "/js/anzhiyu/people.js";
-  const peopleLoaded = Array.from(document.querySelectorAll("script")).some(s => s.src === peopleScript || s.src === new URL(peopleScript, location.origin).href);
-  if (peopleLoaded) return;
-  if (typeof gsap === "object") {
-    getScript(peopleScript, {defer:true})
-  } else {
-    getScript("https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/gsap/gsap.min.js").then(()=>{
-      getScript(peopleScript, {defer:true})
-    });
-  }
-})();</script><input type="hidden" name="page-type" id="page-type" value="anzhiyu"></div><script>var visitorMail = "";
-</script><script async data-pjax src="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/waterfall/waterfall.js"></script><script src="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/qrcodejs/1.0.0/qrcode.min.js"></script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.9/icon/ali_iconfont_css.css"><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script id="click-heart" src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/click-heart.min.js" async="async" mobile="true"></script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.cbd.int/anzhiyu-blog-static@1.0.1/js/APlayer.min.js"></script><script src="https://cdn.cbd.int/hexo-anzhiyu-music@1.0.1/assets/js/Meting2.min.js"></script><script src="https://cdn.cbd.int/pjax@0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
-var pjax = new Pjax({
-  elements: 'a:not([target="_blank"])',
-  selectors: pjaxSelectors,
-  cacheBust: false,
-  analytics: false,
-  scrollRestoration: false
-})
-
-document.addEventListener('pjax:send', function () {
-  // removeEventListener scroll 
-  anzhiyu.removeGlobalFnEvent('pjax')
-  anzhiyu.removeGlobalFnEvent('themeChange')
-
-  document.getElementById('rightside').classList.remove('rightside-show')
-  
-  if (window.aplayers) {
-    for (let i = 0; i < window.aplayers.length; i++) {
-      if (!window.aplayers[i].options.fixed) {
-        window.aplayers[i].destroy()
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
       }
-    }
-  }
 
-  typeof typed === 'object' && typed.destroy()
+      function updateClock() {
+        const el = document.getElementById("liveClock");
+        if (!el) return;
+        try {
+          const fmt = new Intl.DateTimeFormat("zh-CN", {
+            hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Shanghai"
+          }).format(new Date());
+          el.textContent = `HK / BJ · ${fmt}`;
+        } catch {
+          el.textContent = "HK / BJ · LIVE";
+        }
+      }
 
-  //reset readmode
-  const $bodyClassList = document.body.classList
-  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
-})
+      function buildCompactCover(p) {
+        if (p.id === "project-12345") {
+          return `
+            <div class="cover-media" aria-hidden="true">
+              <img src="./assets/images/cover-12345.jpg" alt="" class="cover-art-img" loading="lazy" />
+            </div>
+          `;
+        }
+        if (p.id === "project-deadstop") {
+          return `
+            <div class="cover-media" aria-hidden="true">
+              <svg class="cover-art-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="dsSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#14111A" />
+                    <stop offset="56%" stop-color="#291822" />
+                    <stop offset="100%" stop-color="#4A2118" />
+                  </linearGradient>
+                  <radialGradient id="dsSun" cx="50%" cy="52%" r="48%">
+                    <stop offset="0%" stop-color="#FB923C" stop-opacity="0.72" />
+                    <stop offset="55%" stop-color="#EA580C" stop-opacity="0.24" />
+                    <stop offset="100%" stop-color="#EA580C" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="dsArc" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.9" />
+                    <stop offset="100%" stop-color="#67E8F9" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#dsSky)" />
+                <circle cx="330" cy="185" r="190" fill="url(#dsSun)" />
+                <path d="M0 245 L95 190 L180 220 L275 182 L390 218 L510 176 L640 224 L640 360 L0 360 Z" fill="#18121B" opacity="0.88" />
+                <rect x="0" y="256" width="640" height="104" fill="#120F17" />
+                <path d="M180 360 L292 256 L348 256 L460 360 Z" fill="#1D1724" />
+                <line x1="320" y1="264" x2="320" y2="350" stroke="#FB923C" stroke-width="3" stroke-dasharray="14 14" opacity="0.55" />
+                <!-- Fortified Roadside Convenience Store -->
+                <g transform="translate(178,128)">
+                  <rect x="16" y="42" width="252" height="92" rx="6" fill="#1C1924" stroke="#473A4A" stroke-width="2" />
+                  <rect x="6" y="28" width="272" height="18" rx="4" fill="#2A2232" stroke="#FB923C" stroke-width="1.5" />
+                  <rect x="28" y="58" width="128" height="58" rx="4" fill="#FB923C" opacity="0.22" stroke="#FDBA74" stroke-width="1.6" />
+                  <rect x="34" y="64" width="116" height="46" rx="2" fill="#FDBA74" opacity="0.72" />
+                  <g stroke="#2B1914" stroke-width="2" opacity="0.55">
+                    <line x1="72" y1="64" x2="72" y2="110" />
+                    <line x1="112" y1="64" x2="112" y2="110" />
+                    <line x1="34" y1="86" x2="150" y2="86" />
+                  </g>
+                  <rect x="172" y="58" width="76" height="76" rx="3" fill="#241D2B" stroke="#52465B" stroke-width="1.5" />
+                  <g stroke="#3F3448" stroke-width="2">
+                    <line x1="178" y1="70" x2="242" y2="70" />
+                    <line x1="178" y1="82" x2="242" y2="82" />
+                    <line x1="178" y1="94" x2="242" y2="94" />
+                    <line x1="178" y1="106" x2="242" y2="106" />
+                  </g>
+                  <!-- Rooftop Arc Turret -->
+                  <rect x="208" y="8" width="34" height="20" rx="4" fill="#2D283A" stroke="#67E8F9" stroke-width="1.5" />
+                  <circle cx="225" cy="10" r="24" fill="url(#dsArc)" />
+                  <circle cx="225" cy="10" r="5" fill="#A5F3FC" />
+                </g>
+                <!-- Warm Neon Reflection on Wet Asphalt -->
+                <ellipse cx="272" cy="286" rx="92" ry="12" fill="#FB923C" opacity="0.24" />
+                <ellipse cx="404" cy="278" rx="44" ry="7" fill="#67E8F9" opacity="0.18" />
+              </svg>
+            </div>
+          `;
+        }
+        if (p.id === "project-canvas") {
+          return `
+            <div class="cover-media" aria-hidden="true">
+              <svg class="cover-art-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="cvBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#F6F3FF" />
+                    <stop offset="55%" stop-color="#ECE7FE" />
+                    <stop offset="100%" stop-color="#E7ECFF" />
+                  </linearGradient>
+                  <pattern id="cvDots" width="22" height="22" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1.2" fill="#7C3AED" opacity="0.22" />
+                  </pattern>
+                  <linearGradient id="cvCard1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.88" />
+                    <stop offset="100%" stop-color="#6366F1" stop-opacity="0.72" />
+                  </linearGradient>
+                  <linearGradient id="cvOrb" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.75" />
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#cvBg)" />
+                <rect width="640" height="360" fill="url(#cvDots)" />
+                <circle cx="480" cy="100" r="110" fill="#A78BFA" opacity="0.16" />
+                <circle cx="170" cy="270" r="95" fill="#6366F1" opacity="0.12" />
+                <!-- Selected Rounded Plate with Transform Handles -->
+                <g transform="translate(152,118) rotate(-5 110 70)">
+                  <rect x="8" y="14" width="204" height="128" rx="18" fill="#4C1D95" opacity="0.12" />
+                  <rect x="0" y="0" width="204" height="128" rx="18" fill="url(#cvCard1)" stroke="#FFFFFF" stroke-width="2" />
+                  <rect x="-8" y="-8" width="220" height="144" rx="4" fill="none" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="6 5" />
+                  <line x1="102" y1="-8" x2="102" y2="-32" stroke="#7C3AED" stroke-width="1.6" />
+                  <circle cx="102" cy="-36" r="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+                  <rect x="-13" y="-13" width="10" height="10" rx="2.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+                  <rect x="207" y="-13" width="10" height="10" rx="2.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+                  <rect x="-13" y="131" width="10" height="10" rx="2.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+                  <rect x="207" y="131" width="10" height="10" rx="2.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+                  <rect x="207" y="59" width="10" height="10" rx="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2" />
+                </g>
+                <!-- Stretched Circle / Glass Orb -->
+                <g transform="translate(415,155)">
+                  <ellipse cx="48" cy="108" rx="56" ry="14" fill="#4C1D95" opacity="0.1" />
+                  <ellipse cx="48" cy="48" rx="68" ry="52" fill="url(#cvOrb)" stroke="#FFFFFF" stroke-width="2" />
+                  <ellipse cx="26" cy="28" rx="24" ry="14" fill="#FFFFFF" opacity="0.34" transform="rotate(-18 26 28)" />
+                </g>
+                <path d="M358 178 C384 178, 386 196, 412 196" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 5" opacity="0.7" />
+              </svg>
+            </div>
+          `;
+        }
+        return `
+          <div class="cover-media" aria-hidden="true">
+            <svg class="cover-art-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="mmBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ECFDF5" />
+                  <stop offset="55%" stop-color="#D7F7EC" />
+                  <stop offset="100%" stop-color="#E6FFFA" />
+                </linearGradient>
+                <linearGradient id="mmTray" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#CCFBF1" stop-opacity="0.88" />
+                </linearGradient>
+                <linearGradient id="mmPin" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#14B8A6" />
+                  <stop offset="100%" stop-color="#0F766E" />
+                </linearGradient>
+              </defs>
+              <rect width="640" height="360" fill="url(#mmBg)" />
+              <circle cx="510" cy="86" r="108" fill="#2DD4BF" opacity="0.16" />
+              <circle cx="130" cy="280" r="96" fill="#0D9488" opacity="0.1" />
+              <!-- Minimalist Organizer Tray -->
+              <g transform="translate(132,126)">
+                <rect x="12" y="20" width="368" height="156" rx="28" fill="#0F766E" opacity="0.1" />
+                <rect x="0" y="0" width="368" height="156" rx="28" fill="url(#mmTray)" stroke="#FFFFFF" stroke-width="2.5" />
+                <!-- Passport Sleeve -->
+                <rect x="28" y="34" width="96" height="88" rx="14" fill="#F05D42" opacity="0.86" />
+                <circle cx="76" cy="74" r="18" fill="none" stroke="#FFF7ED" stroke-width="2.5" opacity="0.85" />
+                <line x1="56" y1="104" x2="96" y2="104" stroke="#FFF7ED" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+                <!-- Stylized Brass Key -->
+                <g transform="translate(154,54)">
+                  <circle cx="24" cy="24" r="18" fill="none" stroke="#D97706" stroke-width="6" />
+                  <line x1="42" y1="24" x2="96" y2="24" stroke="#D97706" stroke-width="6" stroke-linecap="round" />
+                  <line x1="74" y1="24" x2="74" y2="39" stroke="#D97706" stroke-width="5" stroke-linecap="round" />
+                  <line x1="88" y1="24" x2="88" y2="36" stroke="#D97706" stroke-width="5" stroke-linecap="round" />
+                </g>
+                <!-- Mini Camera -->
+                <g transform="translate(274,46)">
+                  <rect x="0" y="10" width="66" height="50" rx="12" fill="#0D9488" opacity="0.9" />
+                  <rect x="14" y="2" width="22" height="10" rx="4" fill="#0D9488" opacity="0.9" />
+                  <circle cx="33" cy="35" r="15" fill="#CCFBF1" stroke="#FFFFFF" stroke-width="3" />
+                  <circle cx="33" cy="35" r="6" fill="#0F766E" />
+                </g>
+              </g>
+              <!-- Floating Luminous Location Pin -->
+              <g transform="translate(302,64)">
+                <ellipse cx="18" cy="76" rx="22" ry="6" fill="#0D9488" opacity="0.22" />
+                <path d="M18 0 C8 0 0 8 0 18 C0 32 18 52 18 52 C18 52 36 32 36 18 C36 8 28 0 18 0 Z" fill="url(#mmPin)" />
+                <circle cx="18" cy="18" r="7" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+        `;
+      }
 
-document.addEventListener('pjax:complete', function () {
-  window.refreshFn()
+      function renderHero() {
+        const { profile } = DATA;
+        document.getElementById("brandName").textContent = `${profile.name}®`;
+        document.getElementById("heroEmailText").textContent = profile.email;
+        document.getElementById("heroCopyEmailBtn").addEventListener("click", copyEmail);
 
-  document.querySelectorAll('script[data-pjax]').forEach(item => {
-    const newScript = document.createElement('script')
-    const content = item.text || item.textContent || item.innerHTML || ""
-    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
-    newScript.appendChild(document.createTextNode(content))
-    item.parentNode.replaceChild(newScript, item)
-  })
+        // Action pills fade in + slide up 400ms after load (independent of typewriter)
+        const pills = document.getElementById("heroPills");
+        setTimeout(() => { if (pills) pills.classList.add("visible"); }, 400);
 
-  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+        // Typewriter effect (startDelay: 600ms, speed: 38ms/char, blinking cursor disappears when done)
+        const text = "很高兴你路过这里。好品味总会不期而遇——今天想先看看哪个作品？";
+        const outEl = document.getElementById("typewriterText");
+        const cursorEl = document.getElementById("typewriterCursor");
+        let i = 0;
+        setTimeout(() => {
+          const timer = setInterval(() => {
+            i++;
+            outEl.textContent = text.slice(0, i);
+            if (i >= text.length) {
+              clearInterval(timer);
+              if (cursorEl) cursorEl.classList.add("done");
+            }
+          }, 38);
+        }, 600);
 
-  typeof panguInit === 'function' && panguInit()
+        // Mouse-scrub horizontal parallax & studio rim-light interaction on Capybara hero
+        const motionEl = document.getElementById("capyMotion");
+        const spotEl = document.getElementById("capySpotlight");
+        const heroEl = document.getElementById("heroStage");
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (motionEl && heroEl && !reduceMotion) {
+          let prevX = null;
+          let targetProg = 0; // clamped in [-1, 1]
+          let currentProg = 0;
+          let targetY = 0;
+          let currentY = 0;
+          const SENSITIVITY = 0.8;
 
-  // google analytics
-  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+          window.addEventListener("mousemove", e => {
+            if (prevX !== null) {
+              const delta = e.clientX - prevX;
+              targetProg += (delta / Math.max(window.innerWidth, 1)) * SENSITIVITY * 2.4;
+              targetProg = Math.max(-1, Math.min(1, targetProg));
+            }
+            prevX = e.clientX;
+            targetY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+            if (spotEl) {
+              const pctX = (e.clientX / Math.max(window.innerWidth, 1)) * 100;
+              const pctY = (e.clientY / Math.max(window.innerHeight, 1)) * 100;
+              spotEl.style.setProperty("--sx", `${pctX.toFixed(1)}%`);
+              spotEl.style.setProperty("--sy", `${pctY.toFixed(1)}%`);
+            }
+          }, { passive: true });
 
-  // baidu analytics
-  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+          function tick() {
+            currentProg += (targetProg - currentProg) * 0.085;
+            currentY += (targetY - currentY) * 0.085;
+            const shiftX = -currentProg * 28;
+            const shiftY = -currentY * 10;
+            const rotY = currentProg * 2.4;
+            const scale = 1.07 + Math.abs(currentProg) * 0.025;
+            motionEl.style.transform = `perspective(1200px) translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
 
-  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+        // Fixed navbar transitions from transparent over dark capybara hero to frosted bar below hero
+        const siteNav = document.getElementById("siteNav");
+        function updateNavState() {
+          if (!siteNav || !heroEl) return;
+          const threshold = Math.max(heroEl.offsetHeight - 88, 120);
+          siteNav.classList.toggle("scrolled", window.scrollY > threshold);
+        }
+        window.addEventListener("scroll", updateNavState, { passive: true });
+        window.addEventListener("resize", updateNavState, { passive: true });
+        updateNavState();
+      }
 
-  // prismjs
-  typeof Prism === 'object' && Prism.highlightAll()
-})
+      function renderVibeCoding() {
+        const container = document.getElementById("vcContainer");
+        container.innerHTML = DATA.vibeCodingProjects.map(p => {
+          const detailUrl = `./project.html?id=${encodeURIComponent(p.id)}`;
+          const hasDemo = p.demoUrl && p.demoUrl !== "#";
+          const coreClass = p.featured ? " is-core" : "";
+          const corePill = p.featured ? `<span class="core-pill">★ 核心项目</span>` : "";
+          return `
+            <article class="spotlight-card project-tile${coreClass} reveal" id="${p.id}" data-vc-category="${p.category}" data-tone="${p.tone}" data-featured="${p.featured ? "true" : "false"}">
+              <a class="tile-cover" href="${detailUrl}" data-tone="${p.tone}" aria-label="查看 ${escapeHtml(p.title)} 详情">
+                <div class="tile-cover-top">
+                  <div class="cover-badges">
+                    <span class="cover-badge">${p.index} · ${escapeHtml(p.categoryLabel)}</span>
+                    ${corePill}
+                  </div>
+                  <span class="cover-enter">详情与试玩 →</span>
+                </div>
+                ${buildCompactCover(p)}
+              </a>
+              <div class="tile-body">
+                <div>
+                  <a href="${detailUrl}">
+                    <h3 class="tile-title">${escapeHtml(p.title)}</h3>
+                  </a>
+                  <p class="tile-brief">${escapeHtml(p.brief)}</p>
+                  <div class="tile-meta-line">${escapeHtml(p.badgeMetric)}</div>
+                  <div class="tech-row">
+                    ${p.tech.slice(0, 4).map(t => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}
+                  </div>
+                </div>
+                <div class="tile-actions">
+                  <a class="tile-detail-link" href="${detailUrl}">
+                    <span>进入详细介绍</span>
+                    <span class="arrow-nudge">→</span>
+                  </a>
+                  ${hasDemo ? `<a class="btn btn-primary btn-sm" href="${p.demoUrl}" target="_blank" rel="noopener">在线演示 ↗</a>` : `<span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(p.year)}</span>`}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
 
-document.addEventListener('pjax:error', e => {
-  if (e.request.status === 404) {
-    pjax.loadUrl('/404.html')
-  }
-})</script><script charset="UTF-8" src="https://cdn.cbd.int/anzhiyu-theme-static@1.1.5/accesskey/accesskey.js"></script></div><div id="popup-window"><div class="popup-window-title">通知</div><div class="popup-window-divider"></div><div class="popup-window-content"><div class="popup-tip">你好呀</div><div class="popup-link"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i></div></div></div></body></html>
+        document.getElementById("vcPrinciples").innerHTML = DATA.vibePrinciples.map(item => `
+          <div class="principle-cell">
+            <span class="principle-num">${escapeHtml(item.num)}</span>
+            <div>
+              <h3 class="principle-title">${escapeHtml(item.title)}</h3>
+              <p class="principle-desc">${escapeHtml(item.desc)}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function renderInternship() {
+        const { internships, internshipTakeaways, internshipNotes } = DATA;
+        document.getElementById("internshipLedger").innerHTML = internships.map(item => {
+          const detailUrl = `./internship.html?id=${encodeURIComponent(item.id)}`;
+          return `
+            <div class="ledger-item">
+              <div class="ledger-period">${escapeHtml(item.period)}</div>
+              <div>
+                <a class="ledger-title-link" href="${detailUrl}">
+                  <h4 class="ledger-role">${escapeHtml(item.role)}</h4>
+                </a>
+                <div class="ledger-org">
+                  <span>${escapeHtml(item.org)}</span>
+                  ${item.stageBadge ? `<span class="ledger-stage">${escapeHtml(item.stageBadge)}</span>` : ""}
+                </div>
+                <p class="ledger-summary">${escapeHtml(item.summary)}</p>
+                ${item.outcomes && item.outcomes.length ? `
+                  <div class="outcome-row">
+                    ${item.outcomes.map(o => `<span class="outcome-chip">${escapeHtml(o)}</span>`).join("")}
+                  </div>
+                ` : ""}
+                <div class="tech-row">
+                  ${item.tags.map(t => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}
+                </div>
+                <div class="ledger-foot">
+                  <a class="ledger-detail-btn" href="${detailUrl}">
+                    <span>查看 WHY / HOW / WHAT 复盘</span>
+                    <span class="arrow-nudge">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("internshipMetrics").innerHTML = internshipTakeaways.map(m => `
+          <div class="takeaway-cell">
+            <div class="takeaway-val">${escapeHtml(m.value)}</div>
+            <div class="takeaway-lbl">${escapeHtml(m.label)}</div>
+          </div>
+        `).join("");
+
+        document.getElementById("internshipNotesList").innerHTML = internshipNotes.map(n => `
+          <button class="note-row" type="button" data-open-intern="${n.id}">
+            <span class="note-idx">${escapeHtml(n.index)}</span>
+            <div>
+              <h4 class="note-title">${escapeHtml(n.title)}</h4>
+              <p class="note-excerpt">${escapeHtml(n.excerpt)}</p>
+            </div>
+            <span class="note-right">
+              <span>${escapeHtml(n.tag)}</span>
+              <span class="arrow-nudge">→</span>
+            </span>
+          </button>
+        `).join("");
+      }
+
+      function renderExtensions() {
+        const { extensionHighlights, extensionNotes, extensionNow } = DATA;
+        document.getElementById("extHighlightsGrid").innerHTML = extensionHighlights.map(card => `
+          <div class="spotlight-card ext-card ${card.variant}">
+            <div>
+              <div class="ext-top">
+                <span class="ext-badge ${card.badgeClass}">${escapeHtml(card.badge)}</span>
+                <span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(card.kpiSub)}</span>
+              </div>
+              <div class="ext-kpi ${card.kpiClass}">${escapeHtml(card.kpi)}</div>
+              <h3 class="ext-title">${escapeHtml(card.title)}</h3>
+              <p class="ext-desc">${escapeHtml(card.desc)}</p>
+            </div>
+            <div class="ext-pills">
+              ${card.pills.map(p => `<span class="tech-chip">${escapeHtml(p)}</span>`).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        document.getElementById("extNotesList").innerHTML = extensionNotes.map(n => `
+          <button class="note-row" type="button" data-open-ext="${n.id}">
+            <span class="note-idx">${escapeHtml(n.index)}</span>
+            <div>
+              <h4 class="note-title">${escapeHtml(n.title)}</h4>
+              <p class="note-excerpt">${escapeHtml(n.excerpt)}</p>
+            </div>
+            <span class="note-right">
+              <span>${escapeHtml(n.tag)}</span>
+              <span class="arrow-nudge">→</span>
+            </span>
+          </button>
+        `).join("");
+
+        document.getElementById("extNowList").innerHTML = extensionNow.map(item => `
+          <div class="now-item">
+            <strong>${escapeHtml(item.title)}</strong>
+            ${escapeHtml(item.text)}
+          </div>
+        `).join("");
+      }
+
+      function renderAboutFooter() {
+        const { profile } = DATA;
+        document.getElementById("aboutBio").textContent = profile.aboutBio;
+        document.getElementById("aboutQuote").textContent = `“${profile.quote}”`;
+        document.getElementById("eduList").innerHTML = profile.education.map(e => `
+          <div class="edu-row">
+            <span>${escapeHtml(e.school)}</span>
+            <span>${escapeHtml(e.period)}</span>
+          </div>
+        `).join("");
+
+        const skillGroupsEl = document.getElementById("skillGroups");
+        if (skillGroupsEl && profile.skills) {
+          skillGroupsEl.innerHTML = profile.skills.map(g => `
+            <div class="skill-group-row">
+              <span class="skill-group-lbl">${escapeHtml(g.group)}</span>
+              <div class="tech-row">
+                ${g.items.map(s => `<span class="tech-chip">${escapeHtml(s)}</span>`).join("")}
+              </div>
+            </div>
+          `).join("");
+        }
+
+        const socialBtns = profile.socials.map(s => `
+          <a class="btn btn-ghost btn-sm" href="${s.url}" target="_blank" rel="noopener">${escapeHtml(s.label)}</a>
+        `).join("");
+
+        document.getElementById("contactActions").innerHTML = `
+          <button class="btn btn-primary btn-sm" id="copyEmailBtn" type="button">复制联系邮箱</button>
+          ${socialBtns}
+        `;
+        document.getElementById("copyEmailBtn").addEventListener("click", copyEmail);
+        document.getElementById("footerCopy").textContent = `© 2026 ${profile.name} · 个人作品集`;
+      }
+
+      async function copyEmail() {
+        const email = DATA.profile.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          showToast(`已复制邮箱：${email}`);
+        } catch {
+          showToast(`联系邮箱：${email}`);
+        }
+      }
+
+      /* --- Note Reading Modal --- */
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalContent = document.getElementById("modalContent");
+
+      function openNoteModal(item, prefix) {
+        if (!item) return;
+        closeCmdPalette();
+        modalContent.innerHTML = `
+          <div class="modal-eyebrow">${escapeHtml(prefix)} · ${escapeHtml(item.tag)} · ${escapeHtml(item.date)}</div>
+          <h3 class="modal-title" id="modalTitle">${escapeHtml(item.title)}</h3>
+          <p class="modal-lead">${escapeHtml(item.excerpt)}</p>
+          <div class="modal-sec">
+            ${item.body.map(para => `<p>${escapeHtml(para)}</p>`).join("")}
+          </div>
+        `;
+        modalBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+
+      /* --- Command Palette (⌘K) --- */
+      const cmdBackdrop = document.getElementById("cmdBackdrop");
+      const cmdInput = document.getElementById("cmdInput");
+      const cmdList = document.getElementById("cmdList");
+      let cmdSelectedIdx = 0;
+      let cmdFiltered = [];
+
+      function buildCommandItems() {
+        return [
+          { group: "模块导航", label: "01 · Vibe Coding", sub: "项目概览", run: () => jumpTo("#vibecoding") },
+          { group: "模块导航", label: "02 · 实习小结", sub: "实践档案与复盘", run: () => jumpTo("#internship") },
+          { group: "模块导航", label: "03 · 延展", sub: "创作收益 10W+ / 知识小红书", run: () => jumpTo("#extensions") },
+          { group: "模块导航", label: "关于司宇萌", sub: "教育背景与联系", run: () => jumpTo("#about") },
+          ...DATA.vibeCodingProjects.map(p => ({
+            group: "项目详情页",
+            label: `打开详情页：${p.title}`,
+            sub: `${p.featured ? "核心项目 · " : ""}${p.categoryLabel} →`,
+            run: () => { window.location.href = `./project.html?id=${encodeURIComponent(p.id)}`; }
+          })),
+          ...DATA.internships.map(i => ({
+            group: "实习脱敏复盘页",
+            label: `打开实习复盘：${i.org} · ${i.shortTitle}`,
+            sub: `${i.period} →`,
+            run: () => { window.location.href = `./internship.html?id=${encodeURIComponent(i.id)}`; }
+          })),
+          { group: "外部演示", label: "打开 12345 政务热线在线演示 ↗", sub: "symwssy.github.io/12345-demo", run: () => window.open("https://symwssy.github.io/12345-demo", "_blank", "noopener") },
+          { group: "外部演示", label: "打开 Canvas Platform 画布在线演示 ↗", sub: "d1rection.github.io/canvas-platform", run: () => window.open("https://d1rection.github.io/canvas-platform/", "_blank", "noopener") },
+          ...DATA.internshipNotes.map(n => ({
+            group: "复盘与延展笔记",
+            label: `实习小结：${n.title}`,
+            sub: n.tag,
+            run: () => openNoteModal(n, "实习小结")
+          })),
+          ...DATA.extensionNotes.map(e => ({
+            group: "复盘与延展笔记",
+            label: `延展：${e.title}`,
+            sub: e.tag,
+            run: () => openNoteModal(e, "延展")
+          })),
+          { group: "快捷操作", label: "切换日间 / 夜间主题", sub: "快捷键 T", run: () => toggleTheme() },
+          { group: "快捷操作", label: "复制联系邮箱", sub: DATA.profile.email, run: () => copyEmail() }
+        ];
+      }
+
+      function jumpTo(selector) {
+        const el = document.querySelector(selector);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function renderCmdList(query = "") {
+        const q = query.trim().toLowerCase();
+        const all = buildCommandItems();
+        cmdFiltered = q ? all.filter(i => `${i.label} ${i.sub} ${i.group}`.toLowerCase().includes(q)) : all;
+        if (cmdSelectedIdx >= cmdFiltered.length) cmdSelectedIdx = 0;
+
+        if (!cmdFiltered.length) {
+          cmdList.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-3);font-size:13px;">未找到匹配条目</div>`;
+          return;
+        }
+
+        let html = "";
+        let lastGroup = "";
+        cmdFiltered.forEach((item, idx) => {
+          if (item.group !== lastGroup) {
+            html += `<div class="cmd-group-lbl">${escapeHtml(item.group)}</div>`;
+            lastGroup = item.group;
+          }
+          html += `
+            <button class="cmd-item ${idx === cmdSelectedIdx ? "selected" : ""}" data-cmd-idx="${idx}" type="button">
+              <span>${escapeHtml(item.label)}</span>
+              <span class="cmd-item-sub">${escapeHtml(item.sub)}</span>
+            </button>
+          `;
+        });
+        cmdList.innerHTML = html;
+        cmdList.querySelectorAll("[data-cmd-idx]").forEach(btn => {
+          btn.addEventListener("click", () => executeCmd(Number(btn.dataset.cmdIdx)));
+          btn.addEventListener("mouseenter", () => {
+            cmdSelectedIdx = Number(btn.dataset.cmdIdx);
+            cmdList.querySelectorAll("[data-cmd-idx]").forEach((b, i) => b.classList.toggle("selected", i === cmdSelectedIdx));
+          });
+        });
+      }
+
+      function executeCmd(idx) {
+        const item = cmdFiltered[idx];
+        if (!item) return;
+        closeCmdPalette();
+        item.run();
+      }
+
+      function openCmdPalette() {
+        closeModal();
+        cmdBackdrop.classList.add("open");
+        cmdInput.value = "";
+        cmdSelectedIdx = 0;
+        renderCmdList("");
+        setTimeout(() => cmdInput.focus(), 20);
+      }
+
+      function closeCmdPalette() {
+        cmdBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("cmdOpenBtn").addEventListener("click", openCmdPalette);
+      const heroCmdBtn = document.getElementById("heroCmdBtn");
+      if (heroCmdBtn) heroCmdBtn.addEventListener("click", openCmdPalette);
+      cmdBackdrop.addEventListener("click", e => { if (e.target === cmdBackdrop) closeCmdPalette(); });
+      cmdInput.addEventListener("input", () => { cmdSelectedIdx = 0; renderCmdList(cmdInput.value); });
+      cmdInput.addEventListener("keydown", e => {
+        if (!cmdFiltered.length) return;
+        if (e.key === "ArrowDown") { e.preventDefault(); cmdSelectedIdx = (cmdSelectedIdx + 1) % cmdFiltered.length; renderCmdList(cmdInput.value); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); cmdSelectedIdx = (cmdSelectedIdx - 1 + cmdFiltered.length) % cmdFiltered.length; renderCmdList(cmdInput.value); }
+        else if (e.key === "Enter") { e.preventDefault(); executeCmd(cmdSelectedIdx); }
+      });
+
+      /* --- Filters, Theme, Spotlight & Observers --- */
+      document.querySelectorAll("#vcFilters .filter-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll("#vcFilters .filter-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          const filter = pill.dataset.vcFilter;
+          document.querySelectorAll("#vcContainer .project-tile").forEach(card => {
+            const match = filter === "all" || card.dataset.vcCategory === filter;
+            card.classList.toggle("hidden", !match);
+          });
+        });
+      });
+
+      const themeIcon = document.getElementById("themeIcon");
+      function setTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeIcon.textContent = theme === "dark" ? "☀" : "◐";
+        try { localStorage.setItem("portfolio-theme", theme); } catch {}
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        setTheme(current === "dark" ? "light" : "dark");
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+      function syncTheme() {
+        try {
+          const value = localStorage.getItem("portfolio-theme");
+          if (value === "dark" || value === "light") setTheme(value);
+        } catch {}
+      }
+      window.addEventListener("pageshow", syncTheme);
+      window.addEventListener("storage", e => {
+        if (e.key === "portfolio-theme") syncTheme();
+      });
+
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      function setMobileMenu(open) {
+        mobileDrawer.classList.toggle("open", open);
+        mobileMenuBtn.classList.toggle("open", open);
+        mobileMenuBtn.setAttribute("aria-expanded", String(open));
+        mobileDrawer.setAttribute("aria-hidden", String(!open));
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+      mobileMenuBtn.addEventListener("click", () => setMobileMenu(!mobileDrawer.classList.contains("open")));
+      mobileDrawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMobileMenu(false)));
+
+      document.addEventListener("keydown", e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (cmdBackdrop.classList.contains("open")) closeCmdPalette();
+          else openCmdPalette();
+          return;
+        }
+        if (e.key === "Escape") {
+          if (mobileDrawer.classList.contains("open")) setMobileMenu(false);
+          if (cmdBackdrop.classList.contains("open")) closeCmdPalette();
+          if (modalBackdrop.classList.contains("open")) closeModal();
+          return;
+        }
+        const tag = (e.target && e.target.tagName) || "";
+        if (e.key.toLowerCase() === "t" && tag !== "INPUT" && tag !== "TEXTAREA" && !e.metaKey && !e.ctrlKey) {
+          toggleTheme();
+        }
+      });
+
+      function wireSpotlightHover() {
+        document.querySelectorAll(".spotlight-card").forEach(card => {
+          card.addEventListener("pointermove", e => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+            card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      function initObservers() {
+        const revealEls = Array.from(document.querySelectorAll(".reveal"));
+        if ("IntersectionObserver" in window) {
+          const revObs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) { entry.target.classList.add("in"); revObs.unobserve(entry.target); }
+            });
+          }, { threshold: 0.08 });
+          revealEls.forEach(el => revObs.observe(el));
+        } else {
+          revealEls.forEach(el => el.classList.add("in"));
+        }
+
+        const navLinks = Array.from(document.querySelectorAll(".mf-links .mf-link"));
+        const sections = ["vibecoding", "internship", "extensions", "about"]
+          .map(id => document.getElementById(id))
+          .filter(Boolean);
+
+        if ("IntersectionObserver" in window) {
+          const spy = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === `#${entry.target.id}`));
+              }
+            });
+          }, { rootMargin: "-32% 0px -58% 0px" });
+          sections.forEach(sec => spy.observe(sec));
+        }
+      }
+
+      (function init() {
+        syncTheme();
+
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        renderHero();
+        renderVibeCoding();
+        renderInternship();
+        renderExtensions();
+        renderAboutFooter();
+
+        document.querySelectorAll("[data-open-intern]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = DATA.internshipNotes.find(x => x.id === btn.dataset.openIntern);
+            openNoteModal(item, "实习小结");
+          });
+        });
+        document.querySelectorAll("[data-open-ext]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = DATA.extensionNotes.find(x => x.id === btn.dataset.openExt);
+            openNoteModal(item, "延展");
+          });
+        });
+
+        wireSpotlightHover();
+        initObservers();
+      })();
+    })();
+  </script>
+</body>
+</html>
