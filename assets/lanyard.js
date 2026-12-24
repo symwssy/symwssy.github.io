@@ -32,8 +32,7 @@ const FACE_WIDTH = 1500;
 
 const FINISHES = {
   glossy: { roughness: 0.38, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, foil: 0, anisotropy: 0 },
-  holoCard: { roughness: 0.34, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, foil: 0.28, anisotropy: 0 },
-  holographic: { roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, foil: 1, anisotropy: 0 },
+  satinPvc: { roughness: 0.50, metalness: 0, clearcoat: 0.22, clearcoatRoughness: 0.24, foil: 0, anisotropy: 0 },
   matte: { roughness: 0.85, metalness: 0, clearcoat: 0, clearcoatRoughness: 0.6, foil: 0, anisotropy: 0 },
   metallic: { roughness: 0.36, metalness: 0.75, clearcoat: 0.5, clearcoatRoughness: 0.18, foil: 0, anisotropy: 0.7 }
 };
@@ -706,7 +705,7 @@ function paintBadgeFrontCanvas(canvas, avatarImg, state) {
   ctx.fillText('12345 演示  ↗', b2X + b2W / 2, btnY + btnH / 2 + 2);
   addZone('demo', b2X, btnY, b2W, btnH);
 
-  // Button 3: Email Copy Pill
+  // Button 3: Email Copy Pill (Crisp drawn copy icon — no missing unicode glyph!)
   const b3X = b2X + b2W + 24;
   const b3W = W - px - b3X;
   ctx.fillStyle = state.copied ? '#0F766E' : '#FFFFFF';
@@ -716,8 +715,31 @@ function paintBadgeFrontCanvas(canvas, avatarImg, state) {
   ctx.lineWidth = 3;
   ctx.stroke();
   ctx.fillStyle = state.copied ? '#FFFFFF' : '#111216';
-  ctx.font = '500 27px "JetBrains Mono", "Inter", monospace';
-  ctx.fillText(state.copied ? 'Copied  ✓' : '18188626327@163.com  ❐', b3X + b3W / 2, btnY + btnH / 2 + 2);
+  ctx.font = '500 26px "JetBrains Mono", "Inter", monospace';
+  if (state.copied) {
+    ctx.textAlign = 'center';
+    ctx.fillText('Copied  ✓', b3X + b3W / 2, btnY + btnH / 2 + 2);
+  } else {
+    ctx.textAlign = 'center';
+    ctx.fillText('18188626327@163.com', b3X + b3W / 2 - 20, btnY + btnH / 2 + 2);
+    // Draw clean overlapping-rectangles copy icon
+    const icX = b3X + b3W - 62;
+    const icY = btnY + btnH / 2 - 12;
+    ctx.strokeStyle = '#111216';
+    ctx.lineWidth = 2.6;
+    roundRectPath(ctx, icX + 7, icY + 7, 16, 16, 3);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(icX + 16, icY + 7);
+    ctx.lineTo(icX + 16, icY + 3);
+    ctx.arcTo(icX + 16, icY, icX + 13, icY, 3);
+    ctx.lineTo(icX + 3, icY);
+    ctx.arcTo(icX, icY, icX, icY + 3, 3);
+    ctx.lineTo(icX, icY + 13);
+    ctx.arcTo(icX, icY + 16, icX + 3, icY + 16, 3);
+    ctx.lineTo(icX + 7, icY + 16);
+    ctx.stroke();
+  }
   addZone('email', b3X, btnY, b3W, btnH);
 
   // 7. Band 6: Dashed Divider + Barcode + Serial + Replay Pill
@@ -770,102 +792,100 @@ function paintBadgeBackCanvas(canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  // Sleek Editorial Back Side of the Creator Pass
+  // Clean Matte-Cream Authentic Physical Studio ID Card Back (Zero holographic clutter)
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#14161D');
-  bg.addColorStop(1, '#1E2230');
+  bg.addColorStop(0, '#FDFCFA');
+  bg.addColorStop(1, '#F3F1EC');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle geometric dot pattern
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-  for (let y = 80; y < H - 60; y += 44) {
-    for (let x = 60; x < W - 60; x += 44) {
-      ctx.beginPath();
-      ctx.arc(x, y, 2, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // Subtle holographic accent border
-  const bGrad = ctx.createLinearGradient(0, 0, W, H);
-  bGrad.addColorStop(0, 'rgba(124, 139, 255, 0.72)');
-  bGrad.addColorStop(0.5, 'rgba(45, 212, 191, 0.55)');
-  bGrad.addColorStop(1, 'rgba(251, 146, 60, 0.78)');
-  ctx.strokeStyle = bGrad;
-  ctx.lineWidth = 5;
-  roundRectPath(ctx, 14, 14, W - 28, H - 28, 58);
+  // Subtle hairline frame
+  ctx.strokeStyle = 'rgba(17, 18, 22, 0.12)';
+  ctx.lineWidth = 4;
+  roundRectPath(ctx, 12, 12, W - 24, H - 24, 60);
   ctx.stroke();
+
+  // Authentic Charcoal Magnetic Stripe across upper band (below the 3D lanyard slot!)
+  ctx.fillStyle = '#181A22';
+  ctx.fillRect(0, 178, W, 118);
 
   const px = 88;
   ctx.textBaseline = 'middle';
-  ctx.textAlign = 'left';
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.56)';
-  ctx.font = '600 25px "JetBrains Mono", monospace';
-  ctx.fillText('SI YUMENG  ·  CREATOR PASS  ·  BACK', px, 152);
 
-  // Big Asterisk + Title
-  ctx.fillStyle = '#FB923C';
-  ctx.font = '400 96px sans-serif';
-  ctx.fillText('✳︎', px, 290);
-
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '600 54px "Noto Sans SC", sans-serif';
-  ctx.fillText('AI 产品边界 × Vibe Coding', px + 106, 292);
-
-  // Quote Block
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
-  roundRectPath(ctx, px, 386, W - px * 2, 232, 30);
-  ctx.fill();
-  ctx.fillStyle = '#7C8BFF';
-  ctx.fillRect(px + 28, 424, 6, 154);
-
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-  ctx.font = '400 32px "Noto Sans SC", sans-serif';
-  ctx.fillText('“严肃 AI 产品要靠业务拆解、评测闭环与安全边界守住下限；', px + 60, 466);
-  ctx.fillText('日常工具要零摩擦；而好游戏与好内容，都在清晰规则里制造', px + 60, 522);
-  ctx.fillText('让人回味的张力。”', px + 60, 578);
-
-  // Core Capability Pills
-  const skills = ['Multi-Agent 路由', '可信 RAG 溯源', '分层评测闭环', 'Vibe Coding 全栈', '10W+ 商业化叙事', '知识小红书运营'];
-  let sx = px;
-  let sy = 696;
-  ctx.font = '500 27px "Noto Sans SC", "JetBrains Mono", sans-serif';
-  skills.forEach(s => {
-    const tw = ctx.measureText(s).width + 58;
-    if (sx + tw > W - px) {
-      sx = px;
-      sy += 82;
-    }
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
-    roundRectPath(ctx, sx, sy - 30, tw, 60, 30);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-    ctx.lineWidth = 2;
+  // Left: Contactless NFC Wave Icon + Pass Type
+  const nfcX = px + 26;
+  const nfcY = 410;
+  ctx.strokeStyle = '#111216';
+  ctx.lineWidth = 4.5;
+  ctx.lineCap = 'round';
+  [18, 32, 46].forEach(r => {
+    ctx.beginPath();
+    ctx.arc(nfcX - 18, nfcY, r, -0.58, 0.58);
     ctx.stroke();
-    ctx.fillStyle = '#F5F6FA';
-    ctx.textAlign = 'center';
-    ctx.fillText(s, sx + tw / 2, sy + 2);
-    ctx.textAlign = 'left';
-    sx += tw + 20;
   });
 
-  // Footer
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(px, H - 150);
-  ctx.lineTo(W - px, H - 150);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#111216';
+  ctx.font = '600 32px "JetBrains Mono", monospace';
+  ctx.fillText('ACCESS PASS · 2026', px + 92, nfcY - 14);
+  ctx.fillStyle = '#787C8A';
+  ctx.font = '500 23px "JetBrains Mono", monospace';
+  ctx.fillText('CITYU CS  /  OUC SE  /  CAPY STUDIO', px + 92, nfcY + 24);
+
+  // Right: Embossed Signature Asterisk Mark
+  ctx.textAlign = 'right';
+  ctx.fillStyle = 'rgba(17, 18, 22, 0.12)';
+  ctx.font = '400 132px sans-serif';
+  ctx.fillText('✳︎', W - px, 424);
+
+  // Signature / Lost-and-Found Strip (Authentic physical badge touch!)
+  const sigY = 560;
+  ctx.fillStyle = '#FFFFFF';
+  roundRectPath(ctx, px, sigY, W - px * 2, 168, 26);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(17, 18, 22, 0.1)';
+  ctx.lineWidth = 2.5;
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-  ctx.font = '500 26px "JetBrains Mono", monospace';
-  ctx.fillText('18188626327@163.com  ·  github.com/symwssy', px, H - 88);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#868A96';
+  ctx.font = '500 21px "JetBrains Mono", monospace';
+  ctx.fillText('AUTHORIZED SIGNATURE', px + 36, sigY + 42);
+
+  ctx.fillStyle = '#111216';
+  ctx.font = 'italic 500 54px "Newsreader", Georgia, serif';
+  ctx.fillText('Si Yumeng', px + 36, sigY + 108);
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#FB923C';
+  ctx.fillStyle = '#EA580C';
   ctx.font = '500 26px "Noto Sans SC", sans-serif';
-  ctx.fillText('点击任意处翻回正面 ↻', W - px, H - 88);
+  ctx.fillText('🍊 司宇萌 2026', W - px - 36, sigY + 108);
+
+  // Playful Lost & Found Notice
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#525560';
+  ctx.font = '400 27px "Noto Sans SC", sans-serif';
+  ctx.fillText('如拾获此工牌，请投喂一颗小橘子并联系持卡人：', px, 828);
+  ctx.fillStyle = '#111216';
+  ctx.font = '600 29px "JetBrains Mono", monospace';
+  ctx.fillText('18188626327@163.com  ·  github.com/symwssy', px, 884);
+
+  // Bottom Hairline + Flip Hint
+  ctx.strokeStyle = 'rgba(17, 18, 22, 0.12)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(px, H - 148);
+  ctx.lineTo(W - px, H - 148);
+  ctx.stroke();
+
+  ctx.fillStyle = '#868A96';
+  ctx.font = '500 23px "JetBrains Mono", monospace';
+  ctx.fillText('ID NO. SYM-2026-04-CAPY', px, H - 86);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#525560';
+  ctx.font = '500 24px "Noto Sans SC", sans-serif';
+  ctx.fillText('点击任意处翻回正面 ↻', W - px, H - 86);
 }
 
 const paintStrap = (canvas, color) => {
@@ -1201,28 +1221,18 @@ function mountPortfolioLanyard() {
   strapTexture.needsUpdate = true;
 
   const foilUniforms = {
-    foilStrength: { value: FINISHES.holoCard.foil },
+    foilStrength: { value: 0 },
     foilAspect: { value: layout.height / layout.width },
     foilKey: { value: new THREE.Vector3() },
     foilFill: { value: new THREE.Vector3() },
     foilTop: { value: new THREE.Vector3() }
   };
 
-  const injectFoil = shader => {
-    Object.assign(shader.uniforms, foilUniforms);
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\n${FOIL_VERTEX_HEAD}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\n${FOIL_VERTEX_BODY}`);
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${FOIL_FRAGMENT_HEAD}`)
-      .replace('#include <opaque_fragment>', `${FOIL_FRAGMENT_BODY}\n#include <opaque_fragment>`);
-  };
-
-  const fLook = FINISHES.holoCard;
+  const fLook = FINISHES.satinPvc;
   const frontMaterial = new THREE.MeshPhysicalMaterial({
     map: frontTexture,
     normalMap: grain,
-    normalScale: new THREE.Vector2(0.035, 0.035),
+    normalScale: new THREE.Vector2(0.025, 0.025),
     roughness: fLook.roughness,
     metalness: fLook.metalness,
     clearcoat: fLook.clearcoat,
@@ -1231,14 +1241,12 @@ function mountPortfolioLanyard() {
   const backMaterial = new THREE.MeshPhysicalMaterial({
     map: backTexture,
     normalMap: grain,
-    normalScale: new THREE.Vector2(0.035, 0.035),
+    normalScale: new THREE.Vector2(0.025, 0.025),
     roughness: fLook.roughness,
     metalness: fLook.metalness,
     clearcoat: fLook.clearcoat,
     clearcoatRoughness: fLook.clearcoatRoughness
   });
-  frontMaterial.onBeforeCompile = injectFoil;
-  backMaterial.onBeforeCompile = injectFoil;
 
   const edgeMaterial = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color(0.92, 0.92, 0.94),

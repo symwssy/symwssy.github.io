@@ -917,10 +917,10 @@ body.ss-mode {
 
 .ss-bar {
   pointer-events: auto;
-  max-width: 1320px;
+  max-width: min(1440px, 92vw);
   margin: 0 auto;
-  padding: 0 36px;
-  height: 56px;
+  padding: 0 clamp(20px, 2.4vw, 36px);
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1113,7 +1113,7 @@ body.ss-mode {
   width: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 112px 0 56px;
+  padding: clamp(104px, 11vh, 130px) 0 clamp(54px, 6vh, 72px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1122,50 +1122,50 @@ body.ss-mode {
 
 .ss-slide-container {
   width: 100%;
-  max-width: 1120px;
+  max-width: min(1340px, 88vw);
 }
 
 .ss-head-compact {
-  margin-bottom: 16px;
-  gap: 12px;
+  margin-bottom: clamp(18px, 2.2vh, 28px);
+  gap: 14px;
 }
 
 .ss-head-compact .section-title {
-  font-size: clamp(22px, 2.2vw, 26px);
+  font-size: clamp(24px, 2.3vw, 34px);
 }
 
 .ss-head-note {
   margin: 0;
-  font-size: 12.5px;
+  font-size: clamp(12.5px, 0.95vw, 14px);
   color: var(--ink-3);
 }
 
-/* Slide 1 Compact 2x2 Vibe Coding Grid so all 4 cards fit comfortably in 100vh */
+/* Slide 1 Fluid 2x2 Vibe Coding Grid — Proportioned for both 1080p/1440p & 768p laptops */
 .ss-vc-grid {
-  gap: 14px;
+  gap: clamp(16px, 1.7vw, 24px);
 }
 
 .ss-vc-grid .tile-cover {
   aspect-ratio: auto;
-  height: 122px;
-  max-height: 122px;
-  padding: 10px 12px;
+  height: clamp(128px, 19vh, 212px);
+  max-height: none;
+  padding: clamp(10px, 1.2vh, 15px) clamp(12px, 1.2vw, 18px);
 }
 
 .ss-vc-grid .tile-body {
-  padding: 13px 16px 13px;
-  gap: 8px;
+  padding: clamp(14px, 1.7vh, 22px) clamp(16px, 1.6vw, 24px);
+  gap: clamp(8px, 1.1vh, 14px);
 }
 
 .ss-vc-grid .tile-title {
-  font-size: 15.5px;
-  margin-bottom: 4px;
+  font-size: clamp(16px, 1.25vw, 19.5px);
+  margin-bottom: 5px;
 }
 
 .ss-vc-grid .tile-brief {
-  font-size: 12.2px;
-  line-height: 1.5;
-  margin-bottom: 6px;
+  font-size: clamp(12.5px, 0.96vw, 14.5px);
+  line-height: 1.56;
+  margin-bottom: 8px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1173,162 +1173,171 @@ body.ss-mode {
 }
 
 .ss-vc-grid .tile-meta-line {
-  font-size: 10.8px;
-  margin-bottom: 6px;
+  font-size: clamp(11px, 0.85vw, 12.5px);
+  margin-bottom: 8px;
+}
+
+.ss-vc-grid .tech-chip {
+  font-size: clamp(10.5px, 0.8vw, 12px);
+  padding: 3px 9px;
 }
 
 .ss-vc-grid .tile-actions {
-  padding-top: 8px;
+  padding-top: clamp(9px, 1.1vh, 13px);
 }
 
 .ss-principles-compact {
-  margin-top: 12px;
-  gap: 10px;
+  margin-top: clamp(14px, 1.8vh, 24px);
+  gap: clamp(12px, 1.4vw, 20px);
 }
 
 .ss-principles-compact .principle-cell {
-  padding: 10px 12px;
+  padding: clamp(12px, 1.5vh, 18px) clamp(14px, 1.4vw, 20px);
 }
 
 .ss-principles-compact .principle-title {
-  font-size: 12px;
+  font-size: clamp(12.5px, 0.95vw, 14px);
 }
 
 .ss-principles-compact .principle-desc {
-  font-size: 11px;
-  line-height: 1.42;
+  font-size: clamp(11.5px, 0.88vw, 13px);
+  line-height: 1.52;
 }
 
-/* Slide 2 Compact Internship 100vh Layout */
+/* Slide 2 Fluid Internship 100vh Layout */
 .ss-intern-bento {
   grid-template-columns: 1.25fr 1fr;
-  gap: 16px;
+  gap: clamp(18px, 1.8vw, 26px);
   margin-bottom: 0;
-  align-items: start;
+  align-items: stretch;
 }
 
 .ss-intern-right {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: clamp(14px, 1.6vh, 22px);
 }
 
 .ss-panel-compact {
-  padding: 18px 20px;
+  padding: clamp(20px, 2.2vh, 28px) clamp(22px, 2vw, 30px);
 }
 
 .ss-panel-head-sm {
-  padding-bottom: 10px;
-  margin-bottom: 12px;
+  padding-bottom: clamp(10px, 1.2vh, 15px);
+  margin-bottom: clamp(12px, 1.4vh, 18px);
 }
 
 .ss-ledger-compact {
-  gap: 14px;
+  gap: clamp(16px, 2vh, 24px);
 }
 
 .ss-ledger-compact .ledger-item {
-  grid-template-columns: 96px 1fr;
-  gap: 12px;
-  padding-bottom: 14px;
+  grid-template-columns: clamp(96px, 8vw, 118px) 1fr;
+  gap: clamp(14px, 1.4vw, 20px);
+  padding-bottom: clamp(16px, 2vh, 24px);
+}
+
+.ss-ledger-compact .ledger-role {
+  font-size: clamp(15px, 1.15vw, 17px);
 }
 
 .ss-ledger-compact .ledger-summary {
-  font-size: 12.2px;
-  line-height: 1.54;
-  margin-bottom: 6px;
+  font-size: clamp(12.5px, 0.96vw, 14px);
+  line-height: 1.62;
+  margin-bottom: 8px;
 }
 
 .ss-ledger-compact .ledger-foot {
-  margin-top: 7px;
+  margin-top: 9px;
 }
 
 .ss-takeaway-compact {
-  gap: 8px;
+  gap: clamp(10px, 1.1vw, 14px);
 }
 
 .ss-takeaway-compact .takeaway-cell {
-  padding: 10px 12px;
-  gap: 3px;
+  padding: clamp(12px, 1.4vh, 18px) clamp(14px, 1.2vw, 18px);
+  gap: 5px;
 }
 
 .ss-takeaway-compact .takeaway-val {
-  font-size: 14.5px;
+  font-size: clamp(15.5px, 1.25vw, 19px);
 }
 
 .ss-takeaway-compact .takeaway-lbl {
-  font-size: 11px;
-  line-height: 1.44;
+  font-size: clamp(11.5px, 0.88vw, 13px);
+  line-height: 1.5;
 }
 
 .ss-notes-compact .notes-table-head {
-  padding: 9px 14px;
+  padding: clamp(10px, 1.1vh, 13px) clamp(16px, 1.4vw, 20px);
 }
 
 .ss-notes-compact .note-row {
-  padding: 9px 14px;
-  gap: 10px;
-  grid-template-columns: 32px 1fr auto;
+  padding: clamp(11px, 1.3vh, 16px) clamp(16px, 1.4vw, 20px);
+  gap: 12px;
+  grid-template-columns: 36px 1fr auto;
 }
 
 .ss-notes-compact .note-title {
-  font-size: 12.8px;
+  font-size: clamp(13px, 1vw, 14.5px);
 }
 
 .ss-notes-compact .note-excerpt {
   display: none;
 }
 
-/* Slide 3 Compact Extensions & Connect 100vh Layout */
+/* Slide 3 Fluid Extensions & Connect 100vh Layout */
 .ss-edu-inline {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ss-edu-inline .edu-row {
-  padding: 5px 10px;
-  font-size: 11.5px;
-  gap: 8px;
-}
-
-.ss-ext-grid {
-  gap: 14px;
-  margin-bottom: 14px;
-}
-
-.ss-ext-grid .ext-card {
-  padding: 18px 20px;
   gap: 10px;
 }
 
+.ss-edu-inline .edu-row {
+  padding: 7px 13px;
+  font-size: clamp(12px, 0.92vw, 13.5px);
+  gap: 10px;
+}
+
+.ss-ext-grid {
+  gap: clamp(16px, 1.7vw, 24px);
+  margin-bottom: clamp(16px, 1.8vh, 24px);
+}
+
+.ss-ext-grid .ext-card {
+  padding: clamp(20px, 2.3vh, 30px) clamp(22px, 2vw, 32px);
+  gap: clamp(10px, 1.3vh, 16px);
+}
+
 .ss-ext-grid .ext-kpi {
-  font-size: 26px;
-  margin: 6px 0 4px;
+  font-size: clamp(28px, 2.5vw, 38px);
+  margin: 8px 0 6px;
 }
 
 .ss-ext-grid .ext-title {
-  font-size: 16px;
-  margin-bottom: 5px;
+  font-size: clamp(16.5px, 1.3vw, 20px);
+  margin-bottom: 6px;
 }
 
 .ss-ext-grid .ext-desc {
-  font-size: 12.5px;
-  line-height: 1.58;
+  font-size: clamp(13px, 0.98vw, 14.5px);
+  line-height: 1.66;
 }
 
 .ss-ext-grid .ext-pills {
-  padding-top: 10px;
+  padding-top: 12px;
 }
 
 .ss-ext-bottom {
   grid-template-columns: 1.15fr 1fr;
-  gap: 14px;
+  gap: clamp(16px, 1.7vw, 24px);
 }
 
 .ss-quote-compact {
-  font-size: 12.5px;
-  line-height: 1.6;
-  margin-bottom: 12px;
+  font-size: clamp(13px, 0.98vw, 14.5px);
+  line-height: 1.68;
+  margin-bottom: 14px;
 }
 
 .ss-mini-footer {
