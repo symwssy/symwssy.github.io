@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Si Yumeng Cute Illustrated Avatar">
+  <defs>
+    <!-- Soft warm cream-apricot studio ID backdrop -->
+    <linearGradient id="avBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0" />
+      <stop offset="52%" stop-color="#FCEFE3" />
+      <stop offset="100%" stop-color="#EEF2FF" />
+    </linearGradient>
+    <radialGradient id="avHalo" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <!-- Hair gradients (warm dark espresso-chestnut) -->
+    <linearGradient id="hairMain" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#4A352D" />
+      <stop offset="55%" stop-color="#35241E" />
+      <stop offset="100%" stop-color="#251814" />
+    </linearGradient>
+    <linearGradient id="hairShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8C6B5C" stop-opacity="0" />
+      <stop offset="50%" stop-color="#A88270" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#8C6B5C" stop-opacity="0" />
+    </linearGradient>
+    <!-- Soft porcelain-peach skin -->
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0E5" />
+      <stop offset="100%" stop-color="#FAD9C5" />
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8E8E" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#FF8E8E" stop-opacity="0" />
+    </radialGradient>
+    <!-- Cozy cream knit cardigan + soft cobalt collar -->
+    <linearGradient id="cardiganGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#EDE9E0" />
+    </linearGradient>
+    <linearGradient id="teeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5B6BFF" />
+      <stop offset="100%" stop-color="#4353FF" />
+    </linearGradient>
+    <radialGradient id="orangePin" cx="38%" cy="34%" r="62%">
+      <stop offset="0%" stop-color="#FDBA74" />
+      <stop offset="60%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </radialGradient>
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="240" height="280" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Backdrop & Decorative Sparkles -->
+    <rect width="240" height="280" fill="url(#avBg)" />
+    <circle cx="120" cy="120" r="106" fill="url(#avHalo)" />
+    <circle cx="34" cy="44" r="4" fill="#FB923C" opacity="0.45" />
+    <circle cx="206" cy="54" r="3" fill="#4353FF" opacity="0.42" />
+    <path d="M198 30 l2.5 5.5 5.5 2.5 -5.5 2.5 -2.5 5.5 -2.5 -5.5 -5.5 -2.5 5.5 -2.5 z" fill="#F05D42" opacity="0.52" />
+    <path d="M40 94 l1.8 4 4 1.8 -4 1.8 -1.8 4 -1.8 -4 -4 -1.8 4 -1.8 z" fill="#4353FF" opacity="0.4" />
+
+    <!-- Back Hair Silhouette (soft fluffy bob with gentle waves) -->
+    <path d="M56 122 C50 162, 54 206, 66 232 C84 242, 156 242, 174 232 C186 206, 190 162, 184 122 C180 68, 156 42, 120 42 C84 42, 60 68, 56 122 Z" fill="url(#hairMain)" />
+    <!-- Cute playful side hair flicks -->
+    <path d="M56 186 C48 198, 50 212, 62 218 C64 206, 64 196, 64 186 Z" fill="#35241E" />
+    <path d="M184 186 C192 198, 190 212, 178 218 C176 206, 176 196, 176 186 Z" fill="#35241E" />
+
+    <!-- Shoulders & Cozy Knit Cardigan -->
+    <path d="M36 284 C40 232, 66 206, 120 206 C174 206, 200 232, 204 284 Z" fill="url(#cardiganGrad)" stroke="#D6CFC4" stroke-width="2" />
+    <!-- Inner Cobalt Crewneck Tee -->
+    <path d="M90 208 C100 226, 140 226, 150 208 L142 284 L98 284 Z" fill="url(#teeGrad)" />
+    <!-- Cardigan V-Neck Lapels -->
+    <path d="M88 208 L108 284 L96 284 L78 214 Z" fill="#F8F5EF" stroke="#DED7CC" stroke-width="1.4" />
+    <path d="M152 208 L132 284 L144 284 L162 214 Z" fill="#F8F5EF" stroke="#DED7CC" stroke-width="1.4" />
+    <!-- Subtle Knit Ribbing -->
+    <g stroke="#DDD6CB" stroke-width="1.3" opacity="0.7" stroke-linecap="round">
+      <line x1="62" y1="244" x2="60" y2="276" />
+      <line x1="74" y1="240" x2="73" y2="276" />
+      <line x1="166" y1="240" x2="167" y2="276" />
+      <line x1="178" y1="244" x2="180" y2="276" />
+    </g>
+
+    <!-- Cute Tiny Tangerine Enamel Lapel Pin (echoes the Capybara's orange!) -->
+    <g transform="translate(152, 240)">
+      <circle cx="0" cy="4" r="9.5" fill="url(#orangePin)" stroke="#FFFFFF" stroke-width="1.6" />
+      <ellipse cx="-2.6" cy="1.2" rx="2.8" ry="1.8" fill="#FFF7ED" opacity="0.65" transform="rotate(-24 -2.6 1.2)" />
+      <path d="M0 -5 C3 -10, 9 -10, 10 -6 C7 -3, 3 -3, 0 -5 Z" fill="#22C55E" stroke="#FFFFFF" stroke-width="1" />
+    </g>
+
+    <!-- Neck & Soft Chin Shadow -->
+    <rect x="106" y="182" width="28" height="34" rx="13" fill="url(#skinGrad)" />
+    <path d="M107 190 Q120 202 133 190 L133 198 Q120 208 107 198 Z" fill="#EBBAA0" opacity="0.65" />
+
+    <!-- Ears -->
+    <ellipse cx="68" cy="144" rx="8.5" ry="11" fill="#FBDAC7" stroke="#E5B79D" stroke-width="1.4" />
+    <ellipse cx="172" cy="144" rx="8.5" ry="11" fill="#FBDAC7" stroke="#E5B79D" stroke-width="1.4" />
+    <!-- Cute Mini Pearl Ear Studs -->
+    <circle cx="67.5" cy="152" r="2.6" fill="#FFFFFF" stroke="#E2B98B" stroke-width="1" />
+    <circle cx="172.5" cy="152" r="2.6" fill="#FFFFFF" stroke="#E2B98B" stroke-width="1" />
+
+    <!-- Cute Round Chibi-Editorial Face -->
+    <path d="M71 124 C71 84, 92 70, 120 70 C148 70, 169 84, 169 124 C169 164, 148 192, 120 192 C92 192, 71 164, 71 124 Z" fill="url(#skinGrad)" stroke="#E3B59B" stroke-width="1.6" />
+
+    <!-- Soft Rosy Cheeks -->
+    <ellipse cx="90" cy="152" rx="15" ry="9" fill="url(#blush)" />
+    <ellipse cx="150" cy="152" rx="15" ry="9" fill="url(#blush)" />
+    <!-- Cute subtle blush dashes -->
+    <g stroke="#F87171" stroke-width="1.2" stroke-linecap="round" opacity="0.45">
+      <line x1="84" y1="152" x2="87" y2="149" />
+      <line x1="90" y1="153" x2="93" y2="150" />
+      <line x1="147" y1="153" x2="150" y2="150" />
+      <line x1="153" y1="152" x2="156" y2="149" />
+    </g>
+
+    <!-- Sparkling Friendly Eyes -->
+    <!-- Left Eye -->
+    <g transform="translate(97, 138)">
+      <ellipse cx="0" cy="0" rx="8.2" ry="9.4" fill="#2A1D18" />
+      <ellipse cx="0" cy="2.6" rx="5.6" ry="4.4" fill="#593C30" />
+      <circle cx="-2.8" cy="-3.2" r="3" fill="#FFFFFF" />
+      <circle cx="2.8" cy="3.2" r="1.4" fill="#FFE7D1" />
+      <path d="M-10 -6.5 Q0 -12.5 9.5 -6" fill="none" stroke="#2A1D18" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+    <!-- Right Eye -->
+    <g transform="translate(143, 138)">
+      <ellipse cx="0" cy="0" rx="8.2" ry="9.4" fill="#2A1D18" />
+      <ellipse cx="0" cy="2.6" rx="5.6" ry="4.4" fill="#593C30" />
+      <circle cx="-2.8" cy="-3.2" r="3" fill="#FFFFFF" />
+      <circle cx="2.8" cy="3.2" r="1.4" fill="#FFE7D1" />
+      <path d="M-9.5 -6 Q0 -12.5 10 -6.5" fill="none" stroke="#2A1D18" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    <!-- Soft Eyebrows -->
+    <path d="M87 120 Q97 115 106 119" fill="none" stroke="#4A352D" stroke-width="2" stroke-linecap="round" />
+    <path d="M134 119 Q143 115 153 120" fill="none" stroke="#4A352D" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Delicate Nose & Warm Happy Smile -->
+    <path d="M119 148 Q121 151 119.5 153" fill="none" stroke="#D79E83" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M111 163 Q120 172 129 163" fill="none" stroke="#B86B5E" stroke-width="2.2" stroke-linecap="round" />
+
+    <!-- Stylish Thin Round Glasses -->
+    <g fill="rgba(255,255,255,0.16)" stroke="#3D3632" stroke-width="2">
+      <circle cx="96.5" cy="139" r="16.5" />
+      <circle cx="143.5" cy="139" r="16.5" />
+      <path d="M113 138 Q120 135 127 138" fill="none" />
+      <line x1="72" y1="136" x2="80" y2="138" />
+      <line x1="160" y1="138" x2="168" y2="136" />
+    </g>
+    <!-- Glass Lens Glint -->
+    <line x1="87" y1="130" x2="92" y2="126" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+    <line x1="134" y1="130" x2="139" y2="126" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+
+    <!-- Front Hair & Airy Wispy Bangs -->
+    <path d="M62 122 C62 66, 90 42, 120 42 C150 42, 178 66, 178 122 C174 108, 166 96, 158 90 C156 108, 149 117, 141 122 C142 106, 138 96, 131 90 C128 108, 121 118, 113 122 C115 106, 111 94, 104 89 C99 106, 92 116, 82 121 C82 106, 78 96, 72 92 C68 102, 64 112, 62 122 Z" fill="url(#hairMain)" />
+    <!-- Cute Side Framing Locks -->
+    <path d="M64 108 C58 134, 62 162, 74 180 C71 156, 71 134, 74 114 Z" fill="#35241E" />
+    <path d="M176 108 C182 134, 178 162, 166 180 C169 156, 169 134, 166 114 Z" fill="#35241E" />
+    <!-- Soft Glossy Hair Halo Highlight -->
+    <path d="M84 78 Q120 62 156 78 Q120 71 84 78 Z" fill="url(#hairShine)" />
+    <!-- Playful Ahoge (cute little hair sprout on top!) -->
+    <path d="M120 44 C118 32, 129 26, 134 34 C129 33, 125 38, 124 44 Z" fill="#35241E" />
+    <!-- Minimalist Coral Hair Clip -->
+    <rect x="148" y="88" width="15" height="5" rx="2.5" fill="#F05D42" transform="rotate(24 155 90)" />
+  </g>
+</svg>

@@ -10,7 +10,7 @@
   <link href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" rel="stylesheet" />
   <link href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=20260424v5" />
+  <link rel="stylesheet" href="./assets/styles.css?v=20260424v6" />
 </head>
 <body class="ss-mode">
   <!-- ReactBits ClickSpark Full-Viewport Canvas -->
@@ -220,112 +220,155 @@
         </a>
       </div>
 
-      <!-- Left Stage: "画出 About" — Live SVG Stroke-Draw Editorial About Card -->
+      <!-- Left Stage: Tactile Studio Lanyard ID Badge (工牌) — Swings & Draws In After Capybara Glides Right -->
       <div class="mf-hero-inner">
-        <div class="hero-about-canvas" id="heroAboutPanel">
-          <!-- Animated SVG Sketch Frame that literally DRAWS ITSELF around the About card -->
-          <svg class="about-draw-svg" id="aboutDrawSvg" viewBox="0 0 600 470" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="aboutStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#111216" stop-opacity="0.85" />
-                <stop offset="48%" stop-color="#4353FF" stop-opacity="0.72" />
-                <stop offset="100%" stop-color="#F05D42" stop-opacity="0.82" />
-              </linearGradient>
-            </defs>
-            <!-- Main outer architectural border -->
-            <rect class="about-draw-path" x="1.5" y="1.5" width="597" height="467" rx="24" fill="none" stroke="url(#aboutStrokeGrad)" stroke-width="1.6" vector-effect="non-scaling-stroke" pathLength="1000" />
-            <!-- Top editorial rule beneath About eyebrow -->
-            <line class="about-draw-line" x1="28" y1="54" x2="572" y2="54" stroke="rgba(17,18,22,0.14)" stroke-width="1" vector-effect="non-scaling-stroke" pathLength="1000" />
-            <!-- Accent orange-cobalt brush underline -->
-            <path class="about-draw-accent" d="M 28 54 L 146 54" fill="none" stroke="#F05D42" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1000" />
-          </svg>
+        <div class="badge-lanyard-rig" id="badgeRig">
+          <!-- Woven Lanyard Strap + Brushed Metal Clip -->
+          <div class="badge-strap" aria-hidden="true">
+            <span class="badge-strap-txt mono">SI YUMENG · CREATOR PASS · 2026</span>
+          </div>
+          <div class="badge-clasp" aria-hidden="true">
+            <span class="clasp-ring"></span>
+            <span class="clasp-jaw"></span>
+          </div>
 
-          <!-- Corner Registration Ticks -->
-          <span class="about-tick t-tl" aria-hidden="true">+</span>
-          <span class="about-tick t-tr" aria-hidden="true">+</span>
-          <span class="about-tick t-bl" aria-hidden="true">+</span>
-          <span class="about-tick t-br" aria-hidden="true">+</span>
+          <!-- Physical PVC ID Card -->
+          <div class="hero-about-canvas id-badge-card" id="heroAboutPanel" data-tilt="5">
+            <!-- Holographic Foil Sheen + 3D Glare -->
+            <div class="badge-holo" aria-hidden="true"></div>
+            <div class="tilt-glare" aria-hidden="true"></div>
 
-          <div class="hero-about-body">
-            <!-- Row 1: Drawn About Eyebrow & Interactive Capy Mood -->
-            <div class="about-draw-head about-stagger">
-              <span class="about-eyebrow-tag">
-                <span class="mf-live-dot" aria-hidden="true"></span>
-                <span class="mono">ABOUT · 司宇萌 / SI YUMENG</span>
-              </span>
-              <button type="button" class="mf-mood-chip" id="capyMoodBtn" title="点一点逗水豚互动">
-                <span class="mf-mood-emoji" id="capyMoodEmoji">🍊</span>
-                <span id="capyMoodText">稳稳接住橘子 · 点我互动</span>
-              </button>
-            </div>
+            <!-- Animated SVG Sketch Outline that draws around the ID badge -->
+            <svg class="about-draw-svg" id="aboutDrawSvg" viewBox="0 0 540 460" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="aboutStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#111216" stop-opacity="0.88" />
+                  <stop offset="50%" stop-color="#4353FF" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#F05D42" stop-opacity="0.82" />
+                </linearGradient>
+              </defs>
+              <rect class="about-draw-path" x="1.5" y="1.5" width="537" height="457" rx="24" fill="none" stroke="url(#aboutStrokeGrad)" stroke-width="1.6" vector-effect="non-scaling-stroke" pathLength="1000" />
+              <line class="about-draw-line" x1="24" y1="62" x2="516" y2="62" stroke="rgba(17,18,22,0.12)" stroke-width="1" vector-effect="non-scaling-stroke" pathLength="1000" />
+              <path class="about-draw-accent" d="M 24 62 L 138 62" fill="none" stroke="#F05D42" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1000" />
+            </svg>
 
-            <!-- Row 2: Bold Editorial Title + FlipWords -->
-            <h1 class="hero-kinetic-title about-stagger" id="heroKineticTitle">
-              <span class="hero-k-line">你好，我是 <span class="hero-name-grad">司宇萌</span></span>
-              <span class="hero-k-line hero-flip-line">
-                <span class="hero-flip-prefix" id="heroFlipPrefix">用 Vibe Coding</span>
-                <span class="hero-flip-box">
-                  <span class="hero-flip-word" id="heroFlipWord">把想法变成作品</span>
+            <!-- Punched Lanyard Slot Hole -->
+            <div class="badge-slot" aria-hidden="true"></div>
+
+            <!-- Corner Registration Ticks -->
+            <span class="about-tick t-tl" aria-hidden="true">+</span>
+            <span class="about-tick t-tr" aria-hidden="true">+</span>
+            <span class="about-tick t-bl" aria-hidden="true">+</span>
+            <span class="about-tick t-br" aria-hidden="true">+</span>
+
+            <div class="hero-about-body id-badge-body">
+              <!-- Band 1: Badge Pass Header -->
+              <div class="badge-top-band about-stagger">
+                <span class="badge-pass-code mono">
+                  <span class="mf-live-dot" aria-hidden="true"></span>
+                  <span>CREATOR PASS · NO.2026-SYM</span>
                 </span>
-              </span>
-            </h1>
+                <button type="button" class="mf-mood-chip" id="capyMoodBtn" title="点一点逗水豚互动">
+                  <span class="mf-mood-emoji" id="capyMoodEmoji">🍊</span>
+                  <span id="capyMoodText">稳稳接住橘子</span>
+                </button>
+              </div>
 
-            <!-- Row 3: Concise High-Signal About Introduction -->
-            <p class="hero-about-desc about-stagger">
-              香港城市大学计算机硕士 · 中国海洋大学软件工程本科。专注 <strong>AI Agent 产品方案、评测闭环与安全边界</strong>，习惯亲自用 Vibe Coding 把创意做成可交互产品，并在商业化内容写作（累计收益 10W+）与知识小红书中持续延展表达。
-            </p>
+              <!-- Band 2: Cute Illustrated Photo + Identity Header -->
+              <div class="badge-id-row about-stagger">
+                <div class="badge-photo-frame">
+                  <img src="./assets/images/avatar-cute.svg?v=20260424v6" alt="司宇萌可爱插画头像" class="badge-avatar-img" />
+                  <span class="badge-photo-sticker" aria-hidden="true">🍊</span>
+                </div>
 
-            <!-- Row 4: Crisp Identity & Live Typewriter Status -->
-            <p class="mf-typewriter about-stagger" aria-live="polite">
-              <span class="mono tw-prefix">CAPY &gt;</span>
-              <span id="typewriterText"></span><span class="mf-cursor" id="typewriterCursor" aria-hidden="true"></span>
-            </p>
+                <div class="badge-id-info">
+                  <div class="badge-role-kicker mono">AI PRODUCT · VIBE CODING</div>
+                  <h1 class="badge-name" id="heroKineticTitle">
+                    <span class="hero-name-grad">司宇萌</span>
+                    <span class="badge-en">Si Yumeng</span>
+                  </h1>
+                  <div class="badge-flip-row">
+                    <span class="hero-flip-prefix" id="heroFlipPrefix">用 Vibe Coding</span>
+                    <span class="hero-flip-box badge-flip-box">
+                      <span class="hero-flip-word" id="heroFlipWord">把想法变成作品</span>
+                    </span>
+                  </div>
+                  <div class="badge-tag-row mono">
+                    <span>04 作品</span><i>·</i><span>02 实习</span><i>·</i><span>10W+ 创作</span>
+                  </div>
+                </div>
+              </div>
 
-            <!-- Row 5: Uiverse & Aceternity Tactile Action Cluster -->
-            <div class="mf-pills about-stagger" id="heroPills">
-              <a href="#vibecoding" class="mf-pill-beam" data-magnet="0.22">
-                <span class="mf-pill-beam-inner">
-                  <span class="mf-beam-shine" aria-hidden="true"></span>
-                  <span>探索核心作品</span>
-                  <span class="mf-pill-arrow" aria-hidden="true">→</span>
-                </span>
-              </a>
-              <a href="https://symwssy.github.io/12345-demo" target="_blank" rel="noopener" class="uiverse-3d-btn" data-magnet="0.18">
-                <span>12345 在线演示</span>
-                <span class="u3d-arrow" aria-hidden="true">↗</span>
-              </a>
-              <button type="button" class="mf-pill-outline mf-copy-pill" id="heroCopyEmailBtn" data-magnet="0.16">
-                <span class="mf-copy-label"><span class="mf-email-u" id="heroEmailText">18188626327@163.com</span></span>
-                <span class="mf-copy-icon-wrap" aria-hidden="true">
-                  <svg class="mf-copy-svg icon-copy" width="13" height="13" viewBox="0 0 12 12" fill="none">
-                    <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.2" />
-                    <path d="M8 4V2.2C8 1.54 7.46 1 6.8 1H2.2C1.54 1 1 1.54 1 2.2V6.8C1 7.46 1.54 8 2.2 8H4" stroke="currentColor" stroke-width="1.2" />
+              <!-- Band 3: Two Clean Lines of Education (清晰两行学历) -->
+              <div class="badge-edu-block about-stagger">
+                <div class="badge-edu-label mono">EDUCATION · 学历背景</div>
+                <div class="badge-edu-lines">
+                  <div class="badge-edu-line">
+                    <span class="edu-badge-tag master">硕士</span>
+                    <span class="edu-school"><strong>香港城市大学</strong> · 计算机科学与技术</span>
+                    <span class="edu-time mono">2025.09 — 2027.10</span>
+                  </div>
+                  <div class="badge-edu-line">
+                    <span class="edu-badge-tag bachelor">本科</span>
+                    <span class="edu-school"><strong>中国海洋大学</strong> · 软件工程</span>
+                    <span class="edu-time mono">2021.09 — 2025.06</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Band 4: Compact Capy Dialogue Line -->
+              <p class="mf-typewriter badge-dialogue about-stagger" aria-live="polite">
+                <span class="mono tw-prefix">CAPY &gt;</span>
+                <span id="typewriterText"></span><span class="mf-cursor" id="typewriterCursor" aria-hidden="true"></span>
+              </p>
+
+              <!-- Band 5: Tactile Action Buttons -->
+              <div class="mf-pills badge-actions about-stagger" id="heroPills">
+                <a href="#vibecoding" class="mf-pill-beam" data-magnet="0.2">
+                  <span class="mf-pill-beam-inner">
+                    <span class="mf-beam-shine" aria-hidden="true"></span>
+                    <span>探索核心作品</span>
+                    <span class="mf-pill-arrow" aria-hidden="true">↓</span>
+                  </span>
+                </a>
+                <a href="https://symwssy.github.io/12345-demo" target="_blank" rel="noopener" class="uiverse-3d-btn" data-magnet="0.16">
+                  <span>12345 演示</span>
+                  <span class="u3d-arrow" aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="mf-pill-outline mf-copy-pill" id="heroCopyEmailBtn" data-magnet="0.14">
+                  <span class="mf-copy-label"><span class="mf-email-u" id="heroEmailText">18188626327@163.com</span></span>
+                  <span class="mf-copy-icon-wrap" aria-hidden="true">
+                    <svg class="mf-copy-svg icon-copy" width="13" height="13" viewBox="0 0 12 12" fill="none">
+                      <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.2" />
+                      <path d="M8 4V2.2C8 1.54 7.46 1 6.8 1H2.2C1.54 1 1 1.54 1 2.2V6.8C1 7.46 1.54 8 2.2 8H4" stroke="currentColor" stroke-width="1.2" />
+                    </svg>
+                    <svg class="mf-copy-svg icon-check" width="13" height="13" viewBox="0 0 12 12" fill="none">
+                      <path d="M2 6.4L4.7 9L10.2 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Band 6: Authentic ID Card Barcode Footer + Replay Trigger -->
+              <div class="badge-barcode-foot about-stagger">
+                <div class="badge-barcode" aria-hidden="true">
+                  <svg width="154" height="22" viewBox="0 0 154 22" fill="currentColor">
+                    <rect x="0" y="0" width="2" height="22" /><rect x="4" y="0" width="1" height="22" /><rect x="7" y="0" width="3" height="22" />
+                    <rect x="13" y="0" width="1.5" height="22" /><rect x="17" y="0" width="2" height="22" /><rect x="22" y="0" width="1" height="22" />
+                    <rect x="25" y="0" width="4" height="22" /><rect x="32" y="0" width="1.5" height="22" /><rect x="36" y="0" width="2" height="22" />
+                    <rect x="41" y="0" width="1" height="22" /><rect x="45" y="0" width="3" height="22" /><rect x="51" y="0" width="2" height="22" />
+                    <rect x="56" y="0" width="1" height="22" /><rect x="60" y="0" width="3.5" height="22" /><rect x="66" y="0" width="1" height="22" />
+                    <rect x="70" y="0" width="2" height="22" /><rect x="75" y="0" width="1.5" height="22" /><rect x="79" y="0" width="3" height="22" />
+                    <rect x="85" y="0" width="1" height="22" /><rect x="89" y="0" width="2.5" height="22" /><rect x="94" y="0" width="1" height="22" />
+                    <rect x="98" y="0" width="3" height="22" /><rect x="104" y="0" width="1.5" height="22" /><rect x="108" y="0" width="2" height="22" />
+                    <rect x="113" y="0" width="4" height="22" /><rect x="120" y="0" width="1" height="22" /><rect x="124" y="0" width="2" height="22" />
+                    <rect x="129" y="0" width="1.5" height="22" /><rect x="133" y="0" width="3" height="22" /><rect x="139" y="0" width="1" height="22" />
+                    <rect x="143" y="0" width="2.5" height="22" /><rect x="148" y="0" width="1" height="22" /><rect x="151" y="0" width="3" height="22" />
                   </svg>
-                  <svg class="mf-copy-svg icon-check" width="13" height="13" viewBox="0 0 12 12" fill="none">
-                    <path d="M2 6.4L4.7 9L10.2 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-              </button>
-            </div>
-
-            <!-- Row 6: Compact Interactive Bento Stat Strip -->
-            <div class="hero-bento-stats about-stagger" id="heroBentoStats">
-              <a href="#vibecoding" class="hbs-card">
-                <span class="hbs-val mono">04</span>
-                <span class="hbs-lbl">Vibe Coding 作品</span>
-              </a>
-              <a href="#internship" class="hbs-card">
-                <span class="hbs-val mono">02</span>
-                <span class="hbs-lbl">AI Agent 实习</span>
-              </a>
-              <a href="#extensions" class="hbs-card">
-                <span class="hbs-val mono">10W+</span>
-                <span class="hbs-lbl">内容创作收益</span>
-              </a>
-              <button type="button" class="hbs-card hbs-replay" id="heroReplayBtn">
-                <span class="hbs-val mono">🍊 ↻</span>
-                <span class="hbs-lbl">重播落橘动画</span>
-              </button>
+                  <span class="mono">SYM·2026·CITYU·OUC</span>
+                </div>
+                <button type="button" class="badge-replay-link mono" id="heroReplayBtn">🍊 ↻ 重播落橘</button>
+              </div>
             </div>
           </div>
         </div>
@@ -506,10 +549,10 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/vendor/anime.umd.min.js?v=20260424v5"></script>
-  <script src="./assets/page-transition.js?v=20260424v5"></script>
-  <script src="./assets/data.js?v=20260424v5"></script>
-  <script src="./assets/motion.js?v=20260424v5"></script>
+  <script src="./assets/vendor/anime.umd.min.js?v=20260424v6"></script>
+  <script src="./assets/page-transition.js?v=20260424v6"></script>
+  <script src="./assets/data.js?v=20260424v6"></script>
+  <script src="./assets/motion.js?v=20260424v6"></script>
   <script>
     (function () {
       const DATA = window.PORTFOLIO_DATA;

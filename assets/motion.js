@@ -939,6 +939,7 @@
     const orangeShadow = document.getElementById("capyOrangeShadow");
     const burstGroup = document.getElementById("capyBurstGroup");
     const aboutPanel = document.getElementById("heroAboutPanel");
+    const badgeRig = document.getElementById("badgeRig");
     const vignette = document.getElementById("heroVignette");
     const floatStage = document.getElementById("heroFloatStage");
     const ticks = document.querySelectorAll(".about-tick");
@@ -957,6 +958,11 @@
     if (burstGroup) burstGroup.setAttribute("opacity", "0");
     if (vignette) vignette.style.opacity = "1";
     if (floatStage) floatStage.style.opacity = "1";
+    if (badgeRig) {
+      badgeRig.classList.add("visible");
+      badgeRig.style.opacity = "1";
+      badgeRig.style.transform = "";
+    }
     if (aboutPanel) {
       aboutPanel.classList.remove("drawing");
       aboutPanel.classList.add("drawn");
@@ -981,6 +987,7 @@
     const burstRing = document.getElementById("capyBurstRing");
     const burstRing2 = document.getElementById("capyBurstRing2");
     const aboutPanel = document.getElementById("heroAboutPanel");
+    const badgeRig = document.getElementById("badgeRig");
     const vignette = document.getElementById("heroVignette");
     const floatStage = document.getElementById("heroFloatStage");
     const floatCards = Array.from(document.querySelectorAll(".hero-float-card"));
@@ -1016,6 +1023,11 @@
     dropOrange.style.opacity = "0";
     dropOrange.style.transform = "translateY(-360px) scale(3.2) rotate(-26deg)";
 
+    if (badgeRig) {
+      badgeRig.classList.remove("visible");
+      badgeRig.style.opacity = "0";
+      badgeRig.style.transform = "translateY(-56px) rotate(-7deg)";
+    }
     if (aboutPanel) {
       aboutPanel.classList.remove("drawn", "drawing");
       aboutPanel.style.opacity = "0";
@@ -1127,14 +1139,30 @@
       }, 1720);
     }
 
-    // BEAT 4 (1920ms – 2900ms): Left Side Literally DRAWS the About Panel (SVG Stroke Draw + Staggered Copy!)
+    // BEAT 4 (1900ms – 2950ms): Left Lanyard ID Badge Swings Down & Draws Itself (工牌摆动入场 + SVG 描边!)
     tl.call(() => {
+      if (badgeRig) badgeRig.classList.add("visible");
       if (aboutPanel) {
         aboutPanel.classList.add("drawing");
         aboutPanel.style.opacity = "1";
       }
       if (options.onAboutReveal) options.onAboutReveal();
-    }, 1920);
+    }, 1900);
+
+    if (badgeRig) {
+      tl.add(badgeRig, {
+        opacity: [0, 1],
+        translateY: [-56, 0],
+        duration: 620,
+        ease: springSnappy
+      }, 1900);
+      tl.add(badgeRig, {
+        rotate: [-7, 4.2, -2, 0.8, 0],
+        duration: 1180,
+        ease: "outQuad",
+        onComplete: () => { badgeRig.style.transform = ""; }
+      }, 1900);
+    }
 
     if (drawOuter) {
       tl.add(drawOuter, {
