@@ -17,7 +17,7 @@ header { position:sticky; top:0; z-index:20; background:var(--nav-bg); backdrop-
 #intro b { border-left:4px solid var(--tone); }
 #intro .core-flag { border-radius:30px; padding:4px 11px; font-size:12px; font-weight:600; background:var(--tone); color:#fff; }
 [data-project=mart] #intro .core-flag { background:#FB923C; color:#111216; }
-h1 { margin:28px 0 8px; line-height:1.24; font-size:clamp(30px,4.35vw,55px); letter-spacing:-.04em; text-wrap:balance; }
+h1 { font-family:var(--font-heading); margin:28px 0 8px; line-height:1.24; font-size:clamp(30px,4.35vw,52px); letter-spacing:-.035em; text-wrap:balance; }
 .subtitle, .eyebrow, em, .kpis, #stats, #nodes { font:600 13px/1.6 var(--font-mono); }
 #intro p { font-size:17px; max-width:42em; line-height:1.9; margin:24px 0; }
 .actions { margin-top:32px; }

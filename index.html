@@ -134,28 +134,30 @@
         <div class="mf-bg-vignette"></div>
       </div>
 
-      <div class="mf-hero-content">
-        <p class="mf-blurred-intro" aria-hidden="true">
-          Hey there, meet Capy,<br />
-          Si Yumeng’s AI Product &amp; Vibe Coding Space
-        </p>
+      <div class="mf-hero-inner">
+        <div class="mf-hero-content">
+          <p class="mf-blurred-intro" aria-hidden="true">
+            Hey there, meet Capy,<br />
+            Si Yumeng’s AI Product &amp; Vibe Coding Space
+          </p>
 
-        <p class="mf-typewriter" aria-live="polite">
-          <span id="typewriterText"></span><span class="mf-cursor" id="typewriterCursor" aria-hidden="true"></span>
-        </p>
+          <p class="mf-typewriter" aria-live="polite">
+            <span id="typewriterText"></span><span class="mf-cursor" id="typewriterCursor" aria-hidden="true"></span>
+          </p>
 
-        <div class="mf-pills" id="heroPills">
-          <a href="#vibecoding" class="mf-pill-solid">看核心作品</a>
-          <a href="https://symwssy.github.io/12345-demo" target="_blank" rel="noopener" class="mf-pill-solid">12345 在线演示</a>
-          <a href="#internship" class="mf-pill-solid">实习复盘</a>
-          <a href="#extensions" class="mf-pill-solid">内容与延展</a>
-          <button type="button" class="mf-pill-outline" id="heroCopyEmailBtn">
-            <span>Reach me: <span class="mf-email-u" id="heroEmailText">18188626327@163.com</span></span>
-            <svg class="mf-copy-svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.2" />
-              <path d="M8 4V2.2C8 1.54 7.46 1 6.8 1H2.2C1.54 1 1 1.54 1 2.2V6.8C1 7.46 1.54 8 2.2 8H4" stroke="currentColor" stroke-width="1.2" />
-            </svg>
-          </button>
+          <div class="mf-pills" id="heroPills">
+            <a href="#vibecoding" class="mf-pill-solid">看核心作品</a>
+            <a href="https://symwssy.github.io/12345-demo" target="_blank" rel="noopener" class="mf-pill-solid">12345 在线演示</a>
+            <a href="#internship" class="mf-pill-solid">实习复盘</a>
+            <a href="#extensions" class="mf-pill-solid">内容与延展</a>
+            <button type="button" class="mf-pill-outline" id="heroCopyEmailBtn">
+              <span>Reach me: <span class="mf-email-u" id="heroEmailText">18188626327@163.com</span></span>
+              <svg class="mf-copy-svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.2" />
+                <path d="M8 4V2.2C8 1.54 7.46 1 6.8 1H2.2C1.54 1 1 1.54 1 2.2V6.8C1 7.46 1.54 8 2.2 8H4" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -890,8 +892,11 @@
         `).join("");
 
         document.getElementById("contactActions").innerHTML = `
-          <button class="btn btn-primary btn-sm" id="copyEmailBtn" type="button">复制联系邮箱</button>
-          ${socialBtns}
+          <div class="contact-email-bar mono">${escapeHtml(profile.email)}</div>
+          <div class="contact-btn-row">
+            <button class="btn btn-primary btn-sm" id="copyEmailBtn" type="button">复制联系邮箱</button>
+            ${socialBtns}
+          </div>
         `;
         document.getElementById("copyEmailBtn").addEventListener("click", copyEmail);
         document.getElementById("footerCopy").textContent = `© 2026 ${profile.name} · 个人作品集`;

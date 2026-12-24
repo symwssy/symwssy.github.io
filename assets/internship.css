@@ -23,7 +23,7 @@ body[data-intern-tone="teal"] {
   --hero-grad: linear-gradient(135deg, #0E2322 0%, #102B28 55%, #11222A 100%);
 }
 
-.wrap { width: min(1040px, 92%); margin: 0 auto; }
+.wrap { width: min(1120px, 92%); margin: 0 auto; }
 
 .intern-header {
   position: sticky;
