@@ -26,7 +26,8 @@ window.PORTFOLIO_DATA = {
     ],
     socials: [
       { label: "GitHub · symwssy", url: "https://github.com/symwssy" },
-      { label: "12345 在线演示 ↗", url: "https://symwssy.github.io/12345-demo" }
+      { label: "12345 在线演示 ↗", url: "https://symwssy.github.io/12345-demo" },
+      { label: "末日便利店 试玩 ↗", url: "https://symwssy.github.io/deadstop-mart/" }
     ]
   },
 
@@ -124,10 +125,11 @@ window.PORTFOLIO_DATA = {
       subtitle: "Deadstop Mart v2 · Dual-Perspective Sim & Defense",
       tagline: "白天在防弹柜台与具名异能者明牌博弈，夜晚落闸切换第三人称堡垒死守尸潮。",
       brief: "纯前端中文双视角模拟经营塔防游戏，融合每日六客制、异能者因果报复与留守/迁徙宏观抉择。",
-      badgeMetric: "双视角机制 · 纯程序化视听",
+      badgeMetric: "双视角机制 · 纯程序化视听 · 含在线试玩",
       tech: ["Vite", "React 19", "TypeScript", "Canvas 2D", "Web Audio API", "Vitest"],
-      demoUrl: "#",
-      repoUrl: "#",
+      demoUrl: "https://symwssy.github.io/deadstop-mart/",
+      demoLabel: "在线试玩",
+      repoUrl: "https://github.com/symwssy/deadstop-mart",
       detailMetrics: [
         { value: "双视角", label: "昼夜强因果咬合", note: "白天第一人称柜台 × 黑夜第三人称守城" },
         { value: "6 客/日", label: "每日六客稀缺节奏", note: "4 普通客 + 1 拾荒卖家 + 1 具名异能者" },

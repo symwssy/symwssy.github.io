@@ -546,7 +546,7 @@
 
   <script src="./assets/vendor/anime.umd.min.js?v=20260424v12"></script>
   <script src="./assets/page-transition.js?v=20260424v12"></script>
-  <script src="./assets/data.js?v=20260424v12"></script>
+  <script src="./assets/data.js?v=20260425v14"></script>
   <script type="module" src="./assets/lanyard.js?v=20260425v13"></script>
   <script src="./assets/motion.js?v=20260425v13"></script>
   <script>
@@ -1123,7 +1123,7 @@
                     <span>进入详细介绍</span>
                     <span class="arrow-nudge">→</span>
                   </a>
-                  ${hasDemo ? `<a class="btn btn-primary btn-sm" href="${p.demoUrl}" target="_blank" rel="noopener">在线演示 ↗</a>` : `<span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(p.year)}</span>`}
+                  ${hasDemo ? `<a class="btn btn-primary btn-sm" href="${p.demoUrl}" target="_blank" rel="noopener">${escapeHtml(p.demoLabel || "在线演示")} ↗</a>` : `<span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(p.year)}</span>`}
                 </div>
               </div>
             </article>
@@ -1365,6 +1365,7 @@
             }
           })),
           { group: "外部演示", label: "打开 12345 政务热线在线演示 ↗", sub: "symwssy.github.io/12345-demo", run: () => window.open("https://symwssy.github.io/12345-demo", "_blank", "noopener") },
+          { group: "外部演示", label: "打开《末日便利店》在线试玩 ↗", sub: "symwssy.github.io/deadstop-mart", run: () => window.open("https://symwssy.github.io/deadstop-mart/", "_blank", "noopener") },
           { group: "外部演示", label: "打开 Canvas Platform 画布在线演示 ↗", sub: "d1rection.github.io/canvas-platform", run: () => window.open("https://d1rection.github.io/canvas-platform/", "_blank", "noopener") },
           ...DATA.internshipNotes.map(n => ({
             group: "复盘与延展笔记",

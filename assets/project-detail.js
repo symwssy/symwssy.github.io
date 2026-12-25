@@ -37,7 +37,7 @@
   }
   $("switcher").innerHTML = projects.map(item =>
     `<a href="${url(item)}" ${item === p ? 'aria-current="page"' : ""}>${item.shortTitle}</a>`).join("");
-  const links = [[p.demoUrl, "在线演示"], [p.repoUrl, "GitHub"]]
+  const links = [[p.demoUrl, p.demoLabel || "在线演示"], [p.repoUrl, "GitHub"]]
     .filter(([href]) => href && href !== "#")
     .map(([href, label]) => `<a href="${href}" target="_blank" rel="noopener">${label} ↗</a>`).join("");
   const coreBadge = p.featured ? `<span class="core-flag">★ 核心项目</span>` : "";
@@ -310,7 +310,11 @@
           <button id="deny">强硬拒绝</button>
         </div>
       </div>
-      <p role="status" id="result"></p><button id="reset">重新开始</button>`;
+      <p role="status" id="result"></p>
+      <div class="row mart-foot-actions">
+        <button id="reset">重新开始</button>
+        ${p.demoUrl && p.demoUrl !== "#" ? `<a class="play-full-link" href="${p.demoUrl}" target="_blank" rel="noopener">进入完整版在线试玩 ↗</a>` : ""}
+      </div>`;
     let cash, cores, hull, heat, turn, misses;
     const visitor = () => visitors[turn % visitors.length];
     function draw(message) {

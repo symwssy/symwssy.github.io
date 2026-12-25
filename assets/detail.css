@@ -55,6 +55,9 @@ input { font:inherit; font-size:16px; background:var(--bg); color:var(--ink); pa
 #live .counter #supply { background:var(--glow); color:#13151b; }
 #live .counter button:hover { border-color:var(--glow); }
 #live button:disabled { opacity:.45; cursor:default; }
+.mart-foot-actions { margin-top:12px; gap:12px; }
+#live .play-full-link { display:inline-flex; align-items:center; gap:6px; border-radius:30px; padding:8px 18px; font-size:13px; font-weight:700; background:#FB923C; color:#111216; border:1px solid #FB923C; transition:transform .18s, box-shadow .18s, filter .18s; }
+#live .play-full-link:hover { transform:translateY(-2px); filter:brightness(1.06); box-shadow:0 8px 20px rgba(251,146,60,.32); }
 .canvas-stage { position:relative; height:300px; margin:16px 0 12px; border-radius:14px; border:1px solid var(--border-strong); background-color:var(--bg); background-image:radial-gradient(color-mix(in srgb, var(--tone) 26%, transparent) 1.2px, transparent 1.2px); background-size:18px 18px; overflow:hidden; touch-action:none; user-select:none; }
 .canvas-shape { position:absolute; display:grid; place-items:center; cursor:grab; box-shadow:var(--shadow-sm); transition:box-shadow .16s ease; }
 .canvas-shape:active { cursor:grabbing; }
