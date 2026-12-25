@@ -128,6 +128,18 @@
                 <!-- Layer 3: Finished Still — Original Photo with Seamless Orange Contact Shadow -->
                 <image id="capyFinalImg" href="./assets/images/capybara-hero.jpg?v=20260424v4" x="0" y="0" width="1344" height="756" opacity="0" />
 
+                <!-- Interactive Animated Ears Rig (Seamless Fur-Matted Cutouts + Studio Patches) -->
+                <g id="capyEarRig" opacity="0">
+                  <image href="./assets/images/capy-patch-left.png?v=20260425v13" x="816" y="146" width="62" height="74" />
+                  <image href="./assets/images/capy-patch-right.png?v=20260425v13" x="1006" y="152" width="90" height="102" />
+                  <g id="capyEarL" transform="rotate(0 856 192)">
+                    <image href="./assets/images/capy-ear-left.png?v=20260425v13" x="816" y="146" width="62" height="74" />
+                  </g>
+                  <g id="capyEarR" transform="rotate(0 1042 212)">
+                    <image href="./assets/images/capy-ear-right.png?v=20260425v13" x="1006" y="152" width="90" height="102" />
+                  </g>
+                </g>
+
                 <!-- Dynamic Contact Shadow right on top of Capybara's crown during landing -->
                 <ellipse id="capyOrangeShadow" cx="939" cy="183" rx="34" ry="7" fill="url(#orangeShadowGrad)" opacity="0" />
 
@@ -535,8 +547,8 @@
   <script src="./assets/vendor/anime.umd.min.js?v=20260424v12"></script>
   <script src="./assets/page-transition.js?v=20260424v12"></script>
   <script src="./assets/data.js?v=20260424v12"></script>
-  <script type="module" src="./assets/lanyard.js?v=20260424v12"></script>
-  <script src="./assets/motion.js?v=20260424v12"></script>
+  <script type="module" src="./assets/lanyard.js?v=20260425v13"></script>
+  <script src="./assets/motion.js?v=20260425v13"></script>
   <script>
     (function () {
       const DATA = window.PORTFOLIO_DATA;
@@ -786,6 +798,9 @@
         const pupilR = document.getElementById("capyPupilR");
         const lidL = document.getElementById("capyLidL");
         const lidR = document.getElementById("capyLidR");
+        const earRig = document.getElementById("capyEarRig");
+        const earL = document.getElementById("capyEarL");
+        const earR = document.getElementById("capyEarR");
         const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         if (svgEl) {
@@ -794,6 +809,45 @@
           };
           syncSvgAlign();
           window.addEventListener("resize", syncSvgAlign, { passive: true });
+        }
+
+        function clientToCapySvg(clientX, clientY) {
+          if (!svgEl) return null;
+          const ctm = svgEl.getScreenCTM && svgEl.getScreenCTM();
+          if (ctm) {
+            try {
+              const pt = svgEl.createSVGPoint();
+              pt.x = clientX;
+              pt.y = clientY;
+              const mapped = pt.matrixTransform(ctm.inverse());
+              if (Number.isFinite(mapped.x) && Number.isFinite(mapped.y)) {
+                return { x: mapped.x, y: mapped.y };
+              }
+            } catch {}
+          }
+          const rect = svgEl.getBoundingClientRect();
+          const isMobileView = window.innerWidth <= 767;
+          const scaleS = isMobileView
+            ? (Math.max(rect.width / 1344, rect.height / 756) || 1)
+            : (Math.min(rect.width / 1344, rect.height / 756) || 1);
+          const offsetX = isMobileView ? (rect.width - 1344 * scaleS) : (rect.width - 1344 * scaleS) * 0.5;
+          const offsetY = (rect.height - 756 * scaleS) * 0.5;
+          return {
+            x: (clientX - rect.left - offsetX) / scaleS,
+            y: (clientY - rect.top - offsetY) / scaleS
+          };
+        }
+
+        function hitTestCapybara(clientX, clientY) {
+          if (!heroEl || heroEl.classList.contains("is-dropping")) return null;
+          if (window.__deck && window.__deck.getIdx() !== 0) return null;
+          const pt = clientToCapySvg(clientX, clientY);
+          if (!pt) return null;
+          const { x, y } = pt;
+          // Dual-ellipse hit region precisely hugging capybara head+ears+orange & fluffy body
+          const inHead = ((x - 952) * (x - 952)) / (186 * 186) + ((y - 245) * (y - 245)) / (178 * 178) <= 1;
+          const inBody = ((x - 976) * (x - 976)) / (232 * 232) + ((y - 515) * (y - 515)) / (196 * 196) <= 1;
+          return (inHead || inBody) ? { x, y } : null;
         }
 
         if (motionEl && heroEl && svgEl && pupilL && pupilR && !reduceMotion) {
@@ -809,6 +863,89 @@
           let curLidOffset = 0;
           let blinkVal = 0;
           let blinkState = 0; // 0 idle, 1 closing, 2 opening
+
+          // Smooth Organic Ear-Wiggle Animator (Zero-jank cosine keyframe + smooth re-trigger blend)
+          const EAR_KF_L = [
+            [0, 0], [85, -16], [195, 9], [315, -10.5], [435, 3.8], [560, 0]
+          ];
+          const EAR_KF_R = [
+            [0, 0], [85, 16.5], [195, -12], [315, 11], [435, -4], [560, 0]
+          ];
+          let earAnim = null;
+          let curEarL = 0;
+          let curEarR = 0;
+          let earAltToggle = 0;
+          let lastEarClickAt = 0;
+
+          function sampleEarCurve(keyframes, t) {
+            if (t <= 0) return 0;
+            const last = keyframes[keyframes.length - 1];
+            if (t >= last[0]) return 0;
+            for (let i = 1; i < keyframes.length; i++) {
+              const [t1, v1] = keyframes[i];
+              if (t <= t1) {
+                const [t0, v0] = keyframes[i - 1];
+                const u = (t - t0) / Math.max(1, t1 - t0);
+                // Cosine ease-in-out for silky natural organic ear flick
+                const e = 0.5 - 0.5 * Math.cos(u * Math.PI);
+                return v0 + (v1 - v0) * e;
+              }
+            }
+            return 0;
+          }
+
+          function wiggleEars(svgX, svgY) {
+            if (!earL || !earR) return;
+            const now = performance.now();
+            if (now - lastEarClickAt < 150) return;
+            lastEarClickAt = now;
+            if (earRig) earRig.setAttribute("opacity", "1");
+
+            let ampL = 1.0, ampR = 0.96, delayL = 0, delayR = 52;
+            if (svgX < 905 && svgY < 265) {
+              // Clicked near left ear -> left ear leads briskly, right ear echoes softly
+              ampL = 1.15; ampR = 0.45; delayL = 0; delayR = 68;
+            } else if (svgX > 1000 && svgY < 285) {
+              // Clicked near right ear -> right ear leads briskly, left ear echoes softly
+              ampL = 0.45; ampR = 1.15; delayL = 68; delayR = 0;
+            } else {
+              // Clicked head / face / body -> both ears wiggle with playful alternating lead
+              earAltToggle = 1 - earAltToggle;
+              if (earAltToggle) {
+                ampL = 0.96; ampR = 1.02; delayL = 52; delayR = 0;
+              }
+            }
+
+            earAnim = {
+              start: now,
+              fromL: curEarL,
+              fromR: curEarR,
+              ampL,
+              ampR,
+              delayL,
+              delayR
+            };
+          }
+
+          window.PORTFOLIO_CAPY = {
+            isPointOnCapy(cx, cy) {
+              return Boolean(hitTestCapybara(cx, cy));
+            },
+            wiggleAtClient(cx, cy) {
+              const hit = hitTestCapybara(cx, cy);
+              if (!hit) return false;
+              wiggleEars(hit.x, hit.y);
+              return true;
+            }
+          };
+
+          // Fallback click listener on heroStage (for mobile / when 3D lanyard canvas is absent)
+          heroEl.addEventListener("pointerdown", e => {
+            if (e.button !== 0 && e.pointerType === "mouse") return;
+            if (e.target && e.target.closest("a, button, input, .id-badge-card, .ss-nav, .ss-dots, .lanyard-canvas")) return;
+            const hit = hitTestCapybara(e.clientX, e.clientY);
+            if (hit) wiggleEars(hit.x, hit.y);
+          });
 
           function triggerBlink() {
             if (blinkState === 0) blinkState = 1;
@@ -910,6 +1047,27 @@
               const rDrop = curLidOffset + blinkVal * 24;
               lidL.setAttribute("transform", `translate(0 ${lDrop.toFixed(2)})`);
               lidR.setAttribute("transform", `translate(0 ${rDrop.toFixed(2)})`);
+            }
+
+            // Smooth Ear-Wiggle Physics Update
+            if (earAnim && earL && earR) {
+              const elapsed = performance.now() - earAnim.start;
+              const blend = Math.max(0, 1 - elapsed / 75);
+              const tL = elapsed - earAnim.delayL;
+              const tR = elapsed - earAnim.delayR;
+              curEarL = earAnim.fromL * blend + sampleEarCurve(EAR_KF_L, tL) * earAnim.ampL;
+              curEarR = earAnim.fromR * blend + sampleEarCurve(EAR_KF_R, tR) * earAnim.ampR;
+              earL.setAttribute("transform", `rotate(${curEarL.toFixed(2)} 856 192)`);
+              earR.setAttribute("transform", `rotate(${curEarR.toFixed(2)} 1042 212)`);
+
+              const endTime = 565 + Math.max(earAnim.delayL, earAnim.delayR);
+              if (elapsed >= endTime) {
+                curEarL = 0;
+                curEarR = 0;
+                earL.setAttribute("transform", "rotate(0 856 192)");
+                earR.setAttribute("transform", "rotate(0 1042 212)");
+                earAnim = null;
+              }
             }
 
             requestAnimationFrame(tick);

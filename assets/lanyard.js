@@ -1612,7 +1612,12 @@ function mountPortfolioLanyard() {
     if (!active || event.button > 0) return;
     toPointer(event);
     const hit = pickCard();
-    if (!hit) return;
+    if (!hit) {
+      if (window.PORTFOLIO_CAPY && window.PORTFOLIO_CAPY.wiggleAtClient) {
+        window.PORTFOLIO_CAPY.wiggleAtClient(event.clientX, event.clientY);
+      }
+      return;
+    }
     sim.grab = {
       local: hit.point.clone().sub(sim.body.position).applyQuaternion(sim.body.quaternion.clone().invert()),
       rotation: sim.body.quaternion.clone(),
@@ -1646,7 +1651,8 @@ function mountPortfolioLanyard() {
     const hit = pickCard();
     hovering = !!hit;
     if (!hit) {
-      setCursor('');
+      const onCapy = window.PORTFOLIO_CAPY && window.PORTFOLIO_CAPY.isPointOnCapy && window.PORTFOLIO_CAPY.isPointOnCapy(event.clientX, event.clientY);
+      setCursor(onCapy ? 'pointer' : '');
     } else {
       setCursor(hitZoneFrom(hit) ? 'pointer' : 'grab');
     }

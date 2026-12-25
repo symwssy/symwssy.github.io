@@ -936,6 +936,7 @@
     const dropStage = document.getElementById("capyDropStage");
     const dropOrange = document.getElementById("capyDropOrange");
     const finalImg = document.getElementById("capyFinalImg");
+    const earRig = document.getElementById("capyEarRig");
     const orangeShadow = document.getElementById("capyOrangeShadow");
     const burstGroup = document.getElementById("capyBurstGroup");
     const aboutPanel = document.getElementById("heroAboutPanel");
@@ -954,6 +955,7 @@
       dropOrange.style.transform = "";
     }
     if (finalImg) finalImg.setAttribute("opacity", "1");
+    if (earRig) earRig.setAttribute("opacity", "1");
     if (orangeShadow) orangeShadow.setAttribute("opacity", "0");
     if (burstGroup) burstGroup.setAttribute("opacity", "0");
     if (vignette) vignette.style.opacity = "1";
@@ -990,6 +992,7 @@
     const bodyGroup = document.getElementById("capyBodyGroup");
     const dropOrange = document.getElementById("capyDropOrange");
     const finalImg = document.getElementById("capyFinalImg");
+    const earRig = document.getElementById("capyEarRig");
     const orangeShadow = document.getElementById("capyOrangeShadow");
     const burstGroup = document.getElementById("capyBurstGroup");
     const burstRing = document.getElementById("capyBurstRing");
@@ -1024,6 +1027,7 @@
     if (vignette) vignette.style.opacity = "0";
     if (floatStage) floatStage.style.opacity = "0";
     if (finalImg) finalImg.setAttribute("opacity", "0");
+    if (earRig) earRig.setAttribute("opacity", "0");
     if (orangeShadow) orangeShadow.setAttribute("opacity", "0");
     if (burstGroup) burstGroup.setAttribute("opacity", "0");
     if (windStreaks) {
@@ -1137,6 +1141,7 @@
       ease: "outQuad",
       onComplete: () => {
         if (finalImg) finalImg.setAttribute("opacity", "1");
+        if (earRig) earRig.setAttribute("opacity", "1");
         dropOrange.style.opacity = "0";
         if (orangeShadow) orangeShadow.setAttribute("opacity", "0");
       }
